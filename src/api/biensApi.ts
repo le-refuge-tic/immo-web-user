@@ -3,7 +3,9 @@ import type { Bien, BienResponse, ListResponse, Photo, VisitesPlanifieesResponse
 import { tokenStore } from '../utils/tokenStore'
 import { BASE, auth } from './apiBase'
 import { compressImage } from '../utils/compressImage'
+import { videoMp4 } from '../utils/videoAnnonce'
 import { invaliderBiens } from '../lib/queryClient'
+import { DELAI_ENVOI_VIDEO } from './delaiRequete'
 
 const API_MAX_LIMIT = 100
 
@@ -115,9 +117,10 @@ export const biensApi = {
 
   uploadVideo: (bienId: number, file: File) => {
     const form = new FormData()
-    form.append('video', file)
+    form.append('video', videoMp4(file))
     // POST /biens/:id/video : MP4, 50 Mo au plus (remplace la vidéo précédente).
     return axios.post<unknown>(`${BASE}/biens/${bienId}/video`, form, {
+      timeout: DELAI_ENVOI_VIDEO,
       headers: {
         Authorization: `Bearer ${tokenStore.getToken()}`,
         'Content-Type': 'multipart/form-data',

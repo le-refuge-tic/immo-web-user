@@ -139,7 +139,7 @@ export function EtapeMedias({ photos, setPhotos, video, setVideo, min, max, cons
         {video
           ? <div className="flex items-center justify-between gap-2 text-sm text-[var(--p-text)]"><span className="truncate">{video.name}</span>
               <button type="button" onClick={() => setVideo(null)} className="text-xs font-bold text-[var(--tx-red)]">Retirer</button></div>
-          : <input type="file" accept="video/mp4" aria-label="Choisir une vidéo" className="text-sm text-[var(--p-muted)]"
+          : <input type="file" accept="video/mp4,.mp4" aria-label="Choisir une vidéo" className="text-sm text-[var(--p-muted)]"
               onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; const err = erreurVideo(f); if (err) signaler(err); else setVideo(f) }} />}
       </Card>
       {recap}

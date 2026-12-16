@@ -254,7 +254,7 @@ export function StepPhotos({ form }: { form: NouveauBienForm }) {
                 </svg>
               </div>
               <p className="text-sm font-semibold" style={{ color: 'var(--p-text)' }}>Ajouter une vidéo (MP4)</p>
-              <input type="file" accept="video/mp4" className="hidden"
+              <input type="file" accept="video/mp4,.mp4" className="hidden"
                 onChange={e => {
                   const f = e.target.files?.[0]
                   e.target.value = ''
