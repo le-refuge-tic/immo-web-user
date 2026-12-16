@@ -11,6 +11,11 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Corrigé (vidéo des annonces, recette du 10/12)
+- Lecture : la CSP de `vercel.json` n'avait pas de `media-src`, le navigateur bloquait les vidéos hébergées chez Supabase. Ajout de `media-src 'self' https: blob:`.
+- Envoi : la vidéo dispose de 15 min au lieu des 90 s imposées à toute écriture (une vidéo de 50 Mo était coupée sur une connexion mobile). L'intercepteur garde désormais un délai choisi par l'appel.
+- Envoi : un fichier `.mp4` dont le navigateur ne donne pas le type est accepté et envoyé en `video/mp4`.
+
 ### Modifié (pages légales alignées sur l'API)
 - Politique de confidentialité (mise à jour du 25 novembre 2026) : données et finalité « Retraits du portefeuille » (numéro Mobile Money, réseau MTN ou Moov, statut, motif d'échec), FedaPay destinataire des retraits, suppression du compte à la demande avec délai de 7 jours annulable en se reconnectant.
 - CGU (même date) : paiements exclusivement par FedaPay ; retraits vers MTN ou Moov (plus Celtiis), envoi retardé relancé automatiquement au lieu d'une « validation préalable » de 24 à 72 h, recrédit automatique en cas d'échec ; suppression du compte effective 7 jours après la demande.

@@ -1,28 +1,18 @@
 import axios from 'axios'
 import { tokenStore } from '../utils/tokenStore'
 import { BASE } from './apiBase'
+import { DELAI_DEFAUT, delaiRequete } from './delaiRequete'
 import type { RefreshResponse } from '../types/auth'
 import { revokeSession } from './authApi'
 import { notifyStoredUserChanged, readStoredUser, writeStoredUser } from '../utils/storedUser'
 import { isCompteInactif, markCompteInactif, markSessionExpired } from '../utils/sessionExpiry'
 import { estCompteInactif } from '../utils/suppressionCompte'
 
-/**
- * Sans timeout, une requête lente (ex: réveil à froid du serveur) laisse
- * un bouton en chargement indéfiniment — l'utilisateur croit l'app plantée
- * alors qu'elle attend juste une réponse qui ne viendra jamais assez vite.
- * 30s laisse le temps à un cold start tout en garantissant un retour.
- */
-axios.defaults.timeout = 30000
+// Délais : voir delaiRequete.ts (30 s en lecture, 90 s en écriture, plus pour une vidéo).
+axios.defaults.timeout = DELAI_DEFAUT
 
-/**
- * Le cold start Render free tier (~50s) peut dépasser les 30s par défaut sur
- * les mutations (POST/PATCH/DELETE), causant des échecs apparents alors que
- * la requête a en fait abouti côté serveur. On leur laisse 90s.
- */
 axios.interceptors.request.use((config) => {
-  const method = config.method?.toLowerCase()
-  if (method && method !== 'get' && method !== 'head') config.timeout = 90000
+  config.timeout = delaiRequete(config.method, config.timeout)
   return config
 })
 
