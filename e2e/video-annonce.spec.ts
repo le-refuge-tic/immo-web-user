@@ -15,7 +15,7 @@ async function allerAuxPhotos(page: Page) {
   await continuer.click()
   await expect(page.getByText('Récapitulatif de votre annonce')).toBeVisible()
 }
-const champVideo = (page: Page) => page.locator('input[type="file"][accept="video/mp4"]')
+const champVideo = (page: Page) => page.locator('input[type="file"][accept^="video"]')
 
 test('la fiche affiche la vidéo, sans la télécharger avant la lecture', async ({ page }) => {
   await mockApp(page, { mocks: { bienDetail: { status: 200, body: { ...BIEN, video_url: 'https://cdn.test/videos/v1.mp4' } } } })
