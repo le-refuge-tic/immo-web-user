@@ -6,6 +6,8 @@ import { BIEN, mockApp, visite, type MockResponse, type Mocks } from './support/
 
 const PANNE: MockResponse = { status: 500, body: { message: 'boom' } }
 const reessayer = (page: Page) => page.getByRole('button', { name: 'Réessayer' })
+/** Visite du compte, effectuée, intégration acceptée : seule elle ouvre le bail et le paiement. */
+const VISITE_INTEGRATION = visite({ statut: 'effectuee', client_decision_integration: true, paiement_integration_effectue: false })
 // Certains écrans montrent deux mises en page (mobile / bureau) dont une est masquée : on ne cible que le texte visible.
 const vu = (page: Page, texte: string) => page.getByText(texte).locator('visible=true').first()
 
@@ -174,7 +176,7 @@ test.describe('erreurs de chargement : fiche et réservation d\'un bien', () => 
 
   test('contrat de bail : bien indisponible → erreur et paiement bloqué, relance → contrat', async ({ page }) => {
     const detail = interrupteur({ status: 200, body: { ...BIEN } })
-    await mockApp(page, { role: 'locataire', mocks: { bienDetail: detail.mock } })
+    await mockApp(page, { role: 'locataire', mocks: { bienDetail: detail.mock, visites: { status: 200, body: { data: [VISITE_INTEGRATION] } } } })
     await page.goto('/contrat-bail/1')
 
     await expect(vu(page, 'Impossible de charger le contrat')).toBeVisible()
@@ -184,9 +186,22 @@ test.describe('erreurs de chargement : fiche et réservation d\'un bien', () => 
     await expect(page.getByText('1. Objet du contrat')).toBeVisible()
   })
 
+  // Recette du 09/12 (L-09) : sans visite éligible du compte, ni bail ni paiement.
+  test("contrat de bail et paiement d'intégration : refusés sans visite du compte", async ({ page }) => {
+    await mockApp(page, { role: 'locataire', mocks: { bienDetail: { status: 200, body: { ...BIEN } }, visites: { status: 200, body: { data: [] } } } })
+    await page.goto('/contrat-bail/1')
+    await expect(vu(page, 'Aucun contrat à signer pour ce bien')).toBeVisible()
+    await expect(page.getByText('1. Objet du contrat')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Continuer vers le paiement' })).toBeDisabled()
+
+    await page.goto('/paiement-integration/1')
+    await expect(vu(page, "Aucun paiement d'intégration pour ce bien")).toBeVisible()
+    await expect(page.getByText('Total à payer')).toHaveCount(0)
+  })
+
   test("paiement d'intégration : bien indisponible → erreur au lieu d'un total à 0 FCFA, relance → détail", async ({ page }) => {
     const detail = interrupteur({ status: 200, body: { bien: { ...BIEN } } })
-    await mockApp(page, { role: 'locataire', mocks: { bienDetail: detail.mock } })
+    await mockApp(page, { role: 'locataire', mocks: { bienDetail: detail.mock, visites: { status: 200, body: { data: [VISITE_INTEGRATION] } } } })
     await page.goto('/paiement-integration/1')
 
     await expect(page.getByText('Impossible de charger le paiement')).toBeVisible()

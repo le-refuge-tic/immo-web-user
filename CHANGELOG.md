@@ -11,6 +11,9 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Corrigé (contrat de bail et paiement d'intégration, recette du 09/12)
+- `/contrat-bail/:id` et `/paiement-integration/:id` ne s'ouvrent que pour une visite du compte, effectuée, avec intégration acceptée et pas encore payée (L-09). Sinon : « Aucun contrat à signer pour ce bien » / « Aucun paiement d'intégration pour ce bien ». Le serveur refusait déjà le paiement et la gestion via l'application pour un autre compte.
+
 ### Corrigé (vidéo des annonces, recette du 10/12)
 - Lecture : la CSP de `vercel.json` n'avait pas de `media-src`, le navigateur bloquait les vidéos hébergées chez Supabase. Ajout de `media-src 'self' https: blob:`.
 - Envoi : la vidéo dispose de 15 min au lieu des 90 s imposées à toute écriture (une vidéo de 50 Mo était coupée sur une connexion mobile). L'intercepteur garde désormais un délai choisi par l'appel.

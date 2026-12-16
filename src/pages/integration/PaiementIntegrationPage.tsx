@@ -11,6 +11,7 @@ import { readPaymentConflict } from '../../utils/paymentAttempt'
 import { usePaymentAttempt } from '../../hooks/usePaymentAttempt'
 import { usePaymentPolling } from '../../hooks/usePaymentPolling'
 import { unwrapList } from '../../utils/unwrapList'
+import { visiteIntegrationOuverte } from '../../utils/visiteIntegration'
 import type { Bien, Visite } from '../../types/api'
 import ErrorState from '../../components/ErrorState'
 
@@ -33,6 +34,8 @@ export default function PaiementIntegrationPage() {
   const attempt                 = usePaymentAttempt()
   // Échec du chargement du bien ou des visites : sans lui le montant à payer serait faux (0 FCFA).
   const [loadError, setLoadError] = useState(false)
+  // Visites chargées sans visite éligible : rien à payer pour ce bien sur ce compte.
+  const [sansVisite, setSansVisite] = useState(false)
 
   const charger = () => {
     if (!bienId) return
@@ -42,9 +45,9 @@ export default function PaiementIntegrationPage() {
       .catch(() => setLoadError(true))
     visitesApi.mesVisites()
       .then(data => {
-        const list = unwrapList(data)
-        const found = list.find(v => v.bien?.id === Number(bienId) && v.client_decision_integration === true)
+        const found = visiteIntegrationOuverte(unwrapList(data), Number(bienId))
         if (found) { setVisiteId(found.id); setVisite(found) }
+        setSansVisite(!found)
       })
       .catch(() => setLoadError(true))
   }
@@ -166,8 +169,16 @@ export default function PaiementIntegrationPage() {
             </div>
           )}
 
+          {!loadError && sansVisite && (
+            <div className="rounded-2xl p-6 text-center space-y-3" style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(0,0,0,0.07)' }}>
+              <p className="font-bold text-text-dark">Aucun paiement d'intégration pour ce bien</p>
+              <p className="text-sm text-text-grey">Le paiement s'ouvre après une visite effectuée, quand vous avez accepté d'intégrer le logement.</p>
+              <button onClick={() => navigate('/mes-visites')} className="mt-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white" style={{ background: 'var(--c-brand)' }}>Voir mes visites</button>
+            </div>
+          )}
+
           {/* Détail paiement */}
-          {!loadError && <div className="rounded-2xl p-5" style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(0,0,0,0.07)' }}>
+          {!loadError && !sansVisite && <div className="rounded-2xl p-5" style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(0,0,0,0.07)' }}>
             <p className="font-bold text-text-dark mb-4">Détail du paiement</p>
             <div className="space-y-3">
               {avanceTotal > 0 && (
