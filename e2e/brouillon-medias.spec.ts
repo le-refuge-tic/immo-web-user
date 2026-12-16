@@ -30,7 +30,7 @@ async function allerAuxPhotos(page: Page) {
 }
 
 const champPhotos = (page: Page) => page.locator('input[type="file"][accept^="image"]')
-const champVideo = (page: Page) => page.locator('input[type="file"][accept="video/mp4"]')
+const champVideo = (page: Page) => page.locator('input[type="file"][accept^="video"]')
 
 test.describe("Brouillon d'annonce : photos et vidéo", () => {
   test('photos et vidéo retrouvées après un rechargement, puis effacées par « Tout effacer »', async ({ page }) => {
