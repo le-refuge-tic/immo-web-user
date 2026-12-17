@@ -24,3 +24,6 @@ export function erreurVideo(fichier: Pick<File, 'type' | 'size'> & { name?: stri
 export function videoMp4(fichier: File): File {
   return fichier.type === 'video/mp4' ? fichier : new File([fichier], fichier.name, { type: 'video/mp4' })
 }
+
+/** Type de la copie WebM produite par le serveur : un navigateur sans VP9 passe au MP4. */
+export const TYPE_WEBM = 'video/webm; codecs="vp9, opus"'
