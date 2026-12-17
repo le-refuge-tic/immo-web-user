@@ -129,6 +129,8 @@ export interface Bien {
   isFavori?: boolean
   /** Vidéo de présentation (MP4) ; absente ou null sans vidéo. */
   video_url?: string | null
+  /** Copie WebM de la vidéo, lue en priorité ; null tant que le serveur ne l'a pas produite. */
+  video_webm_url?: string | null
   /** Libellé exact du type (sous-type compris), calculé par le backend sur les reçus. */
   type_label?: string | null
   /** Unité du prix calculée par l'API : par nuit (guesthouse), à l'heure (salle de fêtes), par mois (location), total (vente). */

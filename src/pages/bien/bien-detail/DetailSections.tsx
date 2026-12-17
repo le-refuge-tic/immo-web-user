@@ -6,6 +6,7 @@ import logoSoneb from '../../../assets/logo-SONEB.webp'
 import { Icon, type IconType } from './Icon'
 import { fmtSlot, fmtDateLongue, fcfa, INFO_ROW_META, lignesTarifsMeuble } from './helpers'
 import { imageDeCouverture } from '../../../utils/imageCouverture'
+import { TYPE_WEBM } from '../../../utils/videoAnnonce'
 import { nomEtDescription } from '../../../utils/guesthouse'
 import { GuesthouseSections } from './GuesthouseSections'
 import { SalleFeteSections } from './SalleFeteSections'
@@ -109,13 +110,17 @@ export function DetailContent({ bien, isOwnBien, isLocation, composition, logeme
         </div>
       )}
 
-      {/* Vidéo : rien n'est téléchargé avant la lecture (données mobiles) */}
+      {/* Vidéo : rien n'est téléchargé avant la lecture (données mobiles). WebM en
+          priorité, MP4 en secours (navigateurs sans VP9, anciens iPhone). */}
       {bien.video_url && (
         <div>
           <SectionTitle title="Vidéo" />
           {/* oxlint-disable-next-line jsx-a11y/media-has-caption -- vidéo filmée par l'annonceur, sans piste de sous-titres disponible ; c'est une visite visuelle du bien, toutes les informations sont écrites dans la fiche */}
-          <video src={bien.video_url} poster={imageDeCouverture(bien.photos)?.src} controls preload="none" playsInline
-            aria-label="Vidéo de présentation du bien" className="w-full rounded-2xl bg-black aspect-video" />
+          <video key={bien.video_url} poster={imageDeCouverture(bien.photos)?.src} controls preload="none" playsInline
+            aria-label="Vidéo de présentation du bien" className="w-full rounded-2xl bg-black aspect-video">
+            {bien.video_webm_url && <source src={bien.video_webm_url} type={TYPE_WEBM} />}
+            <source src={bien.video_url} type="video/mp4" />
+          </video>
         </div>
       )}
 
