@@ -22,8 +22,22 @@ test('la fiche affiche la vidéo, sans la télécharger avant la lecture', async
   await page.goto('/biens/1')
 
   const video = page.getByLabel('Vidéo de présentation du bien').locator('visible=true').first()
-  await expect(video).toHaveAttribute('src', 'https://cdn.test/videos/v1.mp4')
+  await expect(video.locator('source')).toHaveCount(1)
+  await expect(video.locator('source')).toHaveAttribute('src', 'https://cdn.test/videos/v1.mp4')
   await expect(video).toHaveAttribute('preload', 'none')
+})
+
+test('la copie WebM est proposée avant le MP4', async ({ page }) => {
+  await mockApp(page, { mocks: { bienDetail: { status: 200, body: {
+    ...BIEN, video_url: 'https://cdn.test/videos/v1.mp4', video_webm_url: 'https://cdn.test/videos/v1.webm',
+  } } } })
+  await page.goto('/biens/1')
+
+  const sources = page.getByLabel('Vidéo de présentation du bien').locator('visible=true').first().locator('source')
+  await expect(sources).toHaveCount(2)
+  await expect(sources.nth(0)).toHaveAttribute('src', 'https://cdn.test/videos/v1.webm')
+  await expect(sources.nth(0)).toHaveAttribute('type', /^video\/webm/)
+  await expect(sources.nth(1)).toHaveAttribute('src', 'https://cdn.test/videos/v1.mp4')
 })
 
 test('sans vidéo, la fiche n’a pas de section vidéo', async ({ page }) => {
