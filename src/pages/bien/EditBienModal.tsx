@@ -13,7 +13,7 @@ import PhotosBien from './modifier/PhotosBien'
 import { ErreurChamp, NumberInput } from '../../shared/saisie/champs'
 import { idErreur, useValidation } from '../../shared/saisie/validation'
 import { schemaModificationBien } from '../../validation/schemas'
-import { fraisVisiteBien } from '../../utils/fraisVisite'
+import { fraisVisiteBien, libelleFraisVisite } from '../../utils/fraisVisite'
 import { estTerrainEnVente, libelleReductionCash } from '../../utils/prixCash'
 
 /** « 150000.00 » (décimal du serveur) → « 150000 » : un montant en FCFA n'a pas de centimes. */
@@ -30,7 +30,6 @@ export default function EditBienModal({ bien, onClose, onSaved }: Props) {
   const [prixPromo, setPrixPromo] = useState(bien.prix_promo != null ? entier(bien.prix_promo) : '')
   const avecPrixCash = estTerrainEnVente(bien)
   const [prixCash, setPrixCash] = useState(bien.prix_cash != null ? entier(bien.prix_cash) : '')
-  const [fraisVisite, setFraisVisite] = useState(String(fraisVisiteBien(bien))) // montant effectivement demandé (500 F par défaut), comme sur la fiche
   const [description, setDescription] = useState(bien.description || '')
   const [quartier, setQuartier] = useState(loc.quartier || '')
   const [ville, setVille] = useState(loc.ville || '')
@@ -44,7 +43,7 @@ export default function EditBienModal({ bien, onClose, onSaved }: Props) {
   const publie = bien.statut_moderation === 'approuve'
 
   // Lot 5 : rien à enregistrer tant que rien n'a changé ; fermer prévient avant de perdre une saisie.
-  const valeurs = JSON.stringify([prix, prixPromo, prixCash, fraisVisite, description, quartier, ville, adresse])
+  const valeurs = JSON.stringify([prix, prixPromo, prixCash, description, quartier, ville, adresse])
   const [reference] = useState(valeurs)
   const modifie = valeurs !== reference
   const fermer = async () => {
@@ -52,8 +51,8 @@ export default function EditBienModal({ bien, onClose, onSaved }: Props) {
     onClose()
   }
 
-  // Lot 15 : règles du schéma (prix requis, promo ≥ 100 et < prix, frais ≥ 0), erreurs sous les champs.
-  const v = useValidation('edit-bien', schemaModificationBien, { prix, prixPromo, prixCash: avecPrixCash ? prixCash : '', fraisVisite, description })
+  // Lot 15 : règles du schéma (prix requis, promo ≥ 100 et < prix), erreurs sous les champs.
+  const v = useValidation('edit-bien', schemaModificationBien, { prix, prixPromo, prixCash: avecPrixCash ? prixCash : '', description })
 
   const submit = () => v.soumettre(async d => {
     setSaving(true)
@@ -63,7 +62,6 @@ export default function EditBienModal({ bien, onClose, onSaved }: Props) {
         prix: d.prix,
         prix_promo: d.prixPromo ?? null,
         ...(avecPrixCash ? { prix_cash: d.prixCash ?? null } : {}),
-        frais_visite: d.fraisVisite ?? 0,
         description: d.description,
         localisation: {
           ville: ville || undefined,
@@ -139,12 +137,10 @@ export default function EditBienModal({ bien, onClose, onSaved }: Props) {
             <ErreurChamp id={idErreur('edit-bien', 'prixPromo')} message={v.erreurs.prixPromo} className="text-danger text-xs mt-1" />
             <p className="text-caption text-text-grey mt-1">Affiché en avant sur la fiche du bien, à la place du prix normal.</p>
           </div>
-          <div>
-            <label htmlFor="edit-bien-fraisVisite" className="text-xs font-semibold text-text-dark mb-1.5 block">Frais de visite (FCFA)</label>
-            <NumberInput milliers value={fraisVisite} onChange={e => setFraisVisite(e.target.value)} placeholder="0 si gratuit" {...v.propsChamp('fraisVisite')}
-              className="w-full bg-white border border-divider rounded-xl px-4 py-2.5 text-sm outline-none focus:border-primary" />
-            <ErreurChamp id={idErreur('edit-bien', 'fraisVisite')} message={v.erreurs.fraisVisite} className="text-danger text-xs mt-1" />
-          </div>
+          {/* Décision D7 : les frais de visite sont fixés par l'équipe Refuge, plus par le propriétaire. */}
+          <p className="text-caption text-text-grey">
+            Frais de visite : <strong className="text-text-dark">{libelleFraisVisite(fraisVisiteBien(bien))}</strong>, fixés par l'équipe Refuge à la validation de l'annonce.
+          </p>
 
           <label htmlFor="edit-bien-description" className="text-xs font-bold text-text-grey uppercase tracking-wide pt-2 block">Description</label>
           <textarea id="edit-bien-description" value={description} onChange={e => setDescription(e.target.value)} rows={4} maxLength={5000} placeholder="Décrivez le bien…"
