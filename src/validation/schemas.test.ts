@@ -43,16 +43,17 @@ describe('schémas du site (lot 15)', () => {
   })
 
   it('modification d’un bien : prix requis, promo ≥ 100 et inférieure au prix', () => {
-    const ok = { prix: '150000', prixPromo: '', fraisVisite: '', description: '' }
-    expect(valider(schemaModificationBien, ok)).toEqual({ ok: true, data: { prix: 150000, prixPromo: undefined, fraisVisite: undefined, description: undefined } })
+    const ok = { prix: '150000', prixPromo: '', description: '' }
+    expect(valider(schemaModificationBien, ok)).toEqual({ ok: true, data: { prix: 150000, prixPromo: undefined, description: undefined } })
     expect(champs(valider(schemaModificationBien, { ...ok, prix: '' }))).toEqual(['prix'])
     expect(champs(valider(schemaModificationBien, { ...ok, prixPromo: '50' }))).toEqual(['prixPromo'])
     expect(premier(valider(schemaModificationBien, { ...ok, prixPromo: '150000' }))).toBe('Le prix promotionnel doit être inférieur au prix normal.')
-    expect(valider(schemaModificationBien, { ...ok, fraisVisite: '0' }).ok).toBe(true)
+    // D7 : les frais de visite ne font plus partie de la modification par le propriétaire.
+    expect(valider(schemaModificationBien, { ...ok, fraisVisite: '1000' })).toEqual({ ok: true, data: { prix: 150000, prixPromo: undefined, description: undefined } })
   })
 
   it('modification d’un terrain : prix cash facultatif, ≥ 100 et inférieur au prix normal (lot 11)', () => {
-    const ok = { prix: '5000000', prixPromo: '', prixCash: '4400000', fraisVisite: '', description: '' }
+    const ok = { prix: '5000000', prixPromo: '', prixCash: '4400000', description: '' }
     expect(valider(schemaModificationBien, ok).ok).toBe(true)
     expect(valider(schemaModificationBien, { ...ok, prixCash: '' }).ok).toBe(true)
     expect(champs(valider(schemaModificationBien, { ...ok, prixCash: '50' }))).toEqual(['prixCash'])

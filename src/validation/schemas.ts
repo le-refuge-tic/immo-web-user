@@ -76,7 +76,6 @@ export const schemaModificationBien = z
     prix: zMontant({ max: 999_999_999, libelle: 'Le prix' }),
     prixPromo: zNombreFacultatif({ min: 100, max: 999_999_999, libelle: 'Le prix promotionnel' }),
     prixCash: zNombreFacultatif({ min: 100, max: 999_999_999, libelle: 'Le prix cash' }),
-    fraisVisite: zNombreFacultatif({ min: 0, max: 999_999, libelle: 'Les frais de visite' }),
     description: zTexteFacultatif(5000),
   })
   .superRefine((v, ctx) => {
