@@ -11,7 +11,7 @@ import { track } from '../../lib/analytics'
 import { suggestPush } from '../../lib/push'
 import { apiMessage } from '../../utils/apiMessage'
 import { fraisVisiteBien } from '../../utils/fraisVisite'
-import { instantVisite, MESSAGE_PREAVIS_VISITE, respectePreavisVisite } from '../../utils/preavisVisite'
+import { estCreneauAVenir, instantVisite, MESSAGE_HEURE_PASSEE } from '../../utils/creneauAVenir'
 import { ModalSheet } from '../../components/ui/ModalSheet'
 import ErrorState from '../../components/ErrorState'
 import type { Bien } from '../../types/api'
@@ -150,11 +150,11 @@ export default function ReservationPage() {
     }
   }
 
-  /** « Autre… » : une heure sous le préavis n'est pas retenue (plan 2.10). */
+  /** « Autre… » : une heure déjà passée n'est pas retenue (plan 2.10). */
   const choisirHeureLibre = (heure: string) => {
-    if (heure && !respectePreavisVisite(instantVisite(selectedDate, heure))) {
+    if (heure && !estCreneauAVenir(instantVisite(selectedDate, heure))) {
       setSelectedTime('')
-      setError(MESSAGE_PREAVIS_VISITE)
+      setError(MESSAGE_HEURE_PASSEE)
       return
     }
     setError('')
@@ -163,8 +163,8 @@ export default function ReservationPage() {
 
   const handleSubmit = async () => {
     if (!selectedTime) { setError('Choisissez une heure pour la visite'); return }
-    // Plan 2.10 : l'heure a pu passer sous le préavis pendant que la page restait ouverte.
-    if (!respectePreavisVisite(instantVisite(selectedDate, selectedTime))) { setError(MESSAGE_PREAVIS_VISITE); return }
+    // Plan 2.10 : l'heure a pu passer pendant que la page restait ouverte.
+    if (!estCreneauAVenir(instantVisite(selectedDate, selectedTime))) { setError(MESSAGE_HEURE_PASSEE); return }
     if (!bienId) { setError("Impossible d'envoyer la demande : bien non identifié"); return }
     // Sans le bien, les frais de visite sont inconnus : on ne laisse pas réserver une visite annoncée à tort « gratuite ».
     if (!bien) { setError("Les informations du bien ne sont pas chargées. Réessayez avant d'envoyer la demande."); return }
@@ -285,9 +285,9 @@ export default function ReservationPage() {
       </div>
       <div className="flex flex-wrap gap-2">
         {(() => {
-          // Plan 2.10 : seuls les créneaux à 2 h ou plus (avant : l'heure en cours restait proposée jusqu'à la 45e minute).
+          // Plan 2.10 : comme l'app mobile, seulement les heures à venir (avant : l'heure en cours restait proposée jusqu'à la 45e minute).
           const visibleSlots = TIME_SLOTS.filter(h =>
-            respectePreavisVisite(instantVisite(selectedDate, `${String(h).padStart(2, '0')}:00`))
+            estCreneauAVenir(instantVisite(selectedDate, `${String(h).padStart(2, '0')}:00`))
           )
 
           if (visibleSlots.length === 0) return (
