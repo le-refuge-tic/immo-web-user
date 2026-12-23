@@ -15,6 +15,7 @@ import { usePageTitle } from '../../utils/usePageTitle'
 import type { User } from '../../types/api'
 import ErrorState from '../../components/ErrorState'
 import { dateEffectiveVisite } from '../../utils/dateVisite'
+import { estVisiteEnCours } from '../visites/visites/helpers'
 import { AnnulationVisiteDialog } from '../../components/AnnulationVisiteDialog'
 import type { ChoixAnnulation } from '../../utils/annulationVisite'
 
@@ -225,7 +226,8 @@ export default function ProfilePage() {
   const visitesIndispo = visitesError && visites.length === 0
   const score = (Number(apiUser?.nb_etoiles) || 0) * 20
 
-  const visiteActive = visites.find(v => v.statut === 'en_attente' || v.statut === 'confirmee')
+  // Plan 2.9 : même règle que /mes-visites (un « Créneau expiré » n'est plus en cours).
+  const visiteActive = visites.find(v => estVisiteEnCours(v))
   const mesAvis = visites.filter(v => v.statut === 'effectuee' && v.feedback_donne && v.note_client != null)
 
   const handleLogout = async () => {
@@ -283,7 +285,7 @@ export default function ProfilePage() {
     <>
       <MenuGroup title="Mon compte">
         <MenuItem icon={<PersonMenuIcon />}   label="Modifier le profil" onClick={() => setEditOpen(true)} />
-        <MenuItem icon={<CalendarMenuIcon />} label="Mes visites" value={visiteActive ? '1 en cours' : visitesIndispo ? '—' : String(visitCount)} onClick={() => navigate('/mes-visites')} />
+        <MenuItem icon={<CalendarMenuIcon />} label="Mes visites" value={isLoading ? '…' : visiteActive ? '1 en cours' : visitesIndispo ? '—' : String(visitCount)} onClick={() => navigate('/mes-visites')} />
         <MenuItem icon={<UsersMenuIcon />}    label="Rôles et espaces" value={roleLabel} onClick={() => navigate('/mes-roles')} />
         <MenuItem icon={<KeyMenuIcon />}      label="Rejoindre un bien (code d'invitation)" onClick={() => navigate('/rejoindre-bien')} showDivider={false} />
       </MenuGroup>
