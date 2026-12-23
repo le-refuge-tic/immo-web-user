@@ -11,6 +11,12 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Corrigé (finitions d'interface, retours de l'équipe du 23/12)
+- Mode sombre : fiche de réservation du propriétaire, paiement d'intégration, avis de visite et espaces et rôles ne mélangent plus fonds clairs et cartes sombres.
+- Logo : icône regénérée depuis le logo complet (le bas était coupé) et posée sur une pastille blanche en mode sombre.
+- Inscription : le bouton « Terminer » garde sa hauteur sur mobile et reste lisible quand il est inactif.
+- Paiement d'intégration : sans visite éligible, le bloc « Payer » n'est plus affiché.
+
 ### Corrigé (contrat de bail et paiement d'intégration, recette du 09/12)
 - `/contrat-bail/:id` et `/paiement-integration/:id` ne s'ouvrent que pour une visite du compte, effectuée, avec intégration acceptée et pas encore payée (L-09). Sinon : « Aucun contrat à signer pour ce bien » / « Aucun paiement d'intégration pour ce bien ». Le serveur refusait déjà le paiement et la gestion via l'application pour un autre compte.
 

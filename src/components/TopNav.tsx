@@ -129,7 +129,7 @@ export default function TopNav() {
 
           {/* Logo */}
           <button onClick={() => navigate('/')} className="flex items-center gap-2.5 lg:gap-3 flex-shrink-0">
-            <img src={logoUrl} alt="REFUGE" style={{ width: 60, height: 60, objectFit: 'contain', filter: isDark ? 'brightness(1.15) drop-shadow(0 0 6px rgba(0,174,239,0.35))' : 'none' }} className="xl:w-[68px] xl:h-[68px]" />
+            <img src={logoUrl} alt="REFUGE" style={{ width: 60, height: 60, objectFit: 'contain' }} className="logo-refuge xl:w-[68px] xl:h-[68px]" />
             {/* #0077B6 en clair : var(--c-cyan) sur fond clair ne passe pas le contraste AA (2,6:1) */}
             <span className="font-extrabold text-xl xl:text-2xl tracking-tight hidden sm:inline" style={{ color: isDark ? 'var(--c-cyan)' : '#0077B6' }}>REFUGE</span>
           </button>

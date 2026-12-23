@@ -127,8 +127,7 @@ function Diaporama() {
             </button>
           ) : (
             <div className="flex items-center gap-2.5">
-              <div className="w-[52px] h-[52px] flex items-center justify-center rounded-[15px] flex-shrink-0"
-                style={{ background: 'rgba(255,255,255,0.94)', boxShadow: '0 4px 16px rgba(0,0,0,0.18)' }}>
+              <div className="logo-tile w-[52px] h-[52px] flex items-center justify-center rounded-[15px] flex-shrink-0">
                 <img loading="lazy" src={logoUrl} alt="REFUGE" style={{ width: 36, height: 36, objectFit: 'contain' }} />
               </div>
               <span className="font-bold text-lg tracking-tight" style={{ color: 'var(--c-cyan)' }}>REFUGE</span>

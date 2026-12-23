@@ -21,7 +21,7 @@ export default function MobileHeader({ search, goToSearch, tk, isDark }: Pick<Ho
     <header className="lg:hidden px-4 md:px-6" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 16px)' }}>
       <div className="md:hidden flex items-center justify-between mb-4">
         <div className="flex items-center gap-2.5 min-w-0">
-          <img src={logoUrl} alt="REFUGE" className="object-contain flex-shrink-0" style={{ width: 44, height: 'auto' }} />
+          <img src={logoUrl} alt="REFUGE" className="logo-refuge object-contain flex-shrink-0" style={{ width: 44, height: 'auto' }} />
           <div className="min-w-0">
             <p className="font-extrabold text-[17px] tracking-tight leading-none" style={{ color: 'var(--c-cyan)' }}>REFUGE</p>
             <h1 className="text-caption mt-1 font-medium truncate" style={{ color: tk.textSecond }}>

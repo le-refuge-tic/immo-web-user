@@ -141,7 +141,7 @@ export default function ForgotPasswordPage() {
       <div className="auth-panel">
         <div className="auth-form-inner">
           <div className="flex justify-center mb-3">
-            <img src={logoUrl} alt="REFUGE" className="w-20 h-20 object-contain drop-shadow-md" />
+            <img src={logoUrl} alt="REFUGE" className="logo-refuge w-20 h-20 object-contain drop-shadow-md" />
           </div>
 
           <AnimatePresence mode="wait" custom={stepDir}>
