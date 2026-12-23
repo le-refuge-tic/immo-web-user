@@ -11,6 +11,11 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Modifié (pages légales, retours du 23/12)
+- CGU, inscription : le mot « obligatoirement » est retiré ; confidentialité : la note ne parle plus de caractère « obligatoire ».
+- CGU, article 9 : la liste des clauses du bail est remplacée par le renvoi à la loi n° 2018-12.
+- CGU, article 12 : les frais FedaPay sont appliqués au paiement, pas au retrait.
+
 ### Corrigé (contrat de bail et paiement d'intégration, recette du 09/12)
 - `/contrat-bail/:id` et `/paiement-integration/:id` ne s'ouvrent que pour une visite du compte, effectuée, avec intégration acceptée et pas encore payée (L-09). Sinon : « Aucun contrat à signer pour ce bien » / « Aucun paiement d'intégration pour ce bien ». Le serveur refusait déjà le paiement et la gestion via l'application pour un autre compte.
 
