@@ -750,3 +750,11 @@
 .surface-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(11, 37, 69, 0.12); }
 .dark .surface-card:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
 @media (prefers-reduced-motion: reduce) { .surface-card:hover { transform: none; } }
+
+/* Fiche d’un bien : panneaux unis, sections séparées par un filet. */
+.surface-panel { background: var(--h-surface); border: 1px solid var(--h-border); border-radius: 16px; box-shadow: 0 1px 2px rgba(11, 37, 69, 0.06); }
+.fiche-sections { padding: 0 1.25rem; }
+.fiche-sections:empty { display: none; }
+.fiche-sections > * { padding: 1.25rem 0; }
+.fiche-sections > * + * { border-top: 1px solid var(--h-border); }
+.fiche-puce { background: var(--h-page); border: 1px solid var(--h-border); color: var(--h-text); }
