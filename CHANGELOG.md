@@ -11,6 +11,11 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Modifié (refonte des favoris, de la réservation et de la connexion, 23/12)
+- Même fond, mêmes panneaux et mêmes boutons bleu nuit que l’accueil.
+- Réservation : en-tête simple à la place du bandeau dégradé ; bouton d’envoi désactivé et jours passés du calendrier désormais lisibles.
+- Connexion : photo et accroche de l’accueil à la place du diaporama (ses points recouvraient le texte) ; en thème sombre, onglets et « Retour à l’accueil » restent lisibles.
+
 ### Modifié (refonte de la fiche d’un bien, 23/12)
 - Fond uni, informations regroupées dans un panneau à sections, bouton « Réserver une visite » uni, biens à proximité au style des cartes.
 - Sans aucun frais renseigné, le bloc « Conditions à l’entrée » n’affiche plus « 0 FCFA » : il est masqué.
