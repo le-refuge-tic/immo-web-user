@@ -18,24 +18,22 @@ export default function SearchPage() {
   // Une seule mise en page est montée : sinon la liste est rendue deux fois (cartes et titres en double)
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const {
-    tk, isDark, query, setQuery, showSuggest, setShowSuggest, suggestions, pickSuggestion,
+    tk, query, setQuery, showSuggest, setShowSuggest, suggestions, pickSuggestion,
     mobileOpen, setMobileOpen, sidebarRef, chips, hasFilters, reset, fp,
     results, loading, fetchError, sortBy, setSortBy, sharedResults, onFavToggle,
     allBiens, total, loadingMore, loadMoreError, localFiltersActive, loadMore,
   } = useSearchPage()
 
   return (
-    <div className="min-h-full">
+    <div className="min-h-full" style={{ background: tk.pageBg }}>
 
       {/* ══════════════ MOBILE ══════════════ */}
       {!isDesktop && <div className="overflow-x-hidden">
 
         {/* Header sticky : top-0 sur téléphone (pas de barre en haut), top-[72px] dès que la TopNav fixe est visible */}
-        <div className="sticky top-0 md:top-[72px] z-30 px-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] md:pt-3 pb-3"
+        <div className="sticky top-0 md:top-0 z-30 px-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] md:pt-3 pb-3"
           style={{
             background: tk.headerBg,
-            backdropFilter: 'blur(40px)',
-            WebkitBackdropFilter: 'blur(40px)',
             borderBottom: `1px solid ${tk.headerBdr}`,
           }}
         >
@@ -112,8 +110,7 @@ export default function SearchPage() {
           <div role="dialog" aria-modal="true" aria-label="Filtres de recherche" onKeyDown={e => { if (e.key === 'Escape') setMobileOpen(false) }}
             className="px-4 pb-4 pt-4 border-b anim-fade-down overflow-hidden"
             style={{
-              background: isDark ? 'rgba(16,16,26,0.99)' : 'rgba(255,255,255,0.97)',
-              backdropFilter: 'blur(40px)',
+              background: tk.sidebarBg,
               borderColor: tk.sidebarBdr,
             }}
           >
@@ -138,11 +135,9 @@ export default function SearchPage() {
         {/* Sidebar filtres */}
         <aside
           ref={sidebarRef}
-          className="w-[280px] xl:w-[300px] flex-shrink-0 sticky top-[72px] self-start h-[calc(100vh-72px)] overflow-y-auto scrollbar-auto"
+          className="w-[280px] xl:w-[300px] flex-shrink-0 sticky top-0 self-start h-[calc(100vh-72px)] overflow-y-auto scrollbar-auto"
           style={{
             background: tk.sidebarBg,
-            backdropFilter: 'blur(48px)',
-            WebkitBackdropFilter: 'blur(48px)',
             borderRight: `1px solid ${tk.sidebarBdr}`,
           }}
         >
@@ -150,19 +145,11 @@ export default function SearchPage() {
           <div className="sticky top-0 z-10 px-5 pt-5 pb-3"
             style={{
               background: tk.sidebarBg,
-              backdropFilter: 'blur(48px)',
-              WebkitBackdropFilter: 'blur(48px)',
               borderBottom: `1px solid ${tk.divider}`,
             }}
           >
             <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center"
-                  style={{ background: 'rgba(75,107,255,0.14)', color: 'var(--tx-blue)' }}>
-                  <FilterIcon />
-                </div>
-                <h2 className="font-bold text-sm" style={{ color: tk.textClr }}>Filtres</h2>
-              </div>
+              <h2 className="font-bold text-base" style={{ color: tk.textClr }}>Filtres</h2>
               {hasFilters && (
                 <button onClick={reset}
                   className="flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-lg transition-all"
@@ -190,7 +177,7 @@ export default function SearchPage() {
           <div className="p-5">
             {/* Localisation */}
             <div className="mb-4">
-              <label htmlFor="filtre-localisation" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+              <label htmlFor="filtre-localisation" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
                 Localisation
               </label>
               <div className="relative">
@@ -225,10 +212,10 @@ export default function SearchPage() {
         </aside>
 
         {/* Zone résultats */}
-        <div className="flex-1 px-6 py-5 min-w-0">
+        <div className="flex-1 px-6 xl:px-8 py-6 min-w-0">
           <div className="flex items-center justify-between mb-5 gap-4 flex-wrap">
             <div>
-              <h1 className="text-xl font-bold" style={{ color: tk.textClr }}>Recherche avancée</h1>
+              <h1 className="text-2xl font-bold tracking-tight" style={{ color: tk.textClr }}>Recherche avancée</h1>
               <p className="text-xs mt-0.5" style={{ color: tk.labelClr }}>Tous les biens disponibles au Bénin</p>
             </div>
             <ResultHeader
