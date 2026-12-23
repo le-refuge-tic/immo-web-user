@@ -100,7 +100,7 @@ export function SidePanel() {
       <div className="relative z-10 flex flex-col h-full p-8 justify-between">
         {/* Logo */}
         <div className="flex items-center gap-3">
-          <img src={logoUrl} alt="REFUGE" className="w-20 h-20 object-contain drop-shadow-lg" />
+          <img src={logoUrl} alt="REFUGE" className="logo-refuge w-20 h-20 object-contain drop-shadow-lg" />
           <span className="text-white text-xl font-black tracking-tight drop-shadow">REFUGE</span>
         </div>
 
@@ -815,7 +815,7 @@ export function AuthSwitch({ defaultMode = 'login' }: { defaultMode?: 'login' | 
       <div className="auth-panel">
         <div className="auth-form-inner">
           <div className="flex justify-center mb-3">
-            <img src={logoUrl} alt="REFUGE" className="w-20 h-20 object-contain drop-shadow-md" />
+            <img src={logoUrl} alt="REFUGE" className="logo-refuge w-20 h-20 object-contain drop-shadow-md" />
           </div>
 
           <ModeToggle mode={mode} onChange={setMode} />

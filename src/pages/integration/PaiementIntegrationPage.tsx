@@ -136,7 +136,7 @@ export default function PaiementIntegrationPage() {
   )
 
   return (
-    <div className="min-h-dvh flex flex-col" style={{ background: '#F8FAFC' }}>
+    <div className="min-h-dvh flex flex-col" style={{ background: 'var(--c-page-grey)' }}>
       {/* Header */}
       <div className="flex-shrink-0 px-5 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] md:pt-6 pb-5"
         style={{ background: `linear-gradient(135deg, var(--c-navy-deep), ${TEAL})`, borderBottomLeftRadius: 24, borderBottomRightRadius: 24 }}>
@@ -225,7 +225,7 @@ export default function PaiementIntegrationPage() {
           </div>}
 
           {/* Paiement FedaPay */}
-          {loadError ? null : state === 'idle' || state === 'error' ? (
+          {loadError || (sansVisite && state === 'idle') ? null : state === 'idle' || state === 'error' ? (
             <div className="rounded-2xl p-5" style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(0,0,0,0.07)' }}>
               <p className="font-bold text-text-dark mb-4">Paiement par FedaPay</p>
               {state === 'error' && (
