@@ -11,6 +11,11 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Modifié (refonte de l’accueil, 23/12)
+- Ordinateur : en-tête bleu nuit avec une seule barre de recherche (opération, ville ou quartier, type, budget) et des raccourcis par quartier ; le diaporama, le panneau flottant et les quatre chiffres clés sont retirés.
+- Dernières annonces en grille fixe (« À louer en ce moment », « À vendre en ce moment ») à la place des carrousels automatiques.
+- Barre du haut unie, cartes d’annonce, filtres, atouts, quartiers et pied de page harmonisés, en clair comme en sombre.
+
 ### Corrigé (finitions d'interface, retours de l'équipe du 23/12)
 - Mode sombre : fiche de réservation du propriétaire, paiement d'intégration, avis de visite et espaces et rôles ne mélangent plus fonds clairs et cartes sombres.
 - Logo : icône regénérée depuis le logo complet (le bas était coupé) et posée sur une pastille blanche en mode sombre.

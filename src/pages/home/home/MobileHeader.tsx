@@ -48,12 +48,10 @@ export default function MobileHeader({ search, goToSearch, tk, isDark }: Pick<Ho
 
       {/* Image adoucie, recherche flottante à cheval sur son bord bas */}
       <div className="relative mb-9 md:mb-10">
-        <div className="relative h-40 md:h-48 rounded-[20px] overflow-hidden" style={{ boxShadow: isDark ? 'none' : '0 10px 30px rgba(29,29,31,0.08)' }}>
+        <div className="relative h-44 md:h-52 rounded-2xl overflow-hidden" style={{ boxShadow: isDark ? 'none' : '0 10px 30px rgba(29,29,31,0.08)' }}>
           <img src={HERO_IMG} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0" style={{ background: isDark
-            ? 'linear-gradient(to bottom, rgba(15,15,20,0.15), rgba(15,15,20,0.65))'
-            : 'linear-gradient(to bottom, rgba(255,255,255,0.05), rgba(20,24,40,0.45))' }} />
-          <div className="absolute left-4 right-4 bottom-9 md:bottom-10">
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(8,28,54,0.30), rgba(8,28,54,0.88))' }} />
+          <div className="absolute left-4 right-4 bottom-10 md:bottom-11">
             <p className="text-white font-bold text-lg md:text-xl leading-snug" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.25)' }}>
               Trouvez votre logement, en confiance.
             </p>
