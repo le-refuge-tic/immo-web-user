@@ -117,7 +117,7 @@ export default function ListingsSection({
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-5">
           {displayedBiens.map((bien, idx) => (
-            <Reveal key={bien.id} animation="anim-scale-in" delay={Math.min(idx * 60, 360)} className="card-lift">
+            <Reveal key={bien.id} animation="anim-scale-in" delay={Math.min(idx * 60, 360)}>
               <BienCard bien={bien} favoriteIds={favIds} onFavoriteToggle={onFavoriteToggle} />
             </Reveal>
           ))}

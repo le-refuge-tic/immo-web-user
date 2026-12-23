@@ -11,6 +11,10 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Modifié (refonte de la recherche, 23/12)
+- Mêmes surfaces que l’accueil : fond uni, colonne de filtres et barre mobile unies, pastilles et tri harmonisés, titres de filtres en texte normal.
+- La colonne de filtres ne laisse plus un vide de 70 px sous la barre du haut.
+
 ### Modifié (refonte de l’accueil, 23/12)
 - Ordinateur : en-tête bleu nuit avec une seule barre de recherche (opération, ville ou quartier, type, budget) et des raccourcis par quartier ; le diaporama, le panneau flottant et les quatre chiffres clés sont retirés.
 - Dernières annonces en grille fixe (« À louer en ce moment », « À vendre en ce moment ») à la place des carrousels automatiques.
