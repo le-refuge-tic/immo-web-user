@@ -11,6 +11,11 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Modifié (refonte de la fiche d’un bien, 23/12)
+- Fond uni, informations regroupées dans un panneau à sections, bouton « Réserver une visite » uni, biens à proximité au style des cartes.
+- Sans aucun frais renseigné, le bloc « Conditions à l’entrée » n’affiche plus « 0 FCFA » : il est masqué.
+- Téléphone : les boutons « Retour » et « Favori » posés sur la photo remontent en haut de celle-ci.
+
 ### Modifié (refonte de la recherche, 23/12)
 - Mêmes surfaces que l’accueil : fond uni, colonne de filtres et barre mobile unies, pastilles et tri harmonisés, titres de filtres en texte normal.
 - La colonne de filtres ne laisse plus un vide de 70 px sous la barre du haut.

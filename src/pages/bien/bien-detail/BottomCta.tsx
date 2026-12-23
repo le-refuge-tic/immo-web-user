@@ -90,7 +90,7 @@ export function BottomCta({ isOwnBien, isOccupeLocal, togglingStatut, onToggleDi
       ) : null}
       <button onClick={onProposerVisite}
         className="w-full h-[54px] rounded-xl font-bold text-white text-[15px] flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-        style={{ background: 'linear-gradient(135deg, var(--c-brand) 0%, var(--c-violet) 100%)' }}>
+        style={{ background: 'var(--h-active-bg)' }}>
         <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
         {fraisVisite && Number(fraisVisite) > 0
           ? <>Réserver une visite · <PrixVisite montant={Number(fraisVisite)} compact /></>
@@ -100,7 +100,7 @@ export function BottomCta({ isOwnBien, isOccupeLocal, togglingStatut, onToggleDi
         <OffreVisite montant={Number(fraisVisite)} className="text-caption font-semibold text-center mt-1.5" />
       )}
       {/* Ce que recouvre « annonce modérée » : sans survendre une vérification du bien lui-même */}
-      <p className="text-caption leading-snug mt-2.5 text-center" style={{ color: 'var(--tx-grey, #5E5E63)' }}>
+      <p className="text-caption leading-snug mt-2.5 text-center" style={{ color: 'var(--h-muted)' }}>
         Annonce examinée par l'équipe REFUGE avant publication. Seule la visite permet de vérifier l'état réel du bien.
       </p>
     </div>

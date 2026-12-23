@@ -54,12 +54,12 @@ export function BlocEquipements({ bien }: { bien: Bien }) {
       <div className="space-y-3">
         {visibles.map(g => (
           <div key={g.categorie}>
-            <p className="text-xs font-bold uppercase tracking-wider text-text-grey mb-1.5">{g.libelle}</p>
+            <p className="text-xs font-semibold text-text-grey mb-1.5">{g.libelle}</p>
             <ul className="flex flex-wrap gap-2">
               {g.equipements.map(e => {
                 const Icone = ICONES[e.code] ?? Check
                 return (
-                  <li key={e.code} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-text-dark" style={{ background: 'rgba(0,0,0,0.045)' }}>
+                  <li key={e.code} className="fiche-puce flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] font-medium">
                     <Icone className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                     {e.libelle}
                   </li>
