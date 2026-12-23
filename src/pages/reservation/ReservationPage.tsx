@@ -11,6 +11,7 @@ import { track } from '../../lib/analytics'
 import { suggestPush } from '../../lib/push'
 import { apiMessage } from '../../utils/apiMessage'
 import { fraisVisiteBien } from '../../utils/fraisVisite'
+import { estCreneauAVenir, instantVisite, MESSAGE_HEURE_PASSEE } from '../../utils/creneauAVenir'
 import { ModalSheet } from '../../components/ui/ModalSheet'
 import ErrorState from '../../components/ErrorState'
 import type { Bien } from '../../types/api'
@@ -49,19 +50,6 @@ function bienTypeLabel(bien: Pick<Bien, 'type' | 'amenites'> | null | undefined)
 }
 
 const TIME_SLOTS = [7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19]
-
-/** Heure et minute courantes en GMT+1, indépendant du fuseau de l'appareil.
- *  UTC+1 = getUTCHours() + 1 — Benin n'a pas de changement d'heure (DST). */
-function gmt1Now() {
-  const now = new Date()
-  return { hour: (now.getUTCHours() + 1) % 24, minute: now.getUTCMinutes() }
-}
-
-/** Date "aujourd'hui" en GMT+1 (composantes année/mois/jour). */
-function gmt1TodayParts() {
-  const t = new Date(Date.now() + 3_600_000) // décale de +1h → jour GMT+1 en UTC
-  return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() }
-}
 
 const IMG_BASE = API_ORIGIN
 function resolveUrl(url: string) {
@@ -162,8 +150,21 @@ export default function ReservationPage() {
     }
   }
 
+  /** « Autre… » : une heure déjà passée n'est pas retenue (plan 2.10). */
+  const choisirHeureLibre = (heure: string) => {
+    if (heure && !estCreneauAVenir(instantVisite(selectedDate, heure))) {
+      setSelectedTime('')
+      setError(MESSAGE_HEURE_PASSEE)
+      return
+    }
+    setError('')
+    setSelectedTime(heure)
+  }
+
   const handleSubmit = async () => {
     if (!selectedTime) { setError('Choisissez une heure pour la visite'); return }
+    // Plan 2.10 : l'heure a pu passer pendant que la page restait ouverte.
+    if (!estCreneauAVenir(instantVisite(selectedDate, selectedTime))) { setError(MESSAGE_HEURE_PASSEE); return }
     if (!bienId) { setError("Impossible d'envoyer la demande : bien non identifié"); return }
     // Sans le bien, les frais de visite sont inconnus : on ne laisse pas réserver une visite annoncée à tort « gratuite ».
     if (!bien) { setError("Les informations du bien ne sont pas chargées. Réessayez avant d'envoyer la demande."); return }
@@ -176,9 +177,7 @@ export default function ReservationPage() {
     setError('')
     setSubmitting(true)
     try {
-      const [h, m] = selectedTime.split(':').map(Number)
-      const dt = new Date(selectedDate); dt.setHours(h, m, 0, 0)
-      await visitesApi.reserverVisite(Number(bienId), dt.toISOString())
+      await visitesApi.reserverVisite(Number(bienId), instantVisite(selectedDate, selectedTime).toISOString())
       track('visite_demandee')
       suggestPush()
 
@@ -286,18 +285,12 @@ export default function ReservationPage() {
       </div>
       <div className="flex flex-wrap gap-2">
         {(() => {
-          const { hour: curH, minute: curM } = gmt1Now()
-          const { y, m, d } = gmt1TodayParts()
-          const isDateToday = (
-            selectedDate.getFullYear() === y &&
-            selectedDate.getMonth()    === m &&
-            selectedDate.getDate()     === d
-          )
+          // Plan 2.10 : comme l'app mobile, seulement les heures à venir (avant : l'heure en cours restait proposée jusqu'à la 45e minute).
           const visibleSlots = TIME_SLOTS.filter(h =>
-            !isDateToday || h > curH || (h === curH && curM < 45)
+            estCreneauAVenir(instantVisite(selectedDate, `${String(h).padStart(2, '0')}:00`))
           )
 
-          if (isDateToday && visibleSlots.length === 0) return (
+          if (visibleSlots.length === 0) return (
             <div className="w-full py-3 px-4 rounded-xl flex items-start gap-2.5"
               style={{ background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.25)' }}>
               <svg className="w-4 h-4 mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="var(--c-amber-600)" strokeWidth={2}>
@@ -339,7 +332,7 @@ export default function ReservationPage() {
           Autre…
         </button>
       </div>
-      <input ref={timeInputRef} type="time" aria-label="Heure de visite personnalisée" value={selectedTime} onChange={e => setSelectedTime(e.target.value)} className="sr-only" />
+      <input ref={timeInputRef} type="time" aria-label="Heure de visite personnalisée" value={selectedTime} onChange={e => choisirHeureLibre(e.target.value)} className="sr-only" />
       {selectedTime && (
         <div className="flex items-center gap-2 mt-3 px-3 py-2 rounded-[10px]" style={{ background: 'rgba(34,197,94,0.08)' }}>
           <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="var(--c-green)" strokeWidth={2}>
