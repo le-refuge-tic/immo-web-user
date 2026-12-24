@@ -1,3 +1,4 @@
+import EnTetePage from '../../components/EnTetePage'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { walletApi } from '../../api/walletApi'
@@ -157,52 +158,47 @@ function ClientWalletView() {
   }
 
   return (
-    <div className="min-h-full flex flex-col">
-      <div className="flex-shrink-0 px-5 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] md:pt-6 pb-6"
-        style={{ background: `linear-gradient(135deg, ${withAlpha(color, 'CC')}, ${color})`, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}>
+    <div className="min-h-full flex flex-col" style={{ background: 'var(--h-page)' }}>
+      <EnTetePage titre="Mon portefeuille" onRetour={() => navigate(-1)} />
+      <div className="flex-shrink-0 px-5 pt-5">
         <div className="max-w-2xl mx-auto">
-          <div className="flex items-center gap-4 mb-5">
-            <button aria-label="Retour" onClick={() => navigate(-1)} className="w-10 h-10 flex items-center justify-center rounded-xl flex-shrink-0"
-              style={{ background: 'rgba(255,255,255,0.15)' }}>
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <h1 className="text-white font-bold text-lg">Mon portefeuille</h1>
-          </div>
-          <div className="flex gap-2 mb-5">
+          <div className="flex gap-2 mb-4">
             {(['cotisation', 'epargne'] as WType[]).map(t => (
               <button key={t} onClick={() => setTab(t)}
-                className="flex-1 py-2.5 rounded-xl text-sm font-bold transition-colors"
-                style={tab === t ? { background: 'white', color } : { background: 'rgba(255,255,255,0.15)', color: 'white' }}>
+                className="flex-1 py-2.5 rounded-xl border text-sm font-bold transition-colors cursor-pointer"
+                style={tab === t
+                  ? { background: 'var(--h-active-bg)', color: 'var(--h-active-fg)', borderColor: 'var(--h-active-bg)' }
+                  : { background: 'var(--h-surface)', color: 'var(--h-muted)', borderColor: 'var(--h-border)' }}>
                 {W_LABEL[t]}
               </button>
             ))}
           </div>
-          <div className="rounded-2xl p-5 text-white" style={{ background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.18)' }}>
-            <p className="text-white/70 text-xs uppercase tracking-wide mb-1">Solde {W_LABEL[tab].toLowerCase()}</p>
-            <p className="text-3xl font-bold mb-1">{loading ? '…' : noData ? '—' : `${solde.toLocaleString('fr-FR')} FCFA`}</p>
-            <p className="text-white/50 text-caption mb-4">Mis à jour : {wallets[tab]?.updated_at ? formatDate(wallets[tab].updated_at) : '—'}</p>
+          <div className="surface-panel p-5">
+            <p className="text-text-grey text-xs mb-1">Solde {W_LABEL[tab].toLowerCase()}</p>
+            <p className="text-3xl font-bold text-text-dark mb-1">{loading ? '…' : noData ? '—' : `${solde.toLocaleString('fr-FR')} FCFA`}</p>
+            <p className="text-text-grey text-caption mb-4">Mis à jour : {wallets[tab]?.updated_at ? formatDate(wallets[tab].updated_at) : '—'}</p>
             {tab === 'cotisation' ? (
               <div className="space-y-2.5">
                 <button onClick={() => navigate('/locataire')} disabled={solde <= 0}
-                  className="w-full py-3 rounded-xl font-bold text-sm disabled:opacity-50" style={{ background: 'white', color }}>
+                  className="w-full py-3 rounded-xl font-bold text-sm disabled:opacity-50" style={{ background: 'var(--h-active-bg)', color: 'var(--h-active-fg)' }}>
                   Payer un loyer avec ma cotisation
                 </button>
                 <button onClick={() => navigate('/portefeuille/recharger/cotisation')}
-                  className="w-full py-3 rounded-xl font-bold text-sm text-white border" style={{ borderColor: 'rgba(255,255,255,0.4)' }}>
+                  className="w-full py-3 rounded-xl font-bold text-sm text-text-dark border" style={{ borderColor: 'var(--h-border)' }}>
                   Recharger ma cotisation
                 </button>
               </div>
             ) : (
               <div className="space-y-2.5">
                 <button onClick={() => navigate('/portefeuille/recharger/epargne')}
-                  className="w-full py-3 rounded-xl font-bold text-sm" style={{ background: 'white', color }}>
+                  className="w-full py-3 rounded-xl font-bold text-sm" style={{ background: 'var(--h-active-bg)', color: 'var(--h-active-fg)' }}>
                   Recharger mon épargne
                 </button>
                 <button onClick={() => setShowRetrait(true)} disabled={solde <= 0} aria-describedby={solde <= 0 ? 'retrait-indispo' : undefined}
-                  className="w-full py-3 rounded-xl font-bold text-sm text-white border disabled:opacity-50" style={{ borderColor: 'rgba(255,255,255,0.4)' }}>
+                  className="w-full py-3 rounded-xl font-bold text-sm text-text-dark border disabled:opacity-50" style={{ borderColor: 'var(--h-border)' }}>
                   Retirer
                 </button>
-                {solde <= 0 && <p id="retrait-indispo" className="text-white/80 text-xs text-center">Retrait indisponible : votre solde est de 0 FCFA. Rechargez d'abord votre épargne.</p>}
+                {solde <= 0 && <p id="retrait-indispo" className="text-text-grey text-xs text-center">Retrait indisponible : votre solde est de 0 FCFA. Rechargez d'abord votre épargne.</p>}
               </div>
             )}
           </div>
@@ -385,32 +381,18 @@ function WalletCommissionsView() {
   const totalFiltre = filteredTx.reduce((s, t) => s + montantOf(t), 0)
 
   return (
-    <div className="min-h-full flex flex-col">
-      {/* Header */}
-      <div className="flex-shrink-0 px-5 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] md:pt-6 pb-6"
-        style={{ background: 'linear-gradient(135deg,#1A1A2E,var(--c-brand))', borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}>
-        <div className="max-w-2xl mx-auto">
-          <div className="flex items-center gap-4 mb-6">
-            <button aria-label="Retour" onClick={() => navigate(-1)} className="w-10 h-10 flex items-center justify-center rounded-xl flex-shrink-0"
-              style={{ background: 'rgba(255,255,255,0.12)' }}>
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <div>
-              <h1 className="text-white font-bold text-lg">Mon Portefeuille</h1>
-              <p className="text-white/60 text-xs">Solde & transactions</p>
-            </div>
-          </div>
-          {/* Balance card */}
-          <div className="rounded-2xl p-5 text-white" style={{ background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.15)' }}>
-            <p className="text-white/60 text-xs uppercase tracking-wide mb-1">Solde disponible</p>
-            <p className="text-3xl font-bold mb-4">{loading ? '…' : noData ? '—' : `${solde.toLocaleString('fr-FR')} FCFA`}</p>
-            <button onClick={() => setShowRetrait(true)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm"
-              style={{ background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.3)' }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2} className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8l-8 8-8-8"/></svg>
-              Demander un retrait
-            </button>
-          </div>
+    <div className="min-h-full flex flex-col" style={{ background: 'var(--h-page)' }}>
+      <EnTetePage titre="Mon portefeuille" sousTitre="Solde et transactions" onRetour={() => navigate(-1)} />
+      <div className="flex-shrink-0 px-5 pt-5">
+        <div className="max-w-2xl mx-auto surface-panel p-5">
+          <p className="text-text-grey text-xs mb-1">Solde disponible</p>
+          <p className="text-3xl font-bold text-text-dark mb-4">{loading ? '…' : noData ? '—' : `${solde.toLocaleString('fr-FR')} FCFA`}</p>
+          <button onClick={() => setShowRetrait(true)}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm"
+            style={{ background: 'var(--h-active-bg)', color: 'var(--h-active-fg)' }}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8l-8 8-8-8"/></svg>
+            Demander un retrait
+          </button>
         </div>
       </div>
 
@@ -461,7 +443,7 @@ function WalletCommissionsView() {
                     className="flex-1 py-3.5 rounded-xl border border-divider font-bold text-sm text-text-grey">Annuler</button>
                   <button onClick={() => { setRetraitError(''); setConfirmOpen(true) }} disabled={!montant || !!montantMessage || !!blocage || !operateur}
                     className="flex-1 py-3.5 rounded-xl text-white font-bold text-sm disabled:opacity-50"
-                    style={{ background: 'linear-gradient(135deg,var(--c-brand),var(--c-violet))' }}>
+                    style={{ background: 'var(--h-active-bg)' }}>
                     Continuer
                   </button>
                 </div>
@@ -534,7 +516,7 @@ function WalletCommissionsView() {
               <>
                 {/* Résumé */}
                 <div className="rounded-2xl p-4 mb-4 text-white flex items-center justify-between"
-                  style={{ background: 'linear-gradient(135deg,var(--c-brand),var(--c-violet))', boxShadow: '0 8px 24px rgba(75,107,255,0.25)' }}>
+                  style={{ background: 'var(--h-active-bg)' }}>
                   <div>
                     <p className="text-white/70 text-xs">Total{filter !== 'Tous' ? ` (${filter})` : ''}</p>
                     <p className="text-xl font-bold mt-0.5">{totalFiltre.toLocaleString('fr-FR')} FCFA</p>

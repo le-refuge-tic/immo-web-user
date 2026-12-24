@@ -174,7 +174,7 @@ export function Recapitulatif({ sections, totaux, manques, allerA }: {
       {sections.map(s => (
         <section key={s.titre} aria-label={s.titre} className="rounded-2xl border border-[var(--p-border)] bg-[var(--p-card)] p-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[var(--p-muted)]">{s.titre}</h3>
+            <h3 className="text-[11px] font-extrabold text-[var(--p-muted)]">{s.titre}</h3>
             <button type="button" onClick={() => allerA(s.etape)} aria-label={`Modifier : ${s.titre}`} className="text-xs font-bold text-[var(--p-accent-text)]">Modifier</button>
           </div>
           {s.lignes.length

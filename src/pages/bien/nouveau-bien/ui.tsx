@@ -23,7 +23,7 @@ export function Section({ title, required, htmlFor }: { title: string; required?
   const Titre = htmlFor ? 'label' : 'p'
   return (
     <div className="flex items-center gap-2 mb-3">
-      <Titre htmlFor={htmlFor} className="text-caption font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--p-muted)' }}>{title}</Titre>
+      <Titre htmlFor={htmlFor} className="text-caption font-bold" style={{ color: 'var(--p-muted)' }}>{title}</Titre>
       {required && (
         <span className="text-micro font-bold px-1.5 py-0.5 rounded"
           style={{ color: BLUE, background: withAlpha(BLUE, '20') }}>Obligatoire</span>
