@@ -11,6 +11,8 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+## [0.6.0] - 2026-12-24
+
 ### Modifié (pages légales, retours du 23/12)
 - CGU, inscription : le mot « obligatoirement » est retiré ; confidentialité : la note ne parle plus de caractère « obligatoire ».
 - CGU, article 9 : la liste des clauses du bail est remplacée par le renvoi à la loi n° 2018-12.
@@ -527,7 +529,8 @@ Premières corrections de l'audit (équipe, 24/09 au 01/10) et refonte des lots 
 
 État audité : commit `9b1515d`, référence du rapport d'audit frontend du 26/09/2026.
 
-[Non publié]: https://github.com/le-refuge-tic/immo-web-user/compare/v0.5.0...HEAD
+[Non publié]: https://github.com/le-refuge-tic/immo-web-user/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/le-refuge-tic/immo-web-user/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/le-refuge-tic/immo-web-user/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/le-refuge-tic/immo-web-user/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/le-refuge-tic/immo-web-user/compare/v0.2.0...v0.3.0
