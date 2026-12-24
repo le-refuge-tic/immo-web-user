@@ -8,13 +8,9 @@ import { motion, AnimatePresence, useReducedMotion, type Transition } from 'fram
 import type { LoginPayload } from '../../types/session'
 import { estOtpRequise, type RegisterBody } from '../../types/auth'
 import { Eye, EyeOff, Search, Home, Check, ShieldCheck, AlertTriangle, Loader2, Lock, ChevronDown, Mail } from 'lucide-react'
-import { ImageSlider } from './image-slider'
 import { CountryFlag } from './auth/CountryFlag'
 import logoUrl from '../../assets/REFUGE-LOGO.webp'
-import slide1 from '../../assets/onboarding-1.webp'
-import slide2 from '../../assets/onboarding-2.webp'
-import slide3 from '../../assets/onboarding-3.webp'
-import slide4 from '../../assets/hero-interior.webp'
+import heroImg from '../../assets/hero-interior.webp'
 import '../../pages/auth/authNew.css'
 import { toInternationalPhone, PHONE_PLACEHOLDER } from '../../utils/phone'
 import { track } from '../../lib/analytics'
@@ -57,22 +53,6 @@ const ROLES: RoleOption[] = [
   { key: 'proprietaire', label: 'Je suis propriétaire', desc: 'Je mets mon bien en location/vente', icon: <Home size={20} /> },
 ]
 
-// Slide de marque : fond seul. Logo, nom et accroche sont déjà dans le panneau fixe (SidePanel) ;
-// les répéter ici les faisait se chevaucher.
-function BrandSlide() {
-  return (
-    <div
-      className="w-full h-full"
-      style={{
-        // couleur-libre : dégradé d'illustration du panneau de connexion, identique dans les deux thèmes
-        background: 'linear-gradient(160deg, #0A0E1A 0%, #14192B 45%, #1E1533 100%)',
-      }}
-    />
-  )
-}
-
-const SLIDES = [<BrandSlide key="brand" />, slide1, slide2, slide3, slide4]
-
 const PITCH_ITEMS = [
   'Maisons, appartements et terrains à louer ou à acheter',
   'Réservez des visites en quelques clics',
@@ -85,40 +65,30 @@ const stepVariants = {
   exit: (dir: number) => ({ x: dir * -24, opacity: 0 }),
 }
 
-// ── Panneau gauche : ImageSlider + overlay REFUGE ──────────────────────────
+// ── Panneau gauche : même photo et même bleu nuit que l’accueil ────────────
 export function SidePanel() {
   return (
     <div className="auth-side hidden lg:flex">
-      <ImageSlider slides={SLIDES} interval={4000} className="absolute inset-0" />
+      <img src={heroImg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="auth-side-voile absolute inset-0" />
 
-      {/* Overlay gradient pour lisibilité */}
-      <div className="absolute inset-0 bg-gradient-to-t from-text-dark/80 via-text-dark/20 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-r from-brand/30 to-transparent" />
-
-
-      {/* Contenu sur l'overlay */}
       <div className="relative z-10 flex flex-col h-full p-8 justify-between">
-        {/* Logo */}
-        <div className="flex items-center gap-3">
-          <img src={logoUrl} alt="REFUGE" className="w-20 h-20 object-contain drop-shadow-lg" />
-          <span className="text-white text-xl font-black tracking-tight drop-shadow">REFUGE</span>
-        </div>
+        <span className="logo-tile flex h-20 w-20 items-center justify-center rounded-2xl">
+          <img src={logoUrl} alt="REFUGE" className="w-16 h-16 object-contain" />
+        </span>
 
-        {/* Tagline + pitch en bas */}
         <div>
-          <p className="text-white text-3xl font-black leading-tight tracking-tight drop-shadow-lg mb-5">
-            Trouvez votre<br />
-            <span className="text-secondary">logement idéal</span><br />
-            au Bénin
+          <p className="text-white text-3xl font-bold leading-tight tracking-tight mb-5 max-w-md">
+            Trouvez votre logement au Bénin, visitez-le en confiance.
           </p>
-          <div className="flex flex-col gap-2">
+          <ul className="flex flex-col gap-2">
             {PITCH_ITEMS.map(text => (
-              <div key={text} className="flex items-center gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" />
-                <span className="text-white/90 text-sm font-medium drop-shadow">{text}</span>
-              </div>
+              <li key={text} className="flex items-center gap-2.5 text-white/90 text-sm font-medium">
+                <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'var(--h-on-night-accent)' }} aria-hidden="true" />
+                {text}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </div>
@@ -162,7 +132,7 @@ export function PrimaryButton({
       onClick={onClick}
       whileTap={{ scale: 0.985 }}
       className={cn(
-        'relative flex w-full items-center justify-center gap-2 rounded-xl h-10 text-[14px] font-bold bg-primary text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2',
+        'relative flex w-full items-center justify-center gap-2 rounded-xl h-11 text-[14px] font-bold bg-[var(--h-night)] text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2',
         className,
       )}
     >
@@ -815,7 +785,7 @@ export function AuthSwitch({ defaultMode = 'login' }: { defaultMode?: 'login' | 
       <div className="auth-panel">
         <div className="auth-form-inner">
           <div className="flex justify-center mb-3">
-            <img src={logoUrl} alt="REFUGE" className="w-20 h-20 object-contain drop-shadow-md" />
+            <img src={logoUrl} alt="REFUGE" className="logo-refuge w-20 h-20 object-contain drop-shadow-md" />
           </div>
 
           <ModeToggle mode={mode} onChange={setMode} />

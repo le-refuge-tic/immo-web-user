@@ -13,7 +13,6 @@ export default function SuggestDropdown({ suggestions, onPick, tk }: {
         background: tk.suggestBg,
         border: `1px solid ${tk.suggestBdr}`,
         boxShadow: '0 8px 32px rgba(0,0,0,0.18)',
-        backdropFilter: 'blur(32px)',
       }}
     >
       {suggestions.map((q, i) => (

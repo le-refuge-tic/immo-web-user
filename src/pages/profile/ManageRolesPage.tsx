@@ -207,7 +207,7 @@ export default function ManageRolesPage() {
                   </div>
 
                   {activating === r.key && (
-                    <div className="mx-4 mb-4 px-4 pt-3 pb-4 rounded-xl space-y-3" style={{ background: '#F8FAFC', border: '1px solid rgba(0,0,0,0.06)' }}>
+                    <div className="mx-4 mb-4 px-4 pt-3 pb-4 rounded-xl space-y-3" style={{ background: 'var(--surface-g)', border: '1px solid rgba(0,0,0,0.06)' }}>
                       <p className="text-sm font-semibold text-text-dark">Justification (optionnelle)</p>
                       <textarea value={justif} onChange={e => setJustif(e.target.value)} rows={2}
                         placeholder="Ex: Je souhaite aussi proposer des biens à la vente"

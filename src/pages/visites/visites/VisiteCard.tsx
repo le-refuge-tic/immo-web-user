@@ -30,7 +30,7 @@ export function VisiteCard({ visite: v, onAnnuler, onAccepterCP, onRefuserCP, on
   const isEchouee = isEchoueeVisite(v)
   const isDatePassee = isDatePasseeVisite(v)
   const isExpiree = estCreneauExpire(v)
-  const meta = isEchouee ? STATUT_META.echouee : isExpiree ? STATUT_META.expiree : (STATUT_META[v.statut] || { label: v.statut, color: 'var(--c-grey)', bg: '#F4F6FA' })
+  const meta = isEchouee ? STATUT_META.echouee : isExpiree ? STATUT_META.expiree : (STATUT_META[v.statut] || { label: v.statut, color: 'var(--c-grey)', bg: 'var(--surface-g)' })
   const bien = v.bien
   const typeStr = bien ? bienTypeLabel(bien) : 'Bien'
   const isCP = v.statut === 'contre_proposee' && !isEchouee && !isExpiree

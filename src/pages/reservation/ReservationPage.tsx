@@ -57,14 +57,6 @@ function resolveUrl(url: string) {
   return url.startsWith('http') ? url : `${IMG_BASE}${url}`
 }
 
-const GLASS = {
-  background: 'rgba(255,255,255,0.80)',
-  backdropFilter: 'blur(40px) saturate(160%)',
-  WebkitBackdropFilter: 'blur(40px) saturate(160%)',
-  border: '1px solid rgba(255,255,255,0.9)',
-  boxShadow: '0 4px 24px rgba(0,0,0,0.07)',
-} as const
-
 export default function ReservationPage() {
   const { bienId } = useParams<{ bienId: string }>()
   const navigate = useNavigate()
@@ -202,11 +194,11 @@ export default function ReservationPage() {
   // ── Blocs réutilisables ──────────────────────────────────────────────
 
   const PropertyCard = () => !loadingBien && !bien && bienError ? (
-    <div className="rounded-2xl" style={GLASS}>
+    <div className="surface-panel">
       <ErrorState title="Impossible de charger le bien" hint="Les frais et les informations du bien ne sont pas disponibles." onRetry={chargerBien} className="py-6" />
     </div>
   ) : !loadingBien && bien ? (
-    <div className="rounded-2xl overflow-hidden flex gap-3 p-3" style={GLASS}>
+    <div className="surface-panel overflow-hidden flex gap-3 p-3">
       {cover
         ? <img loading="lazy" src={cover} alt="" className="w-16 h-16 rounded-xl object-cover flex-shrink-0" />
         : <div className="w-16 h-16 rounded-xl flex-shrink-0" style={{ background: 'rgba(75,107,255,0.1)' }} />
@@ -225,7 +217,7 @@ export default function ReservationPage() {
   ) : null
 
   const CalendarCard = () => (
-    <div className="rounded-2xl p-5 md:max-w-sm" style={GLASS}>
+    <div className="surface-panel p-5">
       <div className="flex items-center justify-between mb-4">
         <button aria-label="Mois précédent" onClick={prevMonth} className="w-9 h-9 flex items-center justify-center rounded-[10px]" style={{ background: 'rgba(0,0,0,0.05)' }}>
           <svg className="w-5 h-5 text-text-dark" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
@@ -257,14 +249,14 @@ export default function ReservationPage() {
                 timeInputRef.current?.showPicker?.()
               }, 100)
             }} disabled={past}
-              className="aspect-square flex flex-col items-center justify-center rounded-[10px] transition-all"
+              className="h-11 flex flex-col items-center justify-center rounded-[10px] transition-colors"
               style={{
                 background: sel ? 'var(--c-brand)' : todayDay && !sel ? 'rgba(75,107,255,0.08)' : 'transparent',
                 border: todayDay && !sel ? '1.5px solid rgba(75,107,255,0.4)' : 'none',
-                opacity: past ? 0.3 : 1,
+                opacity: past ? 0.45 : 1,
               }}>
               <span className="text-[13px] font-semibold leading-none"
-                style={{ color: sel ? 'rgb(255,255,255)' : past ? '#ccc' : '#1A1A2E', fontWeight: sel || todayDay ? 700 : 500 }}>
+                style={{ color: sel ? 'rgb(255,255,255)' : past ? 'var(--h-muted)' : 'var(--h-text)', fontWeight: sel || todayDay ? 700 : 500 }}>
                 {day}
               </span>
               {!past && !sel && <span className="w-1 h-1 rounded-full mt-0.5" style={{ background: 'rgba(34,197,94,0.7)' }} />}
@@ -276,7 +268,7 @@ export default function ReservationPage() {
   )
 
   const TimeCard = () => (
-    <div ref={timeSectionRef} className="rounded-2xl p-5" style={GLASS}>
+    <div ref={timeSectionRef} className="surface-panel p-5">
       <div className="flex items-center justify-between mb-3.5">
         <p className="text-sm font-bold text-text-dark">Heure souhaitée</p>
         <span className="text-caption font-semibold px-2.5 py-1 rounded-lg" style={{ background: 'rgba(75,107,255,0.08)', color: 'var(--tx-blue)' }}>
@@ -313,10 +305,9 @@ export default function ReservationPage() {
               <button key={h} onClick={() => setSelectedTime(value)}
                 className="px-4 py-2.5 rounded-xl text-[13px] font-semibold transition-all"
                 style={{
-                  background: sel ? 'var(--c-brand)' : 'rgb(255,255,255)',
-                  color: sel ? 'rgb(255,255,255)' : '#1A1A2E',
-                  border: `${sel ? 1.5 : 1}px solid ${sel ? 'var(--c-brand)' : 'var(--c-line)'}`,
-                  boxShadow: sel ? '0 3px 8px rgba(75,107,255,0.25)' : 'none',
+                  background: sel ? 'var(--h-active-bg)' : 'var(--h-surface)',
+                  color: sel ? 'var(--h-active-fg)' : 'var(--h-text)',
+                  border: `1px solid ${sel ? 'var(--h-active-bg)' : 'var(--h-border)'}`,
                 }}>
                 {String(h).padStart(2, '00')}h00
               </button>
@@ -325,7 +316,7 @@ export default function ReservationPage() {
         })()}
         <button onClick={() => timeInputRef.current?.showPicker?.() || timeInputRef.current?.click()}
           className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold"
-          style={{ background: 'rgba(0,0,0,0.04)', border: '1px solid var(--c-line)', color: 'var(--tx-muted)' }}>
+          style={{ background: 'var(--h-page)', border: '1px solid var(--h-border)', color: 'var(--h-muted)' }}>
           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
             <circle cx="12" cy="13" r="8" /><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4l2 2M9 3h6" />
           </svg>
@@ -345,7 +336,7 @@ export default function ReservationPage() {
   )
 
   const PeopleCard = () => (
-    <div className="rounded-2xl p-5 flex items-center gap-3" style={GLASS}>
+    <div className="surface-panel p-5 flex items-center gap-3">
       <div className="w-11 h-11 flex items-center justify-center rounded-[12px] flex-shrink-0" style={{ background: 'rgba(75,107,255,0.1)' }}>
         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="var(--c-brand)" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -371,19 +362,19 @@ export default function ReservationPage() {
   )
 
   const SummaryCard = () => (
-    <div className="rounded-[18px] p-5" style={{ background: 'linear-gradient(135deg, #1A1A2E 0%, var(--c-navy-deep) 100%)', boxShadow: '0 6px 16px rgba(15,52,96,0.3)' }}>
-      <p className="text-white/70 text-[13px] font-semibold mb-3">Récapitulatif</p>
+    <div className="surface-panel p-5">
+      <p className="text-base font-bold mb-3" style={{ color: 'var(--h-text)' }}>Récapitulatif</p>
       <SummaryRow icon="calendar" label="Date" value={`${selectedDate.getDate()} ${MONTH_SHORT[selectedDate.getMonth()]} ${selectedDate.getFullYear()}`} />
       <div className="h-2.5" />
       <SummaryRow icon="clock" label="Heure souhaitée" value={selectedTime ? selectedTime.replace(':', 'h') : 'Non sélectionnée'} />
       <div className="h-2.5" />
       <SummaryRow icon="people" label="Personnes" value={`${travelers} personne${travelers > 1 ? 's' : ''}`} />
-      <div className="my-3 border-t border-white/20" />
-      <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-[8px]" style={{ background: 'rgba(255,255,255,0.08)' }}>
-        <svg className="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.54)" strokeWidth={2}>
+      <div className="my-3 border-t" style={{ borderColor: 'var(--h-border)' }} />
+      <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-[8px]" style={{ background: 'var(--h-page)' }}>
+        <svg className="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="var(--h-muted)" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <p className="text-caption" style={{ color: 'rgba(255,255,255,0.54)' }}>{!bien ? 'Les frais de visite ne sont pas disponibles' : frais > 0 ? 'Les frais de visite seront prélevés à la confirmation' : 'Cette visite est gratuite'}</p>
+        <p className="text-caption" style={{ color: 'var(--h-muted)' }}>{!bien ? 'Les frais de visite ne sont pas disponibles' : frais > 0 ? 'Les frais de visite seront prélevés à la confirmation' : 'Cette visite est gratuite'}</p>
       </div>
     </div>
   )
@@ -393,8 +384,8 @@ export default function ReservationPage() {
   // d'activer le profil prospect en un clic plutôt que de le laisser buter sur un 403.
   const ActivateProspectBtn = () => (
     <button onClick={activerRoleProspect} disabled={activatingRole}
-      className="w-full py-4 rounded-[16px] font-bold text-white flex items-center justify-center gap-2 transition-all"
-      style={{ background: 'var(--c-brand)', boxShadow: '0 4px 12px rgba(75,107,255,0.35)' }}>
+      className="w-full py-4 rounded-xl font-bold text-white flex items-center justify-center gap-2 transition-all"
+      style={{ background: 'var(--h-active-bg)' }}>
       {activatingRole
         ? <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
         : <span>Activer le profil prospect pour réserver</span>
@@ -412,12 +403,12 @@ export default function ReservationPage() {
 
   const SubmitBtn = ({ full = false }) => !peutReserver ? <ActivateProspectBtn /> : (
     <button onClick={handleSubmit} disabled={submitting || !selectedTime || !bien}
-      className={`${full ? 'w-full' : 'w-full'} py-4 rounded-[16px] font-bold text-white flex items-center justify-center gap-2 transition-all`}
-      style={{ background: !selectedTime ? 'var(--c-line)' : 'var(--c-brand)', boxShadow: selectedTime ? '0 4px 12px rgba(75,107,255,0.35)' : 'none' }}>
+      className={`${full ? 'w-full' : 'w-full'} py-4 rounded-xl font-bold text-white flex items-center justify-center gap-2 transition-all`}
+      style={!selectedTime ? { background: 'var(--h-border)', color: 'var(--h-muted)' } : { background: 'var(--h-active-bg)' }}>
       {submitting
         ? <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
         : <>
-          <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2}>
+          <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
           </svg>
           <span>Envoyer ma demande de visite</span>
@@ -427,31 +418,25 @@ export default function ReservationPage() {
   )
 
   return (
-    <div className="min-h-full flex flex-col">
+    <div className="min-h-full flex flex-col" style={{ background: 'var(--h-page)' }}>
 
       {/* ── Header ── */}
-      <div className="flex-shrink-0 px-5 md:px-8 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] md:pt-6 pb-5 md:pb-5"
-        style={{ background: 'linear-gradient(135deg, #1A1A2E 0%, var(--c-navy-deep) 100%)', borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}>
-        <div className="max-w-5xl mx-auto flex items-center gap-4">
-          <button aria-label="Retour" onClick={() => navigate(-1)} className="w-10 h-10 flex items-center justify-center rounded-[11px] flex-shrink-0" style={{ background: 'rgba(255,255,255,0.12)' }}>
-            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
-          </button>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-white font-bold text-lg">Proposer une visite</h1>
-            <p className="text-white/60 text-xs mt-0.5">Choisissez le créneau qui vous convient</p>
-          </div>
-          <div className="flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] flex-shrink-0" style={{ background: 'rgba(75,107,255,0.25)', border: '1px solid rgba(75,107,255,0.5)' }}>
-            <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span className="text-white text-caption font-bold">{bien ? <PrixVisite montant={frais} compact /> : '—'}</span>
-          </div>
+      <div className="flex-shrink-0 w-full max-w-5xl mx-auto px-5 lg:px-8 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] md:pt-6 flex items-center gap-3">
+        <button aria-label="Retour" onClick={() => navigate(-1)} className="surface-panel w-10 h-10 flex items-center justify-center flex-shrink-0" style={{ borderRadius: 12 }}>
+          <svg className="w-5 h-5 text-text-dark" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <div className="flex-1 min-w-0">
+          <h1 className="font-bold text-xl" style={{ color: 'var(--h-text)' }}>Proposer une visite</h1>
+          <p className="text-xs mt-0.5" style={{ color: 'var(--h-muted)' }}>Choisissez le créneau qui vous convient</p>
+        </div>
+        <div className="surface-panel px-3 py-1.5 flex-shrink-0 text-right" style={{ borderRadius: 10 }}>
+          <p className="text-micro" style={{ color: 'var(--h-muted)' }}>Visite</p>
+          <p className="text-sm font-bold" style={{ color: 'var(--h-text)' }}>{bien ? <PrixVisite montant={frais} compact /> : '—'}</p>
         </div>
       </div>
 
       {/* ── MOBILE / TABLETTE ── */}
-      <div className="lg:hidden flex-1 overflow-y-auto pb-28 px-5 md:px-10 pt-5 md:pt-8 space-y-4 md:max-w-xl md:mx-auto md:w-full">
+      <div className="lg:hidden flex-1 overflow-y-auto pb-28 px-5 md:px-10 pt-5 space-y-4 md:max-w-xl md:mx-auto md:w-full">
         <PropertyCard />
         <CalendarCard />
         <TimeCard />
@@ -469,7 +454,7 @@ export default function ReservationPage() {
 
       {/* ── DESKTOP : deux colonnes ── */}
       <div className="hidden lg:block flex-1">
-        <div className="max-w-5xl mx-auto px-8 py-8 grid grid-cols-[1fr_340px] gap-8 items-start">
+        <div className="max-w-5xl mx-auto px-8 py-6 grid grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
 
           {/* Colonne gauche — formulaire */}
           <div className="space-y-4">
@@ -496,7 +481,7 @@ export default function ReservationPage() {
       </div>
 
       {/* ── Bouton fixe — mobile/tablette uniquement ── */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[60] bg-white border-t border-divider px-5 py-3 safe-bottom">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[60] border-t px-5 py-3 safe-bottom" style={{ background: 'var(--h-surface)', borderColor: 'var(--h-border)' }}>
         <SubmitBtn />
       </div>
 
@@ -537,16 +522,16 @@ export default function ReservationPage() {
 
 function SummaryRow({ icon, label, value }: { icon: string; label: string; value: string }) {
   const icons: Record<string, React.ReactElement> = {
-    calendar: <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.54)" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>,
-    clock: <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.54)" strokeWidth={2}><circle cx="12" cy="12" r="10" /><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2" /></svg>,
-    people: <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.54)" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>,
+    calendar: <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="var(--h-muted)" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>,
+    clock: <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="var(--h-muted)" strokeWidth={2}><circle cx="12" cy="12" r="10" /><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2" /></svg>,
+    people: <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="var(--h-muted)" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>,
   }
   return (
     <div className="flex items-center gap-2">
       {icons[icon]}
-      <span className="text-xs" style={{ color: 'rgba(255,255,255,0.54)' }}>{label}</span>
+      <span className="text-xs" style={{ color: 'var(--h-muted)' }}>{label}</span>
       <span className="flex-1" />
-      <span className="text-[13px] font-semibold text-white">{value}</span>
+      <span className="text-[13px] font-semibold text-text-dark">{value}</span>
     </div>
   )
 }

@@ -16,6 +16,32 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 - CGU, article 9 : la liste des clauses du bail est remplacée par le renvoi à la loi n° 2018-12.
 - CGU, article 12 : les frais FedaPay sont appliqués au paiement, pas au retrait.
 
+### Modifié (refonte des favoris, de la réservation et de la connexion, 23/12)
+- Même fond, mêmes panneaux et mêmes boutons bleu nuit que l’accueil.
+- Réservation : en-tête simple à la place du bandeau dégradé ; bouton d’envoi désactivé et jours passés du calendrier désormais lisibles.
+- Connexion : photo et accroche de l’accueil à la place du diaporama (ses points recouvraient le texte) ; en thème sombre, onglets et « Retour à l’accueil » restent lisibles.
+
+### Modifié (refonte de la fiche d’un bien, 23/12)
+- Fond uni, informations regroupées dans un panneau à sections, bouton « Réserver une visite » uni, biens à proximité au style des cartes.
+- Sans aucun frais renseigné, le bloc « Conditions à l’entrée » n’affiche plus « 0 FCFA » : il est masqué.
+- Téléphone : les boutons « Retour » et « Favori » posés sur la photo remontent en haut de celle-ci.
+
+### Modifié (refonte de la recherche, 23/12)
+- Mêmes surfaces que l’accueil : fond uni, colonne de filtres et barre mobile unies, pastilles et tri harmonisés, titres de filtres en texte normal.
+- La colonne de filtres ne laisse plus un vide de 70 px sous la barre du haut.
+
+### Modifié (refonte de l’accueil, 23/12)
+- Ordinateur : en-tête bleu nuit avec une seule barre de recherche (opération, ville ou quartier, type, budget) et des raccourcis par quartier ; le diaporama, le panneau flottant et les quatre chiffres clés sont retirés.
+- Dernières annonces en grille fixe (« À louer en ce moment », « À vendre en ce moment ») à la place des carrousels automatiques.
+- Barre du haut unie, cartes d’annonce, filtres, atouts, quartiers et pied de page harmonisés, en clair comme en sombre.
+
+### Corrigé (finitions d'interface, retours de l'équipe du 23/12)
+- Mode sombre : fiche de réservation du propriétaire, paiement d'intégration, avis de visite et espaces et rôles ne mélangent plus fonds clairs et cartes sombres.
+- Logo : icône regénérée depuis le logo complet (le bas était coupé) et posée sur une pastille blanche en mode sombre.
+- Inscription : le bouton « Terminer » garde sa hauteur sur mobile et reste lisible quand il est inactif.
+- Paiement d'intégration : sans visite éligible, le bloc « Payer » n'est plus affiché.
+
+
 ### Corrigé (contrat de bail et paiement d'intégration, recette du 09/12)
 - `/contrat-bail/:id` et `/paiement-integration/:id` ne s'ouvrent que pour une visite du compte, effectuée, avec intégration acceptée et pas encore payée (L-09). Sinon : « Aucun contrat à signer pour ce bien » / « Aucun paiement d'intégration pour ce bien ». Le serveur refusait déjà le paiement et la gestion via l'application pour un autre compte.
 

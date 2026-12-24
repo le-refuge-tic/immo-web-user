@@ -44,17 +44,17 @@ export default function FilterPanel({
     setEquipements(equipements.includes(code) ? equipements.filter(c => c !== code) : [...equipements, code])
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
 
       {/* Transaction */}
       <div>
-        <p id="filtre-transaction" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+        <p id="filtre-transaction" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
           Transaction
         </p>
         <div role="group" aria-labelledby="filtre-transaction" className="flex gap-1.5">
           {TRANSACTIONS.map(t => (
             <button key={t.key} onClick={() => setTransaction(t.key)} aria-pressed={transaction === t.key}
-              className="flex-1 min-h-[44px] py-2 rounded-xl text-xs font-semibold transition-all"
+              className="flex-1 min-h-[44px] py-2 rounded-lg text-[13px] font-medium transition-all"
               style={transaction === t.key ? tk.pillActive : tk.pillIdle}
             >
               {t.label}
@@ -65,13 +65,13 @@ export default function FilterPanel({
 
       {/* Type de bien */}
       <div>
-        <p id="filtre-type" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+        <p id="filtre-type" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
           Type de bien
         </p>
         <div role="group" aria-labelledby="filtre-type" className="flex flex-wrap gap-1.5">
           {TYPES.map(t => (
             <button key={t.key} onClick={() => setType(t.key)} aria-pressed={type === t.key}
-              className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
+              className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all"
               style={type === t.key ? tk.pillActive : tk.pillIdle}
             >
               {t.label}
@@ -83,7 +83,7 @@ export default function FilterPanel({
       {isGuesthouse && (
         <>
           <div>
-            <p id="filtre-capacite" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+            <p id="filtre-capacite" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
               Voyageurs (minimum)
             </p>
             <div role="group" aria-labelledby="filtre-capacite">
@@ -91,19 +91,19 @@ export default function FilterPanel({
             </div>
           </div>
           <div>
-            <p id="filtre-equipements" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+            <p id="filtre-equipements" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
               Équipements
             </p>
             <div role="group" aria-labelledby="filtre-equipements" className="flex flex-wrap gap-1.5">
               {EQUIPEMENTS_CLES.map(e => (
                 <button key={e.code} type="button" onClick={() => basculerEquipement(e.code)} aria-pressed={equipements.includes(e.code)}
-                  className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
+                  className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all"
                   style={equipements.includes(e.code) ? tk.pillActive : tk.pillIdle}>
                   {e.label}
                 </button>
               ))}
               <button type="button" onClick={() => setGarage(!garage)} aria-pressed={garage}
-                className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
+                className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all"
                 style={garage ? tk.pillActive : tk.pillIdle}>
                 Garage
               </button>
@@ -115,13 +115,13 @@ export default function FilterPanel({
       {isSalleFete && (
         <>
           <div>
-            <p id="filtre-evenement" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+            <p id="filtre-evenement" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
               Événement
             </p>
             <div role="group" aria-labelledby="filtre-evenement" className="flex flex-wrap gap-1.5">
               {EVENEMENTS_CLES.map(e => (
                 <button key={e.code} type="button" onClick={() => setEvenement(evenement === e.code ? '' : e.code)} aria-pressed={evenement === e.code}
-                  className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
+                  className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all"
                   style={evenement === e.code ? tk.pillActive : tk.pillIdle}>
                   {e.label}
                 </button>
@@ -129,13 +129,13 @@ export default function FilterPanel({
             </div>
           </div>
           <div>
-            <p id="filtre-capacite-salle" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+            <p id="filtre-capacite-salle" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
               Personnes (minimum)
             </p>
             <div role="group" aria-labelledby="filtre-capacite-salle" className="flex flex-wrap gap-1.5">
               {CAPACITES_SALLE.map(n => (
                 <button key={n} type="button" onClick={() => setCapaciteMin(capaciteMin === String(n) ? '' : String(n))} aria-pressed={capaciteMin === String(n)}
-                  className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
+                  className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all"
                   style={capaciteMin === String(n) ? tk.pillActive : tk.pillIdle}>
                   {n}+
                 </button>
@@ -143,19 +143,19 @@ export default function FilterPanel({
             </div>
           </div>
           <div>
-            <p id="filtre-equipements-salle" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+            <p id="filtre-equipements-salle" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
               Équipements
             </p>
             <div role="group" aria-labelledby="filtre-equipements-salle" className="flex flex-wrap gap-1.5">
               {EQUIPEMENTS_CLES_SALLE.map(e => (
                 <button key={e.code} type="button" onClick={() => basculerEquipement(e.code)} aria-pressed={equipements.includes(e.code)}
-                  className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
+                  className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all"
                   style={equipements.includes(e.code) ? tk.pillActive : tk.pillIdle}>
                   {e.label}
                 </button>
               ))}
               <button type="button" onClick={() => setParking(!parking)} aria-pressed={parking}
-                className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
+                className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all"
                 style={parking ? tk.pillActive : tk.pillIdle}>
                 Parking
               </button>
@@ -166,13 +166,13 @@ export default function FilterPanel({
 
       {/* Sous-type */}
       {!critereDedie && <div>
-        <p id="filtre-sous-type" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+        <p id="filtre-sous-type" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
           Sous-type
         </p>
         <div role="group" aria-labelledby="filtre-sous-type" className="flex flex-wrap gap-1.5">
           {SOUS_TYPES.map(t => (
             <button key={t.key} onClick={() => setSousType(sousType === t.key ? '' : t.key)} aria-pressed={sousType === t.key}
-              className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
+              className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all"
               style={sousType === t.key ? tk.pillActive : tk.pillIdle}
             >
               {t.label}
@@ -183,7 +183,7 @@ export default function FilterPanel({
 
       {/* Pièces */}
       {!critereDedie && <div>
-        <p id="filtre-pieces" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+        <p id="filtre-pieces" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
           Nombre de pièces
         </p>
         <div role="group" aria-labelledby="filtre-pieces">
@@ -195,7 +195,7 @@ export default function FilterPanel({
       {/* Superficie */}
       {showSuperficie && (
         <div>
-          <p id="filtre-superficie" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+          <p id="filtre-superficie" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
             Superficie (m²)
           </p>
           <div role="group" aria-labelledby="filtre-superficie" className="grid grid-cols-2 gap-2">
@@ -220,7 +220,7 @@ export default function FilterPanel({
 
       {/* Budget */}
       <div>
-        <p id="filtre-budget" className="block text-caption font-bold uppercase tracking-wider mb-2" style={{ color: tk.labelClr }}>
+        <p id="filtre-budget" className="block text-sm font-semibold mb-2" style={{ color: tk.textClr }}>
           {isSalleFete ? 'Prix par heure (FCFA)' : isGuesthouse ? 'Prix par nuit (FCFA)' : 'Budget (FCFA)'}
         </p>
         <div role="group" aria-labelledby="filtre-budget" className="flex flex-wrap gap-1.5 pb-1 mb-3">
@@ -230,11 +230,7 @@ export default function FilterPanel({
               <button key={p.max}
                 onClick={() => { setPrixMin(''); setPrixMax(active ? '' : String(p.max)) }}
                 className="flex-shrink-0 min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
-                style={active ? {
-                  background: 'rgba(255,107,53,0.14)',
-                  border: '1px solid rgba(255,107,53,0.40)',
-                  color: 'var(--c-accent)',
-                } : tk.pillIdle}
+                style={active ? tk.pillActive : tk.pillIdle}
               >
                 {p.label}
               </button>

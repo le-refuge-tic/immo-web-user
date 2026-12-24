@@ -38,16 +38,16 @@ export default function ListingsSection({
   const catLabel = [libelleType, libelleTransaction].filter(Boolean).join(' · ') || 'Annonces'
 
   return (
-    <div className="w-full px-4 md:px-6 lg:px-16 py-4 md:py-6 lg:py-8">
+    <div className="w-full max-w-[1180px] mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-6 lg:py-12">
 
       {/* Transaction : segment Tous · À louer · À vendre */}
       <Reveal animation="anim-slide-left" className="flex items-center gap-2 mb-3">
-        <div role="radiogroup" aria-label="Transaction" className="inline-flex p-1 rounded-2xl" style={tk.pillIdle}>
+        <div role="radiogroup" aria-label="Transaction" className="inline-flex p-1 rounded-xl" style={tk.pillIdle}>
           {TRANSACTIONS.map(t => (
             <button key={t.key || 'tous'} type="button" role="radio" aria-checked={transaction === t.key}
               onClick={() => setTransaction(t.key)}
-              className="px-3 sm:px-4 py-1.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all"
-              style={transaction === t.key ? tk.pillActive : undefined}>
+              className="px-3 sm:px-4 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all"
+              style={transaction === t.key ? tk.pillActive : { color: tk.textMuted }}>
               {t.label}
             </button>
           ))}
@@ -115,9 +115,9 @@ export default function ListingsSection({
           <p className="text-xs mt-1" style={{ color: tk.textMuted }}>Essayez de modifier vos filtres</p>
         </Reveal>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-5">
           {displayedBiens.map((bien, idx) => (
-            <Reveal key={bien.id} animation="anim-scale-in" delay={Math.min(idx * 60, 360)} className="card-lift">
+            <Reveal key={bien.id} animation="anim-scale-in" delay={Math.min(idx * 60, 360)}>
               <BienCard bien={bien} favoriteIds={favIds} onFavoriteToggle={onFavoriteToggle} />
             </Reveal>
           ))}

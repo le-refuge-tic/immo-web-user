@@ -1,7 +1,6 @@
 import { useAuth } from '../../context/useAuth'
 import { useTheme } from '../../context/useTheme'
 import { usePageTitle } from '../../utils/usePageTitle'
-import { useCarouselAutoplay } from '../../hooks/useCarouselAutoplay'
 import { matchLoc } from './home/constants'
 import { correspondAuFiltre } from '../../shared/biens/referentielTypes'
 import { useTokens } from './home/tokens'
@@ -9,7 +8,7 @@ import { useHomeSearch } from './home/useHomeSearch'
 import { useHomeListings } from './home/useHomeListings'
 import MobileHeader from './home/MobileHeader'
 import DesktopHero from './home/DesktopHero'
-import RecentCarousel from './home/RecentCarousel'
+import RecentRow from './home/RecentRow'
 import RecentMobile from './home/RecentMobile'
 import ListingsSection from './home/ListingsSection'
 import ServicesSection from './home/ServicesSection'
@@ -50,9 +49,6 @@ export default function HomePage() {
     .sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime())
     .slice(0, 8)
 
-  const locCarousel = useCarouselAutoplay(recentLocation.length)
-  const venteCarousel = useCarouselAutoplay(recentVente.length)
-
   const quartierCounts: Record<string, number> = {}
   for (const b of biens) {
     const q = b.localisation?.quartier?.trim()
@@ -60,38 +56,20 @@ export default function HomePage() {
   }
   const quartiersActifs = Object.keys(quartierCounts).sort((a, b) => a.localeCompare(b, 'fr'))
 
+  const quartiersEnTete = [...quartiersActifs].sort((a, b) => quartierCounts[b] - quartierCounts[a]).slice(0, 4)
+
   return (
-    <div className="min-h-full overflow-x-hidden">
+    <div className="min-h-full overflow-x-hidden" style={{ background: 'var(--h-page)' }}>
 
       {/* ══════════════ MOBILE HEADER ══════════════ */}
       <MobileHeader search={search} goToSearch={s.goToSearch} tk={tk} isDark={isDark} />
 
       {/* ══════════════ DESKTOP HERO ══════════════ */}
-      <DesktopHero s={s} isDark={isDark} tk={tk} biens={biens} />
+      <DesktopHero s={s} quartiers={quartiersEnTete} />
 
-      {/* ══════════════ CARROUSELS DESKTOP ══════════════ */}
-
-      {/* Location récente */}
-      <RecentCarousel
-        biens={recentLocation} carousel={locCarousel} favIds={favIds} onFavoriteToggle={handleFavToggle}
-        isDark={isDark} tk={tk} topPaddingClass="pt-14"
-        title="Biens récemment ajoutés pour location"
-        description="Découvrez les derniers biens publiés sur REFUGE et réservez votre visite en quelques clics."
-        titleColor="var(--tx-blue)" regionLabel="Biens récemment ajoutés pour location"
-        pauseSubject="biens récemment ajoutés pour location"
-        dotActive="var(--c-brand)" dotIdleDark="rgba(75,107,255,0.30)" dotIdleLight="rgba(75,107,255,0.20)"
-      />
-
-      {/* Vente récente */}
-      <RecentCarousel
-        biens={recentVente} carousel={venteCarousel} favIds={favIds} onFavoriteToggle={handleFavToggle}
-        isDark={isDark} tk={tk} topPaddingClass="pt-10"
-        title="Nos exclusivités en vente"
-        description="Maisons, appartements, terrains à vendre au Bénin — découvrez les derniers biens publiés."
-        titleColor="var(--c-accent)" regionLabel="Biens récemment ajoutés à la vente"
-        pauseSubject="biens récemment ajoutés à la vente" pauseColor="var(--c-accent)"
-        dotActive="var(--c-accent)" dotIdleDark="rgba(255,107,53,0.30)" dotIdleLight="rgba(255,107,53,0.20)"
-      />
+      {/* ══════════════ DERNIÈRES ANNONCES (ordinateur) ══════════════ */}
+      <RecentRow titre="À louer en ce moment" lien="/search?transaction=location" biens={recentLocation} favIds={favIds} onFavoriteToggle={handleFavToggle} />
+      <RecentRow titre="À vendre en ce moment" lien="/search?transaction=vente" biens={recentVente} favIds={favIds} onFavoriteToggle={handleFavToggle} />
 
       {/* ══════════════ GRILLE ANNONCES ══════════════ */}
       <ListingsSection
@@ -106,11 +84,11 @@ export default function HomePage() {
 
       {/* ══════════════ EMPLACEMENTS ══════════════ */}
       {quartiersActifs.length > 0 && (
-        <LocationsMarquee quartiersActifs={quartiersActifs} quartierCounts={quartierCounts} isDark={isDark} tk={tk} />
+        <LocationsMarquee quartiersActifs={quartiersActifs} quartierCounts={quartierCounts} tk={tk} />
       )}
 
       {/* ══════════════ FOOTER ══════════════ */}
-      <HomeFooter isDark={isDark} tk={tk} />
+      <HomeFooter tk={tk} />
 
     </div>
   )

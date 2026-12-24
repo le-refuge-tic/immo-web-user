@@ -73,8 +73,7 @@ export default function OnboardingDestinationPage() {
         {/* Top bar */}
         <div className="flex items-center justify-between px-6 md:px-16 pt-14 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-[52px] h-[52px] flex items-center justify-center rounded-[15px] flex-shrink-0"
-              style={{ background: 'rgba(255,255,255,0.94)', boxShadow: '0 4px 16px rgba(0,0,0,0.18)' }}>
+            <div className="logo-tile w-[52px] h-[52px] flex items-center justify-center rounded-[15px] flex-shrink-0">
               <img loading="lazy" src={logoUrl} alt="REFUGE" style={{ width: 36, height: 36, objectFit: 'contain' }} />
             </div>
             <span className="font-bold text-lg tracking-tight" style={{ color: 'var(--c-cyan)' }}>REFUGE</span>
@@ -92,7 +91,7 @@ export default function OnboardingDestinationPage() {
         <div className="px-6 md:px-16 pb-12 md:pb-16">
           <p className="text-white/45 text-xs uppercase tracking-[2px] mb-3">{PROPRIO_SEUL ? 'Étape 1 sur 1' : 'Étape 2 sur 2'}</p>
           <h2 className="text-white font-bold leading-[1.1] tracking-tight mb-2" style={{ fontSize: 'clamp(1.8rem, 3.5vw, 3.2rem)' }}>
-            {isProprietaire ? 'Où se trouve votre bien ?' : 'Où souhaitez-vous louer ?'}
+            {isProprietaire ? 'Où se trouve votre bien\u00a0?' : 'Où souhaitez-vous louer\u00a0?'}
           </h2>
           <p className="text-white/55 text-sm md:text-base mb-8">
             {isProprietaire ? 'Indiquez la zone où se situe votre bien.' : 'Sélectionnez votre zone de préférence.'}
@@ -132,8 +131,11 @@ export default function OnboardingDestinationPage() {
             <button
               onClick={handleNext}
               disabled={!ville}
-              className="flex-1 h-14 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-40"
-              style={{ background: 'linear-gradient(135deg,var(--c-brand),var(--c-violet))', boxShadow: '0 4px 20px rgba(75,107,255,0.4)' }}
+              className="w-full h-14 flex-shrink-0 md:w-auto md:flex-1 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:cursor-not-allowed"
+              style={ville
+                ? { background: 'linear-gradient(135deg,var(--c-brand),var(--c-violet))', boxShadow: '0 4px 20px rgba(75,107,255,0.4)' }
+                // Inactif : gris lisible sur la photo, au lieu du dégradé estompé qui se confondait avec le fond.
+                : { background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.28)' }}
             >
               Terminer
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>

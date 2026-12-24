@@ -87,7 +87,7 @@ export default function ProprietaireBienWrapper() {
 
             {/* Logo */}
             <button onClick={() => navigate('/proprietaire')} className="flex items-center gap-2 flex-shrink-0">
-              <img src={logoUrl} alt="REFUGE" className="w-8 h-8 rounded-[8px] object-contain" />
+              <img src={logoUrl} alt="REFUGE" className="logo-refuge w-8 h-8 rounded-[8px] object-contain" />
               <span className="hidden sm:block font-black text-[13px] tracking-tight" style={{ color: BLUE_TX }}>REFUGE</span>
             </button>
 

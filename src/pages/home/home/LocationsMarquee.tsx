@@ -12,27 +12,19 @@ export const SEUIL_DEFILEMENT = 8
 interface LocationsMarqueeProps {
   quartiersActifs: string[]
   quartierCounts: Record<string, number>
-  isDark: boolean
   tk: Tokens
 }
 
 /** Bandeau des quartiers disposant d'annonces : défile s'il y en a beaucoup, sinon pastilles fixes. */
-export default function LocationsMarquee({ quartiersActifs, quartierCounts, isDark, tk }: LocationsMarqueeProps) {
+export default function LocationsMarquee({ quartiersActifs, quartierCounts, tk }: LocationsMarqueeProps) {
   const navigate = useNavigate()
   const defile = quartiersActifs.length >= SEUIL_DEFILEMENT
 
   const pastille = (q: string, cle: string) => (
     <button key={cle}
       onClick={() => navigate(`/search?q=${encodeURIComponent(q)}`)}
-      className="flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl transition-all hover:scale-105 active:scale-95"
-      style={{
-        background: isDark ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.88)',
-        backdropFilter: 'blur(12px)',
-        border: isDark ? '1px solid rgba(75,107,255,0.20)' : '1px solid rgba(75,107,255,0.15)',
-        boxShadow: isDark
-          ? 'inset 0 1px 0 rgba(255,255,255,0.06)'
-          : '0 2px 12px rgba(75,107,255,0.08), inset 0 1px 0 rgba(255,255,255,0.9)',
-      }}>
+      className="flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl transition-colors hover:border-brand"
+      style={{ background: 'var(--h-page)', border: '1px solid var(--h-border)' }}>
       <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--c-brand)', opacity: 0.7 }} />
       <span className="text-sm font-semibold whitespace-nowrap" style={{ color: tk.textPrimary }}>
         {capitalizeQuartier(q)}
@@ -52,7 +44,7 @@ export default function LocationsMarquee({ quartiersActifs, quartierCounts, isDa
         borderBottom: `1px solid ${tk.sectionBdr}`,
       }}
     >
-      <div className="px-5 md:px-12 mb-5 flex items-end gap-3">
+      <div className="max-w-[1180px] mx-auto px-4 md:px-6 lg:px-8 mb-5 flex items-end gap-3">
         <h2 className="font-bold text-lg md:text-xl" style={{ color: tk.textPrimary }}>Emplacements</h2>
         <span className="text-sm mb-0.5" style={{ color: tk.textMuted }}>
           {quartiersActifs.length} quartier{quartiersActifs.length > 1 ? 's' : ''}
@@ -72,7 +64,7 @@ export default function LocationsMarquee({ quartiersActifs, quartierCounts, isDa
           })}
         </div>
       ) : (
-        <div className="px-5 md:px-12 flex flex-wrap gap-3" data-testid="quartiers-fixes">
+        <div className="max-w-[1180px] mx-auto px-4 md:px-6 lg:px-8 flex flex-wrap gap-3" data-testid="quartiers-fixes">
           {quartiersActifs.map(q => pastille(q, q))}
         </div>
       )}

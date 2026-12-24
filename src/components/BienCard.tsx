@@ -124,20 +124,7 @@ export default function BienCard({ bien, favoriteIds, onFavoriteToggle, distance
   return (
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- survol purement décoratif ; la carte contient de vrais liens focalisables
     <article
-      className="relative flex flex-col h-full glass-card rounded-[22px] overflow-hidden cursor-pointer group focus-within:outline-2 focus-within:outline-brand focus-within:outline-offset-2"
-      style={{ transition: 'transform 0.25s cubic-bezier(0.22,0.61,0.36,1), box-shadow 0.25s ease' }}
-      onMouseEnter={e => {
-        const el = e.currentTarget as HTMLElement
-        el.style.transform = 'translateY(-6px)'
-        el.style.boxShadow = isDark
-          ? '0 20px 48px rgba(0,0,0,0.40), inset 0 1.5px 0 rgba(255,255,255,0.12)'
-          : '0 20px 48px rgba(0,0,0,0.14), inset 0 1.5px 0 rgba(255,255,255,0.95)'
-      }}
-      onMouseLeave={e => {
-        const el = e.currentTarget as HTMLElement
-        el.style.transform = ''
-        el.style.boxShadow = ''
-      }}
+      className="relative flex flex-col h-full surface-card rounded-2xl overflow-hidden cursor-pointer group focus-within:outline-2 focus-within:outline-brand focus-within:outline-offset-2"
     >
       {/* ── Image ── */}
       <div className="relative h-44 sm:h-48 md:h-52 lg:h-56 flex-shrink-0 img-zoom">
@@ -162,18 +149,18 @@ export default function BienCard({ bien, favoriteIds, onFavoriteToggle, distance
               boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3)',
             }}
           >
-            {isLocation ? 'À LOUER' : 'À VENDRE'}
+            {isLocation ? 'À louer' : 'À vendre'}
           </span>
           {isGuesthouse && (
             <span className="ml-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white"
               style={{ background: 'rgba(15,118,110,0.97)', border: '1px solid rgba(255,255,255,0.3)' }}>
-              GUESTHOUSE
+              Guesthouse
             </span>
           )}
           {isSalleFete && (
             <span className="ml-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white"
               style={{ background: 'rgba(124,58,237,0.94)', border: '1px solid rgba(255,255,255,0.3)' }}>
-              SALLE DE FÊTES
+              Salle de fêtes
             </span>
           )}
         </div>

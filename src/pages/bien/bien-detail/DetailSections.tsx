@@ -33,12 +33,12 @@ export function DetailContent({ bien, isOwnBien, isLocation, composition, logeme
   const disponibleLe = fmtDateLongue(bien.disponible_a)
 
   return (
-    <div className="space-y-6">
+    <div className="fiche-sections surface-panel">
       {/* Statut de modération — visible uniquement par le proprio */}
       {isOwnBien && bien.statut_moderation !== 'approuve' && (() => {
         const rejete = bien.statut_moderation === 'rejete'
         return (
-          <div className="p-3.5 rounded-xl border" style={{
+          <div className="!p-3.5 my-4 rounded-xl border" style={{
             background: rejete ? 'rgba(239,68,68,0.07)' : 'rgba(255,152,0,0.07)',
             borderColor: rejete ? 'rgba(239,68,68,0.25)' : 'rgba(255,152,0,0.25)',
           }}>
@@ -65,7 +65,7 @@ export function DetailContent({ bien, isOwnBien, isLocation, composition, logeme
 
       {/* Date de disponibilité — seulement si le propriétaire en a indiqué une */}
       {disponibleLe && (
-        <div className="flex items-center gap-2 p-3.5 rounded-xl border" style={{ background: 'rgba(255,152,0,0.07)', borderColor: 'rgba(255,152,0,0.25)' }}>
+        <div className="flex items-center gap-2 !p-3.5 my-4 rounded-xl border" style={{ background: 'rgba(255,152,0,0.07)', borderColor: 'rgba(255,152,0,0.25)' }}>
           <svg className="w-[18px] h-[18px] flex-shrink-0" style={{ color: 'var(--c-amber-dark)' }} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
           <p className="text-sm font-bold" style={{ color: 'var(--c-amber-dark)' }}>Disponible à partir du {disponibleLe}</p>
         </div>
@@ -106,7 +106,7 @@ export function DetailContent({ bien, isOwnBien, isLocation, composition, logeme
       {description && (
         <div>
           <SectionTitle title="Description" />
-          <p className="text-sm text-text-grey leading-relaxed">{description}</p>
+          <p className="text-[15px] leading-relaxed whitespace-pre-line" style={{ color: 'var(--h-muted)' }}>{description}</p>
         </div>
       )}
 
@@ -131,7 +131,7 @@ export function DetailContent({ bien, isOwnBien, isLocation, composition, logeme
       {!sectionsDediees && tarifsMeuble.length > 0 && (
         <div>
           <SectionTitle title="Tarifs" />
-          <div className="rounded-2xl bg-white border border-divider shadow-sm divide-y divide-divider">
+          <div className="rounded-xl bg-white border border-divider divide-y divide-divider">
             {tarifsMeuble.map(t => (
               <div key={t.label} className="flex items-center justify-between gap-3 px-4 py-3">
                 <span className="text-sm text-text-dark">{t.label}</span>
@@ -148,7 +148,7 @@ export function DetailContent({ bien, isOwnBien, isLocation, composition, logeme
           <SectionTitle title="Composition" />
           <div className="flex flex-wrap gap-2.5">
             {composition.map((c, i) => (
-              <div key={i} className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-primary/25 shadow-sm">
+              <div key={i} className="fiche-puce flex items-center gap-2 px-3.5 py-2.5 rounded-lg">
                 <Icon type={c.icon} className="w-4 h-4 text-primary" />
                 <span className="text-[13px] font-semibold text-text-dark">{c.label}</span>
               </div>
@@ -171,7 +171,7 @@ export function DetailContent({ bien, isOwnBien, isLocation, composition, logeme
           <SectionTitle title="Voisinage & environnement" />
           <div className="flex flex-wrap gap-2">
             {voisinageLabels.map((a, i) => (
-              <span key={i} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold" style={{ background: 'rgba(46,134,193,0.08)', color: 'var(--c-steel)', border: '1px solid rgba(46,134,193,0.25)' }}>
+              <span key={i} className="fiche-puce flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] font-medium">
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                 {a}
               </span>
@@ -189,7 +189,7 @@ export function DetailContent({ bien, isOwnBien, isLocation, composition, logeme
       )}
 
       {/* Conditions à l'entrée (location uniquement) */}
-      {isLocation && !sectionsDediees && (
+      {isLocation && !sectionsDediees && aDesFraisEntree(am, isOwnBien) && (
         <div>
           <SectionTitle title="Conditions à l'entrée" />
           <IntegrationCard bien={bien} isOwnBien={isOwnBien} />
@@ -199,13 +199,21 @@ export function DetailContent({ bien, isOwnBien, isLocation, composition, logeme
   )
 }
 
+/** Vrai dès qu’un montant d’entrée est renseigné : sinon le bloc annoncerait « 0 FCFA ». */
+function aDesFraisEntree(am: Amenites | null | undefined, isOwnBien: boolean): boolean {
+  if (!am) return false
+  const montants = [am.avance_mois, am.loyer_prepaye_mois, am.caution_eau, am.caution_elec,
+    isOwnBien ? 0 : am.commission_agence, ...(Array.isArray(am.autres_frais) ? am.autres_frais.map(f => f.montant) : [])]
+  return montants.some(m => Number(m ?? 0) > 0)
+}
+
 export function SectionTitle({ title }: { title: string }) {
-  return <p className="font-bold text-text-dark text-[15px] mb-3">{title}</p>
+  return <p className="font-bold text-base mb-3" style={{ color: 'var(--h-text)' }}>{title}</p>
 }
 
 function FeatureChip({ icon, label }: { icon: IconType; label: string }) {
   return (
-    <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-text-grey" style={{ background: 'rgba(0,0,0,0.045)' }}>
+    <span className="fiche-puce flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] font-medium">
       <Icon type={icon} className="w-[13px] h-[13px]" />
       {label}
     </span>
@@ -214,7 +222,7 @@ function FeatureChip({ icon, label }: { icon: IconType; label: string }) {
 
 function VisitesBanner({ title, lines }: { title: string; lines: string[] }) {
   return (
-    <div className="p-3.5 rounded-xl border" style={{ background: 'rgba(39,174,96,0.07)', borderColor: 'rgba(39,174,96,0.25)' }}>
+    <div className="!p-3.5 my-4 rounded-xl border" style={{ background: 'rgba(39,174,96,0.07)', borderColor: 'rgba(39,174,96,0.25)' }}>
       <div className="flex items-center gap-2">
         <svg className="w-[18px] h-[18px]" style={{ color: 'var(--c-green-flat)' }} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
         <p className="text-sm font-bold" style={{ color: 'var(--tx-green)' }}>{title}</p>
@@ -236,7 +244,7 @@ function VisitesBanner({ title, lines }: { title: string; lines: string[] }) {
 function InfoCard({ rows, amenites }: { rows: InfoRow[]; amenites?: Amenites | null }) {
   const isSonebEau = (amenites?.eau ?? amenites?.compteur_eau) === 'soneb'
   return (
-    <div className="rounded-2xl bg-white border border-divider shadow-sm divide-y divide-divider">
+    <div className="rounded-xl bg-white border border-divider divide-y divide-divider">
       {rows.map((r, i) => {
         const isElec = r.label === 'Électricité'
         const isEau = r.label === 'Eau'
@@ -291,7 +299,7 @@ function IntegrationCard({ bien, isOwnBien }: { bien: Bien; isOwnBien: boolean }
   if (!isOwnBien && commission > 0) rows.push({ icon: 'tag', color: 'var(--c-steel)', label: 'Commission agence', amount: commission, note: "Frais d'agence inclus dans votre paiement" })
 
   return (
-    <div className="rounded-2xl bg-white border border-divider shadow-sm overflow-hidden">
+    <div className="rounded-xl bg-white border border-divider overflow-hidden">
       <div className="divide-y divide-divider">
         {rows.map((r, i) => (
           <div key={i} className="flex items-center gap-3 px-4 py-3">

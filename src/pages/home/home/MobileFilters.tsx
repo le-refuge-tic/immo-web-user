@@ -20,7 +20,7 @@ export default function MobileFilters({ s, isDark, tk }: MobileFiltersProps) {
     transaction, setTransaction, type, setType, prixMin, setPrixMin, prixMax, setPrixMax,
   } = s
   const [hoveredSuggestIdx, setHoveredSuggestIdx] = useState<number | null>(null)
-  const { suggestBg, suggestBdr, suggestRow, suggestHov } = panelColors(isDark, tk)
+  const { suggestBg, suggestBdr, suggestRow, suggestHov } = panelColors(isDark)
 
   return (
     <Reveal animation="anim-fade-up" className="lg:hidden rounded-2xl p-4 mb-4"

@@ -141,6 +141,13 @@
   --c-page-grey: #0F0F14;
   --c-card-glass: rgba(30,30,46,0.85);
   --c-bar-glass: rgba(20,20,28,0.95);
+  /* Fonds et filets des fenêtres de détail : sans valeur sombre, la fenêtre restait blanche
+     autour de cartes déjà assombries. */
+  --c-wash: #17171F;
+  --c-blue-wash: rgba(255,255,255,0.10);
+  --c-line: rgba(255,255,255,0.12);
+  --c-slate: #A8A8B8;
+  --c-slate-light: rgba(255,255,255,0.18);
 }
 
 @layer base {
@@ -207,8 +214,6 @@
 .scrollbar-auto.is-scrolling { scrollbar-color: rgba(0,0,0,0.18) transparent; }
 
 /* Flèches hero carrousel — visibles au hover du conteneur */
-.hero-arrow { opacity: 0; transition: opacity 0.2s; }
-div:hover > .hero-arrow { opacity: 1; }
 
 /* ─── Utilities ─────────────────────────────────── */
 @layer utilities {
@@ -566,6 +571,12 @@ div:hover > .hero-arrow { opacity: 1; }
   .dark .text-primary { color: var(--tx-blue); }
   .dark .text-danger { color: var(--tx-red); }
   .dark .text-text-grey { color: #9898a8 !important; }
+  /* Gris Tailwind employés comme texte : illisibles sur les surfaces assombries. */
+  .dark .text-gray-900,
+  .dark .text-gray-800,
+  .dark .text-gray-700 { color: #E8E8EF; }
+  .dark .text-gray-600,
+  .dark .text-gray-500 { color: #A8A8B8; }
 
   /* card-soft (cartes bg-white solides) */
   .dark .card-soft,
@@ -702,3 +713,48 @@ div:hover > .hero-arrow { opacity: 1; }
   height: max(100%, 44px);
   transform: translate(-50%, -50%);
 }
+
+/* Le logo garde ses couleurs : son bleu foncé disparaît sur un fond sombre. Pastille blanche
+   posée en classe (un fond blanc en ligne serait assombri par les règles [style*=…]). */
+.logo-tile { background: rgba(255,255,255,0.96); box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
+.dark img.logo-refuge { background: #FFFFFF; border-radius: 22%; padding: 3px; }
+
+/* ── Surfaces « accueil » : barre du haut, en-tête, cartes (clair et sombre) ── */
+:root {
+  --h-page: #F4F6F9;
+  --h-surface: #FFFFFF;
+  --h-border: #E3E7EF;
+  --h-text: #14213D;
+  --h-muted: #566178;
+  --h-night: #0B2545;
+  --h-active-bg: #0B2545;
+  --h-active-fg: #FFFFFF;
+  --h-on-night-accent: #5CCBF5;
+  --h-chip-on-night: #FFFFFF;
+}
+.dark {
+  --h-page: #0F0F14;
+  --h-surface: #181B25;
+  --h-border: #2A2F3E;
+  --h-text: #E8E8EF;
+  --h-muted: #A6AEC1;
+  --h-night: #0A1C33;
+  --h-active-bg: #3A5AEE;
+}
+.surface-card {
+  background: var(--h-surface);
+  border: 1px solid var(--h-border);
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.surface-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(11, 37, 69, 0.12); }
+.dark .surface-card:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
+@media (prefers-reduced-motion: reduce) { .surface-card:hover { transform: none; } }
+
+/* Fiche d’un bien : panneaux unis, sections séparées par un filet. */
+.surface-panel { background: var(--h-surface); border: 1px solid var(--h-border); border-radius: 16px; box-shadow: 0 1px 2px rgba(11, 37, 69, 0.06); }
+.fiche-sections { padding: 0 1.25rem; }
+.fiche-sections:empty { display: none; }
+.fiche-sections > * { padding: 1.25rem 0; }
+.fiche-sections > * + * { border-top: 1px solid var(--h-border); }
+.fiche-puce { background: var(--h-page); border: 1px solid var(--h-border); color: var(--h-text); }
