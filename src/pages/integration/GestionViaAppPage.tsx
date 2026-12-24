@@ -38,9 +38,9 @@ export default function GestionViaAppPage() {
   const refuser = () => navigate('/locataire', { replace: true })
 
   return (
-    <div className="min-h-dvh flex flex-col" style={{ background: 'linear-gradient(180deg, #F0FDF4, #ECFDF5)' }}>
+    <div className="min-h-dvh flex flex-col" style={{ background: 'var(--h-page)' }}>
       {/* Header décoratif */}
-      <div className="flex-shrink-0 px-5 pt-16 pb-10 text-center" style={{ background: `linear-gradient(160deg, #064E3B, ${GREEN})` }}>
+      <div className="flex-shrink-0 px-5 pt-16 pb-10 text-center" style={{ background: 'var(--c-emerald-dark)' }}>
         <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4" style={{ background: 'rgba(255,255,255,0.2)' }}>
           <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={1.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
@@ -78,7 +78,7 @@ export default function GestionViaAppPage() {
           {error && <p role="alert" className="text-sm font-semibold text-center" style={{ color: 'var(--c-danger)' }}>{error}</p>}
           <button onClick={activer} disabled={loading}
             className="w-full py-4 rounded-xl font-bold text-white text-sm disabled:opacity-60"
-            style={{ background: `linear-gradient(135deg, #064E3B, ${GREEN})`, boxShadow: '0 4px 14px rgba(34,197,94,0.4)' }}>
+            style={{ background: 'var(--c-emerald-dark)' }}>
             {loading ? 'Activation…' : 'Oui, gérer via REFUGE'}
           </button>
           <button onClick={refuser}

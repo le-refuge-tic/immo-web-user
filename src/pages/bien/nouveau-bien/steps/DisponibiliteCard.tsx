@@ -21,7 +21,7 @@ export function DisponibiliteCard({ form }: { form: NouveauBienForm }) {
       </div>
       {disponibilite === 'en_finition' && (
         <div className="mt-3">
-          <label htmlFor="nouveau-bien-disponible-a" className="block mb-2 text-caption font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--p-muted)' }}>
+          <label htmlFor="nouveau-bien-disponible-a" className="block mb-2 text-caption font-bold" style={{ color: 'var(--p-muted)' }}>
             Disponible à partir du <span className="normal-case tracking-normal font-normal">(optionnel)</span>
           </label>
           <input id="nouveau-bien-disponible-a" type="date" value={disponibleA} min={aujourdhui()}

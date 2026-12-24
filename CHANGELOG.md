@@ -11,6 +11,11 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Modifié (refonte du portefeuille, du contrat de bail et de l’intégration, 24/12)
+- Portefeuille, recharge, contrat de bail, paiement d’intégration et gestion via l’application : en-têtes sobres à la place des bandeaux colorés.
+- Publication d’un bien : titres en casse normale.
+- Corrigé : bouton désactivé illisible sur le contrat de bail.
+
 ### Modifié (refonte de l’espace propriétaire, 24/12)
 - Mêmes couleurs que le reste du site, en clair et en sombre (fin du bleu marine propre à cet espace).
 - Menu et petits titres en casse normale ; filtres et boutons alignés sur les autres pages, sans dégradés.
