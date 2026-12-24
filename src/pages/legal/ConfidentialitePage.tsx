@@ -78,9 +78,7 @@ export default function ConfidentialitePage() {
       <LegalSection title="3. Les données personnelles objet du traitement">
         <LegalTable entetes={['Catégorie', 'Données collectées']} lignes={DONNEES} />
         <p>
-          <strong>Caractère obligatoire des réponses.</strong> Pour créer un compte, le nom, le prénom, le mot de passe, le rôle
-          et le numéro de téléphone sont obligatoires : sans eux, le compte ne peut pas être créé. La civilité, l’adresse email
-          et le numéro WhatsApp sont facultatifs à l’inscription.
+          <strong>Informations demandées à l’inscription.</strong> Pour créer un compte, le nom, le prénom, le mot de passe, le rôle et le numéro de téléphone sont nécessaires : sans eux, le compte ne peut pas être créé. La civilité, l’adresse email et le numéro WhatsApp sont facultatifs.
         </p>
       </LegalSection>
 

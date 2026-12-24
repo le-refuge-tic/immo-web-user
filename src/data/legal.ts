@@ -8,8 +8,8 @@
 /** Dates de dernière mise à jour, telles qu'elles figurent sur chaque document officiel. */
 export const MAJ = {
   mentions: '4 novembre 2026',
-  cgu: '25 novembre 2026',
-  confidentialite: '25 novembre 2026',
+  cgu: '23 décembre 2026',
+  confidentialite: '23 décembre 2026',
   cookies: '13 octobre 2026',
 } as const
 
