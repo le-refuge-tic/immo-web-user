@@ -13,7 +13,7 @@ export function FeedbackModal({ avis }: { avis: ReturnType<typeof useAvisVisite>
 
   return (
     <ModalSheet open onClose={() => setShowFeedback(null)} label="Donner un avis" placement="bottom" panelClassName="w-full h-full" zIndex={60} backdropOpacity={0}>
-    <div className="w-full h-full flex flex-col" style={{ background: '#F8F9FA' }}>
+    <div className="w-full h-full flex flex-col" style={{ background: 'var(--c-page-grey)' }}>
       {feedbackDone ? (
         <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
           <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4" style={{ background: 'var(--c-page-green)' }}>

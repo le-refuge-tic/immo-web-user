@@ -109,7 +109,7 @@ export function MesBiensTab({ onScrolled }: { onScrolled?: (v: boolean) => void 
             .slice(0, 5)
           return (
             <div className="px-5 md:px-8 xl:px-10 pt-6 pb-2">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] mb-3" style={{ color: 'var(--p-muted)' }}>Biens récents</p>
+              <p className="text-[11px] font-bold mb-3" style={{ color: 'var(--p-muted)' }}>Biens récents</p>
               <div
                 ref={carouselRef}
                 role="region" aria-label="Biens récents" tabIndex={0}
@@ -192,7 +192,7 @@ export function MesBiensTab({ onScrolled }: { onScrolled?: (v: boolean) => void 
           {/* ── En-tête ── */}
           <div className="flex items-center justify-between mb-6">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.28em] mb-1" style={{ color: 'var(--p-muted)' }}>Portefeuille</p>
+              <p className="text-[10px] font-bold mb-1" style={{ color: 'var(--p-muted)' }}>Portefeuille</p>
               <h2 className="text-[22px] font-black tracking-tight" style={{ color: 'var(--p-text)' }}>
                 Mes biens
                 <span className="ml-2 text-[15px] font-bold" style={{ color: BLUE_TX }}>{biens.length}</span>
@@ -206,7 +206,7 @@ export function MesBiensTab({ onScrolled }: { onScrolled?: (v: boolean) => void 
               </button>
               <button onClick={() => navigate('/nouveau-bien')}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all"
-                style={{ background: `linear-gradient(135deg, ${BLUE}, var(--c-primary))`, color: 'rgb(255,255,255)', boxShadow: `0 4px 14px ${withAlpha(BLUE, '40')}` }}>
+                style={{ background: 'var(--h-active-bg)', color: 'rgb(255,255,255)' }}>
                 <IcPlus /> Publier un bien
               </button>
             </div>
@@ -236,7 +236,7 @@ export function MesBiensTab({ onScrolled }: { onScrolled?: (v: boolean) => void 
           <div className="flex gap-2 overflow-x-auto pb-1 mb-6" style={{ scrollbarWidth: 'none' }}>
             {FILTERS.map(f => (
               <button key={f} onClick={() => setFilter(f)}
-                className="flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all"
+                className="flex-shrink-0 px-4 py-2 rounded-xl text-xs font-semibold border transition-all"
                 style={filter === f
                   ? { background: BLUE, color: 'rgb(255,255,255)', borderColor: BLUE, boxShadow: `0 4px 12px ${withAlpha(BLUE, '35')}` }
                   : { background: 'var(--p-card)', color: 'var(--p-muted)', borderColor: 'var(--p-border)' }}>
@@ -275,7 +275,7 @@ export function MesBiensTab({ onScrolled }: { onScrolled?: (v: boolean) => void 
               </p>
               <button onClick={() => navigate('/nouveau-bien')}
                 className="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm"
-                style={{ background: `linear-gradient(135deg, ${BLUE}, var(--c-primary))`, color: 'rgb(255,255,255)', boxShadow: `0 4px 16px ${withAlpha(BLUE, '40')}` }}>
+                style={{ background: 'var(--h-active-bg)', color: 'rgb(255,255,255)' }}>
                 <IcPlus /> {search ? 'Publier un bien' : 'Publier mon premier bien'}
               </button>
             </div>

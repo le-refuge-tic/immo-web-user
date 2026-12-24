@@ -79,9 +79,7 @@ export default function CguPage() {
           paiement (frais de visite, intégration, loyers, commissions).
         </p>
         <p>
-          La création d’un compte est réservée aux personnes âgées d’au moins 18 ans. L’utilisateur renseigne obligatoirement
-          son nom, son prénom, un mot de passe, son rôle et son numéro de téléphone. La civilité, l’adresse email et le numéro
-          WhatsApp sont facultatifs.
+          La création d’un compte est réservée aux personnes âgées d’au moins 18 ans. À l’inscription, l’utilisateur renseigne son nom, son prénom, un mot de passe, son rôle et son numéro de téléphone. Il peut y ajouter sa civilité, son adresse email et son numéro WhatsApp.
         </p>
         <p>
           Un même compte peut cumuler les rôles de prospect et de propriétaire. Les rôles de commercial, de superviseur et
@@ -154,14 +152,7 @@ export default function CguPage() {
           électricité, le cas échéant. L’intégration est validée après le paiement et l’acceptation du contrat de bail dans
           l’application.
         </p>
-        <p>Le modèle de contrat de bail proposé dans l’application prévoit notamment :</p>
-        <ul>
-          <li>un contrat à durée indéterminée, à usage exclusivement résidentiel ;</li>
-          <li>un loyer payable à la date d’échéance fixée dans le contrat, via l’application REFUGE ;</li>
-          <li>une mise en demeure en cas de retard de paiement supérieur à 10 jours ;</li>
-          <li>une résiliation de plein droit en cas de non-paiement pendant plus de deux mois consécutifs ou de violation grave ;</li>
-          <li>la restitution du dépôt de garantie dans un délai de 30 jours après la remise des clés, déduction faite des sommes dues.</li>
-        </ul>
+        <p>Le bail à usage d’habitation est régi par la loi n° 2018-12 portant régime juridique du bail à usage d’habitation domestique en République du Bénin, et ses textes modificatifs. Pour toute question sur son interprétation, l’utilisateur peut s’adresser à un juriste.</p>
         <p>
           REFUGE n’est pas partie au contrat de bail, qui lie exclusivement le propriétaire et le locataire. Lorsqu’il encaisse
           les loyers et gère les fonds, REFUGE agit en qualité de mandataire du propriétaire, en vertu du mandat de gestion signé.
@@ -199,7 +190,7 @@ export default function CguPage() {
         <ul>
           <li>Montant minimum de retrait : 5 000 FCFA.</li>
           <li>Plafond : 2 000 000 FCFA par transaction vers un compte Mobile Money.</li>
-          <li>Frais de retrait : pris en charge par REFUGE.</li>
+          <li>Les frais de transaction FedaPay sont appliqués lors du paiement, conformément aux conditions tarifaires de FedaPay. Ils ne sont donc pas prélevés au moment du retrait. Le montant disponible sur le portefeuille tient déjà compte des éventuels frais de paiement.</li>
           <li>
             Délai : le retrait part automatiquement et arrive en quelques secondes à quelques minutes. Lorsqu’il ne peut pas
             partir immédiatement, le montant reste réservé et l’envoi est relancé automatiquement jusqu’à son départ.

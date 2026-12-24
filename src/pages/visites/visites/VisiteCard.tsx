@@ -30,7 +30,7 @@ export function VisiteCard({ visite: v, onAnnuler, onAccepterCP, onRefuserCP, on
   const isEchouee = isEchoueeVisite(v)
   const isDatePassee = isDatePasseeVisite(v)
   const isExpiree = estCreneauExpire(v)
-  const meta = isEchouee ? STATUT_META.echouee : isExpiree ? STATUT_META.expiree : (STATUT_META[v.statut] || { label: v.statut, color: 'var(--c-grey)', bg: '#F4F6FA' })
+  const meta = isEchouee ? STATUT_META.echouee : isExpiree ? STATUT_META.expiree : (STATUT_META[v.statut] || { label: v.statut, color: 'var(--c-grey)', bg: 'var(--surface-g)' })
   const bien = v.bien
   const typeStr = bien ? bienTypeLabel(bien) : 'Bien'
   const isCP = v.statut === 'contre_proposee' && !isEchouee && !isExpiree
@@ -58,7 +58,7 @@ export function VisiteCard({ visite: v, onAnnuler, onAccepterCP, onRefuserCP, on
 
   return (
     <div
-      className="glass-card rounded-2xl p-4"
+      className="surface-panel p-4"
       style={{ border: isCP ? `1.5px solid rgba(230,126,34,0.4)` : undefined }}
     >
       {/* Top row */}
@@ -171,7 +171,7 @@ export function VisiteCard({ visite: v, onAnnuler, onAccepterCP, onRefuserCP, on
             {bien?.id != null && (
               <button onClick={() => onNouveauCreneau(bien.id)}
                 className="flex-1 py-2.5 rounded-xl text-xs font-bold text-white"
-                style={{ background: 'var(--c-primary)' }}>
+                style={{ background: 'var(--h-active-bg)' }}>
                 Proposer un nouveau créneau
               </button>
             )}
@@ -219,7 +219,7 @@ export function VisiteCard({ visite: v, onAnnuler, onAccepterCP, onRefuserCP, on
         <button
           onClick={() => onPayIntegration(bien.id)}
           className="w-full py-2.5 rounded-xl text-xs font-bold text-white mb-3"
-          style={{ background: 'var(--c-brand)' }}
+          style={{ background: 'var(--h-active-bg)' }}
         >
           Payer l'intégration
         </button>
@@ -247,7 +247,7 @@ export function VisiteCard({ visite: v, onAnnuler, onAccepterCP, onRefuserCP, on
             <button
               onClick={() => onAccepterCP(v.id)}
               className="flex-1 py-2.5 rounded-xl text-xs font-bold text-white"
-              style={{ background: 'var(--c-primary)' }}
+              style={{ background: 'var(--h-active-bg)' }}
             >
               Accepter
             </button>
@@ -258,7 +258,7 @@ export function VisiteCard({ visite: v, onAnnuler, onAccepterCP, onRefuserCP, on
         {!isEchouee && v.statut === 'confirmee' && !v.paiement_effectue && (
           <button
             onClick={() => onPay(v)}
-            className="flex-1 py-2 rounded-xl text-xs font-bold text-white"
+            className="basis-full py-2.5 rounded-xl text-xs font-bold text-white"
             style={{ background: 'var(--c-orange-dark)' }}
           >
             Payer les frais de visite (<PrixVisite montant={fraisVisiteAPayer(v)} compact />)
@@ -330,7 +330,7 @@ export function VisiteCard({ visite: v, onAnnuler, onAccepterCP, onRefuserCP, on
               Annuler
             </button>
             <button onClick={handleSubmitRepro} disabled={!newDate || !newTime || submittingRepro}
-              className="flex-1 py-2.5 rounded-xl text-white text-sm font-bold disabled:opacity-50" style={{ background: 'var(--c-brand)' }}>
+              className="flex-1 py-2.5 rounded-xl text-white text-sm font-bold disabled:opacity-50" style={{ background: 'var(--h-active-bg)' }}>
               {submittingRepro ? 'Envoi…' : 'Envoyer'}
             </button>
           </div>

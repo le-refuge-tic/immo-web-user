@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: 54% 46%;
   overflow: hidden;
-  background: #fff !important;
+  background: #F4F6F9 !important; /* même fond que l’accueil */
   padding: 1rem;
   gap: 1rem;
   box-sizing: border-box;
@@ -42,17 +42,24 @@
   overflow-y: auto;
   position: relative;
   color-scheme: light;
-  background: #fff;
 }
+
+.auth-side-voile { background: linear-gradient(to top, rgba(11, 37, 69, 0.95) 0%, rgba(11, 37, 69, 0.72) 55%, rgba(11, 37, 69, 0.55) 100%); }
 
 
 /* Wrapper formulaire — largeur max, passe au-dessus des bulles */
 .auth-form-inner {
   width: 100%;
-  max-width: 20rem;
+  max-width: 24rem;
   position: relative;
   z-index: 1;
+  background: #fff;
+  border: 1px solid #E3E7EF;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.06);
+  padding: 1.5rem;
 }
+@media (max-width: 480px) { .auth-form-inner { padding: 1.25rem 1rem; } }
 
 /* ── Typographie ─────────────────────────────── */
 .auth-title {
@@ -72,10 +79,8 @@
 }
 .auth-label {
   display: block;
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: #1D1D1F;
   margin-bottom: 0.25rem;
 }
@@ -309,50 +314,13 @@ select.auth-input { cursor: pointer; }
   color: #fff;
 }
 
-/* ── Bulles décoratives arrière-plan formulaire ── */
-@keyframes auth-float {
-  0%, 100% { transform: translateY(0px)   scale(1); }
-  33%       { transform: translateY(-18px) scale(1.03); }
-  66%       { transform: translateY(10px)  scale(0.97); }
-}
-
-.auth-bubbles {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.auth-bubble {
-  position: absolute;
-  border-radius: 50%;
-  animation: auth-float 9s ease-in-out infinite;
-  will-change: transform;
-  /* Pas de backdrop-filter : les bulles sont translucides sur le dégradé de fond */
-  filter: blur(2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .auth-bubble { animation: none; }
-}
-
 /* ── Dark mode — le panneau formulaire reste toujours clair ─ */
 @media (prefers-color-scheme: dark) {
-  .auth-root {
-    background: #0A0A0F;
-  }
-
   /* .auth-panel conserve son fond clair (color-scheme: light déclaré dessus) */
 
   .auth-title { color: #1D1D1F; }
   .auth-sub   { color: #6E6E73; }
   .auth-label { color: #1D1D1F; }
-
-  /* Vague dark : ton sombre correspondant */
-  .auth-wave-blur-zone {
-    background: rgba(10, 10, 20, 0.22);
-  }
 }
 
 /* ── Reduced motion ──────────────────────────── */
@@ -363,3 +331,9 @@ select.auth-input { cursor: pointer; }
 /* L'écran d'inscription garde toujours un fond clair : le texte des cartes de rôle ne doit pas s'inverser en mode sombre (contraste) */
 .auth-role-card .text-text-dark { color: #1D1D1F !important; }
 .auth-role-card .text-text-grey { color: #5E5E63 !important; }
+
+/* La page reste claire en thème sombre : les règles globales `.dark .bg-white` / texte ne doivent pas y déborder. */
+.dark .auth-panel .bg-white { background-color: #FFFFFF !important; }
+.dark .auth-panel .text-ink-muted { color: #5E5E63 !important; }
+.dark .auth-panel .text-text-dark { color: #1D1D1F !important; }
+.dark .auth-panel button.text-brand { color: #4160F2 !important; }

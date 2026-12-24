@@ -43,8 +43,8 @@ export default function FavoritesPage() {
   }
 
   return (
-    <div className="min-h-full">
-      <div className="w-full px-4 md:px-16">
+    <div className="min-h-full" style={{ background: 'var(--h-page)' }}>
+      <div className="w-full max-w-[1180px] mx-auto px-4 md:px-6 lg:px-8">
 
         {/* Header */}
         <div className="pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] md:pt-10 pb-6 flex items-end justify-between">
@@ -88,9 +88,9 @@ export default function FavoritesPage() {
 
         {clearError && <p role="alert" className="text-sm font-semibold mb-4" style={{ color: 'var(--c-danger)' }}>{clearError}</p>}
         {!isLoggedIn ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="w-24 h-24 rounded-full flex items-center justify-center mb-6" style={{ background: 'rgba(75,107,255,0.10)' }}>
-              <svg className="w-12 h-12 text-white/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
+          <div className="surface-panel flex flex-col items-center justify-center px-6 py-16 text-center mb-8">
+            <div className="w-24 h-24 rounded-full flex items-center justify-center mb-6" style={{ background: 'var(--h-page)' }}>
+              <svg className="w-12 h-12 text-text-grey" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
               </svg>
             </div>
@@ -99,7 +99,7 @@ export default function FavoritesPage() {
               Connectez-vous pour retrouver facilement tous les biens qui vous ont plu
             </p>
             <div className="flex flex-col items-center gap-3">
-              <button onClick={() => navigate(PROPRIO_SEUL ? '/login' : '/register')} className="px-8 py-3.5 rounded-xl font-bold text-white shadow-btn hover:opacity-90 transition-opacity" style={{ background: 'linear-gradient(135deg,var(--c-primary),#6D3FE0)' }}>
+              <button onClick={() => navigate(PROPRIO_SEUL ? '/login' : '/register')} className="px-8 py-3.5 rounded-xl font-bold text-white hover:opacity-90 transition-opacity" style={{ background: 'var(--h-active-bg)' }}>
                 {PROPRIO_SEUL ? 'Se connecter' : 'Créer mon compte en 1 minute'}
               </button>
               {!PROPRIO_SEUL && <button onClick={() => navigate('/login')} className="text-sm font-semibold text-primary dark:text-brand-soft">J’ai déjà un compte</button>}
@@ -117,8 +117,8 @@ export default function FavoritesPage() {
           <ErrorState title="Impossible de charger vos favoris" onRetry={() => { void refetch() }} />
 
         ) : biens.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="w-24 h-24 rounded-full bg-surface-g flex items-center justify-center mb-6">
+          <div className="surface-panel flex flex-col items-center justify-center px-6 py-16 text-center mb-8">
+            <div className="w-24 h-24 rounded-full flex items-center justify-center mb-6">
               <svg className="w-12 h-12 text-text-grey/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
               </svg>
@@ -129,8 +129,8 @@ export default function FavoritesPage() {
             </p>
             <button
               onClick={() => navigate('/')}
-              className="flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-white shadow-btn hover:opacity-90 transition-opacity"
-              style={{ background: 'linear-gradient(135deg, var(--c-brand) 0%, var(--c-violet) 100%)' }}
+              className="flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-white hover:opacity-90 transition-opacity"
+              style={{ background: 'var(--h-active-bg)' }}
             >
               Explorer les annonces
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">

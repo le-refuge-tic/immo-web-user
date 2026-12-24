@@ -62,7 +62,7 @@ export default function NouveauBienPage() {
       <header className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-[padding] duration-300${isScrolled ? ' px-2' : ''}`}>
         <nav className="mx-auto pointer-events-auto backdrop-blur-xl transition-all duration-300" style={navStyle}>
           <div className="flex items-center gap-2.5 py-3">
-            <img src={logoUrl} alt="REFUGE" className="w-7 h-7 rounded-lg object-contain flex-shrink-0" />
+            <img src={logoUrl} alt="REFUGE" className="logo-refuge w-7 h-7 rounded-lg object-contain flex-shrink-0" />
 
             <button onClick={() => step > 0 ? setStep(s => s - 1) : navigate(-1)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-semibold border transition-colors flex-shrink-0"
@@ -75,7 +75,7 @@ export default function NouveauBienPage() {
 
             <div className="flex-1 text-center min-w-0">
               <h1 className="text-[13px] font-bold truncate" style={{ color: 'var(--p-text)' }}>Publier un bien</h1>
-              <p className="text-micro uppercase tracking-[0.12em] truncate" style={{ color: 'var(--p-muted)' }}>
+              <p className="text-micro truncate" style={{ color: 'var(--p-muted)' }}>
                 {STEP_LABELS[step]}
               </p>
             </div>

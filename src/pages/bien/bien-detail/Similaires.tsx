@@ -18,7 +18,7 @@ export function SimilairesDesktop({ similaires, onOpen }: SimilairesProps) {
           const cover = b.photos?.find((p: Photo) => p.is_cover) || b.photos?.[0]
           return (
             <button key={b.id} onClick={() => onOpen(b.id)}
-              className="w-full flex items-center gap-3 p-2.5 rounded-xl glass-card text-left hover:-translate-y-0.5 transition-transform">
+              className="w-full flex items-center gap-3 p-2.5 rounded-xl surface-card text-left">
               <div className="w-14 h-14 rounded-lg overflow-hidden flex-shrink-0" style={{ background: 'rgba(0,0,0,0.04)' }}>
                 {cover ? <img loading="lazy" src={resolveUrl(cover.thumbnail_url || cover.url)} alt="" className="w-full h-full object-cover" /> : (
                   <div className="w-full h-full flex items-center justify-center">
@@ -48,7 +48,7 @@ export function SimilairesMobile({ similaires, onOpen }: SimilairesProps) {
             const cover = b.photos?.find((p: Photo) => p.is_cover) || b.photos?.[0]
             return (
               <button key={b.id} onClick={() => onOpen(b.id)}
-                className="flex-shrink-0 w-40 text-left rounded-xl overflow-hidden card-soft">
+                className="flex-shrink-0 w-40 text-left rounded-xl overflow-hidden surface-card">
                 <div className="w-40 h-28" style={{ background: 'rgba(0,0,0,0.04)' }}>
                   {cover ? <img loading="lazy" src={resolveUrl(cover.thumbnail_url || cover.url)} alt="" className="w-full h-full object-cover" /> : (
                     <div className="w-full h-full flex items-center justify-center">

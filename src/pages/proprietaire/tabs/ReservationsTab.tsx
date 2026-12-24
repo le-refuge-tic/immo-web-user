@@ -133,7 +133,7 @@ export function ReservationsTab({ biens, onScrolled, onOpenMessages }: { biens: 
       <div className="flex-shrink-0 px-5 md:px-8 xl:px-10 pt-4 pb-0">
         <div className="flex items-center justify-between mb-3">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] mb-1" style={{ color: 'var(--p-muted)' }}>Agenda</p>
+            <p className="text-[10px] font-bold mb-1" style={{ color: 'var(--p-muted)' }}>Agenda</p>
             <h2 className="text-[22px] font-black tracking-tight" style={{ color: 'var(--p-text)' }}>
               Réservations
               {!loading && <span className="ml-2 text-[15px] font-bold" style={{ color: BLUE_TX }}>{filtered.length}</span>}
@@ -150,7 +150,7 @@ export function ReservationsTab({ biens, onScrolled, onOpenMessages }: { biens: 
         <div className="flex gap-2 overflow-x-auto pb-2" style={{ scrollbarWidth: 'none' }}>
           {STATUS_FILTERS.map(f => (
             <button key={f} onClick={() => setFilter(f)}
-              className="flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all"
+              className="flex-shrink-0 px-4 py-2 rounded-xl text-xs font-semibold border transition-all"
               style={filter === f
                 ? { background: BLUE, color: 'rgb(255,255,255)', borderColor: BLUE, boxShadow: `0 4px 12px ${withAlpha(BLUE, '35')}` }
                 : { background: 'var(--p-card)', color: 'var(--p-muted)', borderColor: 'var(--p-border)' }}>

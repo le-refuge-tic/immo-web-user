@@ -15,6 +15,7 @@ import { usePageTitle } from '../../utils/usePageTitle'
 import type { User } from '../../types/api'
 import ErrorState from '../../components/ErrorState'
 import { dateEffectiveVisite } from '../../utils/dateVisite'
+import { estVisiteEnCours } from '../visites/visites/helpers'
 import { AnnulationVisiteDialog } from '../../components/AnnulationVisiteDialog'
 import type { ChoixAnnulation } from '../../utils/annulationVisite'
 
@@ -94,7 +95,7 @@ const CalendarMenuIcon = () => (
   </svg>
 )
 const LogoutIcon = () => (
-  <svg className="w-[18px] h-[18px] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+  <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
   </svg>
 )
@@ -167,8 +168,8 @@ function MenuItem({ icon, label, value, onClick, showDivider = true }: MenuItemP
 function MenuGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section aria-label={title} className="space-y-2">
-      <h2 className="px-1 text-micro font-bold uppercase tracking-wider text-text-grey">{title}</h2>
-      <div className="glass-card rounded-[16px] overflow-hidden">{children}</div>
+      <h2 className="px-1 text-sm font-bold text-text-dark">{title}</h2>
+      <div className="surface-panel rounded-[16px] overflow-hidden">{children}</div>
     </section>
   )
 }
@@ -225,7 +226,8 @@ export default function ProfilePage() {
   const visitesIndispo = visitesError && visites.length === 0
   const score = (Number(apiUser?.nb_etoiles) || 0) * 20
 
-  const visiteActive = visites.find(v => v.statut === 'en_attente' || v.statut === 'confirmee')
+  // Plan 2.9 : même règle que /mes-visites (un « Créneau expiré » n'est plus en cours).
+  const visiteActive = visites.find(v => estVisiteEnCours(v))
   const mesAvis = visites.filter(v => v.statut === 'effectuee' && v.feedback_donne && v.note_client != null)
 
   const handleLogout = async () => {
@@ -263,7 +265,7 @@ export default function ProfilePage() {
       {user.photo_profil ? (
         <img loading="lazy" src={user.photo_profil} alt="" className="rounded-full object-cover" style={{ width: size, height: size, border: '3px solid var(--c-brand)' }} />
       ) : (
-        <div className="rounded-full flex items-center justify-center" style={{ width: size, height: size, background: 'linear-gradient(135deg, var(--c-brand) 0%, var(--c-violet) 100%)' }}>
+        <div className="rounded-full flex items-center justify-center" style={{ width: size, height: size, background: 'var(--h-night)' }}>
           <span className="text-white font-bold" style={{ fontSize: size * 0.36 }}>{initials}</span>
         </div>
       )}
@@ -283,7 +285,7 @@ export default function ProfilePage() {
     <>
       <MenuGroup title="Mon compte">
         <MenuItem icon={<PersonMenuIcon />}   label="Modifier le profil" onClick={() => setEditOpen(true)} />
-        <MenuItem icon={<CalendarMenuIcon />} label="Mes visites" value={visiteActive ? '1 en cours' : visitesIndispo ? '—' : String(visitCount)} onClick={() => navigate('/mes-visites')} />
+        <MenuItem icon={<CalendarMenuIcon />} label="Mes visites" value={isLoading ? '…' : visiteActive ? '1 en cours' : visitesIndispo ? '—' : String(visitCount)} onClick={() => navigate('/mes-visites')} />
         <MenuItem icon={<UsersMenuIcon />}    label="Rôles et espaces" value={roleLabel} onClick={() => navigate('/mes-roles')} />
         <MenuItem icon={<KeyMenuIcon />}      label="Rejoindre un bien (code d'invitation)" onClick={() => navigate('/rejoindre-bien')} showDivider={false} />
       </MenuGroup>
@@ -305,7 +307,7 @@ export default function ProfilePage() {
 
   const MesAvisBlock = () => (
     mesAvis.length === 0 ? null : (
-      <div className="glass-card rounded-[16px] p-4">
+      <div className="surface-panel rounded-[16px] p-4">
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-bold text-text-dark text-sm">Mes avis</h3>
           <span className="text-xs font-semibold text-primary dark:text-brand-soft bg-primary/10 px-2.5 py-0.5 rounded-full">{mesAvis.length}</span>
@@ -355,7 +357,7 @@ export default function ProfilePage() {
     const goToBien = () => { if (bienId) navigate(`/biens/${bienId}`) }
 
     return (
-      <div className="glass-card rounded-[14px] p-3.5 flex items-center gap-3">
+      <div className="surface-panel rounded-[14px] p-3.5 flex items-center gap-3">
         {/* Zone cliquable séparée des boutons d'annulation : pas de contrôle imbriqué dans un contrôle */}
         <button
           type="button"
@@ -394,7 +396,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-full">
+    <div className="min-h-full" style={{ background: 'var(--h-page)' }}>
       {/* Une seule mise en page : 1 colonne sur téléphone/tablette, identité à gauche + réglages à droite sur desktop. */}
       <div className="w-full max-w-5xl mx-auto px-4 md:px-8 pt-6 md:pt-8 lg:pt-10 pb-28 md:pb-12">
         <h1 className="text-xl lg:text-2xl font-bold text-text-dark mb-5 lg:mb-8">Profil</h1>
@@ -402,7 +404,7 @@ export default function ProfilePage() {
 
           {/* Identité */}
           <div className="lg:sticky lg:top-24 space-y-4">
-            <div className="glass-card rounded-2xl p-5 md:p-6 flex flex-col items-center text-center gap-3">
+            <div className="surface-panel rounded-2xl p-5 md:p-6 flex flex-col items-center text-center gap-3">
               <AvatarBlock size={88} />
               <div>
                 <p className="text-[18px] font-bold text-text-dark">{fullName}</p>
@@ -414,7 +416,7 @@ export default function ProfilePage() {
             {isLoading ? (
               <div className="flex justify-center py-4"><div className="w-7 h-7 border-2 border-primary border-t-transparent rounded-full animate-spin" /></div>
             ) : visitesIndispo ? (
-              <div className="glass-card rounded-2xl">
+              <div className="surface-panel rounded-2xl">
                 <ErrorState title="Impossible de charger vos visites" onRetry={load} className="py-8" />
               </div>
             ) : <VisiteActiveBlock />}
@@ -424,7 +426,7 @@ export default function ProfilePage() {
           <div className="space-y-5 min-w-0">
             <MenuBlocks />
             <MesAvisBlock />
-            <button onClick={handleLogout} className="w-full flex items-center justify-center gap-2 py-[14px] rounded-2xl font-bold text-white" style={{ backgroundColor: 'var(--c-orange-dark)' }}>
+            <button onClick={handleLogout} className="w-full flex items-center justify-center gap-2 py-[14px] rounded-2xl font-bold border text-[color:var(--tx-red)]" style={{ background: 'var(--h-surface)', borderColor: 'var(--h-border)' }}>
               <LogoutIcon />
               <span className="text-[15px]">Déconnexion</span>
             </button>

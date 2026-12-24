@@ -165,16 +165,16 @@ export default function MesVisitesPage() {
   }
 
   return (
-    <div className="min-h-full">
+    <div className="min-h-full" style={{ background: 'var(--h-page)' }}>
 
       {/* ── Header (mobile sticky + desktop glass bar) ── */}
       {/* top-0 : le <main> du layout porte déjà le décalage de la TopNav (md:pt-[72px]) ; un top de 72 px
           s'y ajoutait et laissait une bande vide entre la barre et le titre. */}
-      <div className="sticky top-0 z-10 bg-[rgba(245,245,247,0.88)] dark:bg-[rgba(15,15,20,0.88)] border-b border-black/[0.07] dark:border-white/[0.08]" style={{ backdropFilter: 'blur(32px)', WebkitBackdropFilter: 'blur(32px)' }}>
+      <div className="sticky top-0 z-10 border-b" style={{ background: 'var(--h-page)', borderColor: 'var(--h-border)' }}>
         <div className="max-w-5xl mx-auto px-4 md:px-8">
           <div className="flex items-center gap-3 pt-4 md:pt-3 pb-2">
             <button onClick={() => navigate(-1)} aria-label="Retour"
-              className="glass-btn w-9 h-9 flex items-center justify-center rounded-xl flex-shrink-0">
+              className="surface-panel w-10 h-10 flex items-center justify-center flex-shrink-0">
               <svg className="w-5 h-5 text-text-dark" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
@@ -186,12 +186,14 @@ export default function MesVisitesPage() {
           </div>
           {/* Tabs */}
           {/* Onglets : défilent horizontalement sur petit écran au lieu d'être écrasés */}
-          <div role="group" aria-label="Filtrer les visites" className="flex gap-1 md:gap-2 overflow-x-auto scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0">
+          <div role="group" aria-label="Filtrer les visites" className="flex gap-2 overflow-x-auto scrollbar-hide -mx-4 px-4 pt-1 pb-3 md:mx-0 md:px-0">
             {TABS.map((t, i) => (
               <button key={t} type="button" aria-pressed={tab === i} onClick={() => setTab(i)}
-                className={`flex-shrink-0 px-3 md:px-6 pb-3 text-[13px] font-semibold transition-all relative whitespace-nowrap ${tab === i ? 'text-primary dark:text-brand-soft' : 'text-gray-500 dark:text-[#A8B0BF]'}`}>
+                className="flex-shrink-0 px-4 py-2 rounded-lg border text-[13px] font-semibold whitespace-nowrap transition-colors"
+                style={tab === i
+                  ? { background: 'var(--h-active-bg)', borderColor: 'var(--h-active-bg)', color: 'var(--h-active-fg)' }
+                  : { background: 'var(--h-surface)', borderColor: 'var(--h-border)', color: 'var(--h-muted)' }}>
                 {t}
-                {tab === i && <div className="absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full bg-brand" />}
               </button>
             ))}
           </div>
@@ -208,7 +210,7 @@ export default function MesVisitesPage() {
         ) : loadError && visites.length === 0 ? (
           <ErrorState title="Impossible de charger vos visites" onRetry={loadVisites} />
         ) : filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
+          <div className="surface-panel flex flex-col items-center justify-center py-16 px-6 text-center">
             <div className="w-20 h-20 rounded-[20px] flex items-center justify-center mx-auto mb-4"
               style={{ background: 'rgba(75,107,255,0.1)' }}>
               <svg className="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="var(--c-brand)" strokeWidth={1.5}>

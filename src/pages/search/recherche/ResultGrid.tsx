@@ -38,9 +38,9 @@ export default function ResultGrid({ biens, loading, favIds, onFavToggle, cols, 
   )
 
   return (
-    <div className={`grid ${cols} gap-3`}>
+    <div className={`grid ${cols} gap-3 md:gap-5`}>
       {biens.map((b, i) => (
-        <Reveal key={b.id} animation="anim-scale-in" delay={Math.min(i * 50, 300)} className="card-lift">
+        <Reveal key={b.id} animation="anim-scale-in" delay={Math.min(i * 50, 300)}>
           <BienCard bien={b} favoriteIds={favIds} onFavoriteToggle={onFavToggle} distanceKm={distanceFor?.(b) ?? null} />
         </Reveal>
       ))}

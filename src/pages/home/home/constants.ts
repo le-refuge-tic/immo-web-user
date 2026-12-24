@@ -1,12 +1,6 @@
 import HERO_IMG from '../../../assets/hero-interior.webp'
-import slide2 from '../../../assets/onboarding-1.webp'
-import slide3 from '../../../assets/onboarding-2.webp'
-import slide4 from '../../../assets/onboarding-3.webp'
-import slide5 from '../../../assets/onboarding-side.webp'
 
 export { HERO_IMG }
-
-export const HERO_SLIDES = [HERO_IMG, slide2, slide3, slide4, slide5]
 
 import type { BienLocalisable } from '../../../types/recherche'
 

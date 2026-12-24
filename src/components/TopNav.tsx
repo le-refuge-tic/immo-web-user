@@ -99,37 +99,23 @@ export default function TopNav() {
   const menuItemStyle: React.CSSProperties = { color: isDark ? 'rgba(255,255,255,0.85)' : '#1D1D1F' }
 
   return (
-    <header className={`hidden md:block fixed top-0 left-0 right-0 z-[60] pointer-events-none transition-[padding] duration-300${scrolled ? ' px-3' : ''}`}>
+    <header className="hidden md:block fixed top-0 left-0 right-0 z-[60]">
       <nav
         aria-label="Navigation principale"
-        className="mx-auto pointer-events-auto flex items-center transition-all duration-300"
+        className="w-full flex items-center"
         style={{
-          background: scrolled
-            ? (isDark ? 'rgba(15,15,20,0.90)' : 'rgba(245,245,247,0.88)')
-            : (isDark ? 'rgba(15,15,20,0.80)' : 'rgba(245,245,247,0.78)'),
-          backdropFilter: 'blur(48px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(48px) saturate(180%)',
-          borderTopWidth:    scrolled ? '1px' : '0px',
-          borderLeftWidth:   scrolled ? '1px' : '0px',
-          borderRightWidth:  scrolled ? '1px' : '0px',
-          borderBottomWidth: '1px',
-          borderStyle: 'solid',
-          borderColor: scrolled
-            ? (isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.09)')
-            : (isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)'),
-          borderRadius: scrolled ? '1rem' : '0px',
-          maxWidth: scrolled ? '72rem' : '100%',
-          boxShadow: scrolled ? '0 8px 32px rgba(0,0,0,0.12)' : 'inset 0 -0.5px 0 rgba(0,0,0,0.04), 0 2px 20px rgba(0,0,0,0.06)',
+          background: 'var(--h-surface)',
+          borderBottom: '1px solid var(--h-border)',
+          boxShadow: scrolled ? '0 4px 16px rgba(11,37,69,0.08)' : 'none',
+          transition: 'box-shadow 0.2s ease',
           height: 72,
-          paddingLeft:  scrolled ? '1.25rem' : undefined,
-          paddingRight: scrolled ? '1.25rem' : undefined,
         }}
       >
         <div className="w-full px-4 md:px-6 lg:px-8 xl:px-16 grid grid-cols-[auto_1fr_auto] items-center gap-3 xl:gap-6">
 
           {/* Logo */}
           <button onClick={() => navigate('/')} className="flex items-center gap-2.5 lg:gap-3 flex-shrink-0">
-            <img src={logoUrl} alt="REFUGE" style={{ width: 60, height: 60, objectFit: 'contain', filter: isDark ? 'brightness(1.15) drop-shadow(0 0 6px rgba(0,174,239,0.35))' : 'none' }} className="xl:w-[68px] xl:h-[68px]" />
+            <img src={logoUrl} alt="REFUGE" style={{ width: 60, height: 60, objectFit: 'contain' }} className="logo-refuge xl:w-[68px] xl:h-[68px]" />
             {/* #0077B6 en clair : var(--c-cyan) sur fond clair ne passe pas le contraste AA (2,6:1) */}
             <span className="font-extrabold text-xl xl:text-2xl tracking-tight hidden sm:inline" style={{ color: isDark ? 'var(--c-cyan)' : '#0077B6' }}>REFUGE</span>
           </button>
@@ -204,8 +190,8 @@ export default function TopNav() {
                 </button>
                 <button
                   onClick={() => navigate('/register')}
-                  className="px-3 lg:px-4 py-2 text-[13px] lg:text-sm font-semibold rounded-xl text-white transition-all btn-glow whitespace-nowrap"
-                  style={{ background: 'linear-gradient(135deg,var(--c-brand),var(--c-violet))', boxShadow: '0 4px 16px rgba(75,107,255,0.35)' }}
+                  className="px-3 lg:px-4 py-2 text-[13px] lg:text-sm font-semibold rounded-xl text-white transition-opacity hover:opacity-90 whitespace-nowrap"
+                  style={{ background: 'var(--h-active-bg)' }}
                 >
                   {PROPRIO_SEUL ? 'Je suis propriétaire' : "S'inscrire"}
                 </button>

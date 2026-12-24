@@ -99,7 +99,7 @@ export default function BienDetailPage({ showOwnBack = true }: { showOwnBack?: b
   })() : null
 
   return (
-    <div className="min-h-full pb-32 lg:pb-0">
+    <div className="min-h-full pb-32 lg:pb-0" style={{ background: 'var(--h-page)' }}>
       {actionError && (
         <div role="alert" className="fixed inset-x-4 top-4 z-50 mx-auto max-w-md rounded-xl px-4 py-3 text-sm font-semibold text-white" style={{ background: 'var(--c-danger)' }}>
           {actionError}
@@ -110,7 +110,7 @@ export default function BienDetailPage({ showOwnBack = true }: { showOwnBack?: b
       {!isDesktop && <GalleryMobile allUrls={allUrls} photoIdx={photoIdx} setPhotoIdx={setPhotoIdx} altText={bienTitle || 'Photo du bien'} showOwnBack={showOwnBack} onBack={() => navigate(-1)} actionFavori={isOwnBien ? undefined : <BoutonFavori bien={bien} variante="rond" />} />}
 
       {/* ── DESKTOP layout ── */}
-      {isDesktop && <div className="w-full px-6 md:px-16 py-8">
+      {isDesktop && <div className="w-full max-w-[1180px] mx-auto px-8 py-6">
         {showOwnBack && (
           <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-text-grey hover:text-primary transition-colors mb-6 group text-sm font-medium">
             <svg className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
@@ -118,11 +118,11 @@ export default function BienDetailPage({ showOwnBack = true }: { showOwnBack?: b
           </button>
         )}
 
-        <div className="grid grid-cols-[1fr_400px] gap-8 items-start">
+        <div className="grid grid-cols-[minmax(0,1fr)_380px] gap-6 items-start">
           <div>
             <GalleryDesktop allUrls={allUrls} photoIdx={photoIdx} setPhotoIdx={setPhotoIdx} altText={bienTitle || 'Photo du bien'} actionFavori={isOwnBien ? undefined : <BoutonFavori bien={bien} variante="rond" />} />
 
-            <div className="mt-8">
+            <div className="mt-5">
               <DetailContent
                 bien={bien} isOwnBien={isOwnBien} isLocation={isLocation}
                 composition={composition} logementRows={logementRows} terrainRows={terrainRows}
@@ -133,13 +133,13 @@ export default function BienDetailPage({ showOwnBack = true }: { showOwnBack?: b
           </div>
 
           {/* ── Panneau infos sticky desktop ── */}
-          <div className="sticky top-20">
-            <div className="glass-card rounded-2xl p-6">
+          <div className="sticky top-4">
+            <div className="surface-panel p-6">
               <div className="flex flex-wrap gap-2 mb-4">
                 <span className={`px-3 py-1.5 rounded-full text-xs font-bold text-white ${isLocation ? 'bg-primary' : 'bg-orange-700'}`}>
-                  {isLocation ? 'À LOUER' : 'À VENDRE'}
+                  {isLocation ? 'À louer' : 'À vendre'}
                 </span>
-                <span className="px-3 py-1.5 rounded-full text-xs font-bold glass-btn text-text-dark">{typeLabel}</span>
+                <span className="fiche-puce px-3 py-1.5 rounded-full text-xs font-bold">{typeLabel}</span>
                 {bien.statut === 'occupe' && (
                   <span className="px-3 py-1.5 rounded-full text-xs font-bold text-white bg-danger">Occupé</span>
                 )}
@@ -225,9 +225,9 @@ export default function BienDetailPage({ showOwnBack = true }: { showOwnBack?: b
         <div>
           <div className="flex flex-wrap gap-2 mb-3">
             <span className={`px-3 py-1 rounded-full text-xs font-bold text-white ${isLocation ? 'bg-primary' : 'bg-orange-700'}`}>
-              {isLocation ? 'À LOUER' : 'À VENDRE'}
+              {isLocation ? 'À louer' : 'À vendre'}
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-bold text-text-dark" style={{ background: 'rgba(0,0,0,0.05)' }}>{typeLabel}</span>
+            <span className="fiche-puce px-3 py-1 rounded-full text-xs font-bold">{typeLabel}</span>
             {bien.statut === 'occupe' && (
               <span className="px-3 py-1 rounded-full text-xs font-bold text-white bg-danger">Occupé</span>
             )}
@@ -251,7 +251,7 @@ export default function BienDetailPage({ showOwnBack = true }: { showOwnBack?: b
           {prixCash != null && <PrixCash prixNormal={Number(bien.prix)} prixCash={prixCash} />}
         </div>
 
-        <div className="card-soft rounded-2xl p-4 flex items-start gap-3">
+        <div className="surface-panel p-4 flex items-start gap-3">
           <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
             <svg className="w-4 h-4 text-primary" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
           </div>
@@ -281,7 +281,7 @@ export default function BienDetailPage({ showOwnBack = true }: { showOwnBack?: b
       </div>}
 
       {/* ── Barre CTA fixe (mobile/tablette) ── */}
-      {!isDesktop && <div className="fixed bottom-0 left-0 right-0 z-[60] bg-white border-t border-divider px-5 py-3 safe-bottom">
+      {!isDesktop && <div className="fixed bottom-0 left-0 right-0 z-[60] border-t px-5 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)]" style={{ background: 'var(--h-surface)', borderColor: 'var(--h-border)' }}>
         <div className="flex items-stretch gap-2.5">
         {!isOwnBien && <BoutonFavori bien={bien} variante="barre" />}
         <div className="flex-1 min-w-0">

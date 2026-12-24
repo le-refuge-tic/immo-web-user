@@ -28,15 +28,15 @@ export default function LocataireDashboard() {
     : 'Mon Profil'
 
   return (
-    <div className="flex h-dvh" style={{ background: 'var(--c-page-green)' }}>
+    <div className="flex h-dvh" style={{ background: 'var(--h-page)' }}>
       <Sidebar tab={tab} setTab={setTab} user={user} navigate={navigate} logout={logout} />
 
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Mobile header */}
-        <div className="md:hidden flex-shrink-0 px-5 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] pb-5" style={{ background: `linear-gradient(135deg, var(--c-emerald-dark), ${GREEN})` }}>
+        <div className="md:hidden flex-shrink-0 px-5 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] pb-5" style={{ background: 'var(--c-emerald-dark)' }}>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-white/60 text-xs uppercase tracking-wider">REFUGE · Locataire</p>
+              <p className="text-white/85 text-xs uppercase tracking-wider">REFUGE · Locataire</p>
               <p className="text-white font-bold text-xl mt-0.5">{title}</p>
             </div>
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold flex-shrink-0"
@@ -45,7 +45,7 @@ export default function LocataireDashboard() {
         </div>
 
         {/* Desktop top bar */}
-        <div className="hidden md:flex flex-shrink-0 items-center justify-between px-8 h-16" style={{ borderBottom: '1px solid rgba(0,0,0,0.06)', background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(20px)' }}>
+        <div className="hidden md:flex flex-shrink-0 items-center justify-between px-8 h-16" style={{ borderBottom: '1px solid var(--h-border)', background: 'var(--h-surface)' }}>
           <p className="font-bold text-text-dark text-xl">{title}</p>
         </div>
 

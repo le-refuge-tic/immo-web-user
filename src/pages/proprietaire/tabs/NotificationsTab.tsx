@@ -115,7 +115,7 @@ export function NotificationsTab({ onOpenTab }: { onOpenTab: (t: Tab, convId?: n
     <div className="flex flex-col flex-1 overflow-hidden" style={{ background: 'var(--p-deep)' }}>
       <div className="flex-shrink-0 px-5 md:px-8 xl:px-10 pt-4 pb-4 flex items-center justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] mb-1" style={{ color: 'var(--p-muted)' }}>Espace propriétaire</p>
+          <p className="text-[10px] font-bold mb-1" style={{ color: 'var(--p-muted)' }}>Espace propriétaire</p>
           <h2 className="text-[22px] font-black tracking-tight" style={{ color: 'var(--p-text)' }}>
             Notifications
             {unread > 0 && <span className="ml-2 text-[15px] font-bold" style={{ color: BLUE_TX }}>{unread}</span>}

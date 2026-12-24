@@ -29,13 +29,13 @@ export function GalleryMobile({ allUrls, photoIdx, setPhotoIdx, altText, showOwn
           onClick={onBack}
           aria-label="Retour"
           className="absolute left-4 w-10 h-10 bg-black/50 rounded-full flex items-center justify-center backdrop-blur-sm"
-          style={{ top: 'calc(72px + env(safe-area-inset-top, 0px) + 8px)' }}
+          style={{ top: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}
         >
           <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
         </button>
       )}
       {actionFavori && (
-        <div className="absolute right-4" style={{ top: 'calc(72px + env(safe-area-inset-top, 0px) + 8px)' }}>{actionFavori}</div>
+        <div className="absolute right-4" style={{ top: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}>{actionFavori}</div>
       )}
       {allUrls.length > 1 && (
         <>

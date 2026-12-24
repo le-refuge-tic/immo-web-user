@@ -90,7 +90,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
           style={{ background: 'var(--c-wash)', borderColor: 'var(--c-blue-wash)' }}>
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl flex items-center justify-center font-black text-base text-white flex-shrink-0"
-              style={{ background: `linear-gradient(135deg, ${BLUE}, var(--c-primary))` }}>{initiale}</div>
+              style={{ background: 'var(--h-active-bg)' }}>{initiale}</div>
             <div>
               <p className="font-bold text-[14px] text-gray-900 leading-tight">{clientNom}</p>
               <p className="text-[11px] text-gray-500">{bType} · {bLoc}</p>
@@ -103,7 +103,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
             </span>
             <button onClick={handleClose}
               className="w-8 h-8 flex items-center justify-center rounded-xl text-gray-500 hover:text-gray-700 transition-colors"
-              style={{ background: '#EEF1FA' }}>✕</button>
+              style={{ background: 'var(--surface-g)' }}>✕</button>
           </div>
         </div>
 
@@ -112,7 +112,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
           {/* ── Bannière urgence / échouée ── */}
           {urgente && mins !== null && (
             <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm font-semibold"
-              style={{ background: '#FEF2F2', borderColor: '#FECACA', color: 'var(--tx-red)' }}>
+              style={{ background: 'rgba(239,68,68,0.08)', borderColor: 'rgba(239,68,68,0.30)', color: 'var(--tx-red)' }}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 flex-shrink-0">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
@@ -121,7 +121,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
           )}
           {echouee && (
             <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm font-semibold"
-              style={{ background: '#FEF2F2', borderColor: '#FECACA', color: 'var(--tx-red)' }}>
+              style={{ background: 'rgba(239,68,68,0.08)', borderColor: 'rgba(239,68,68,0.30)', color: 'var(--tx-red)' }}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 flex-shrink-0">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
               </svg>
@@ -130,7 +130,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
           )}
           {expiree && (
             <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm font-semibold"
-              style={{ background: '#FFFBEB', borderColor: 'var(--c-amber-soft)', color: 'var(--tx-amber)' }}>
+              style={{ background: 'rgba(245,158,11,0.10)', borderColor: 'rgba(245,158,11,0.35)', color: 'var(--tx-amber)' }}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 flex-shrink-0">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
@@ -139,7 +139,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
           )}
           {v.statut === 'contre_proposee' && !echouee && !expiree && (
             <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm font-semibold"
-              style={{ background: '#FFFBEB', borderColor: 'var(--c-amber-soft)', color: 'var(--tx-amber)' }}>
+              style={{ background: 'rgba(245,158,11,0.10)', borderColor: 'rgba(245,158,11,0.35)', color: 'var(--tx-amber)' }}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 flex-shrink-0">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
@@ -149,7 +149,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
 
           {/* ── Date ── */}
           <div className="rounded-xl p-4 border" style={{ background: 'rgb(255,255,255)', borderColor: 'var(--c-blue-wash)' }}>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">Créneau demandé</p>
+            <p className="text-[10px] font-bold text-gray-500 mb-2">Créneau demandé</p>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                 style={{ background: withAlpha(BLUE, '12') }}>
@@ -167,13 +167,13 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
           {/* ── Frais + paiement ── */}
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl p-4 border" style={{ background: 'rgb(255,255,255)', borderColor: 'var(--c-blue-wash)' }}>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">Frais de visite</p>
+              <p className="text-[10px] font-bold text-gray-500 mb-1.5">Frais de visite</p>
               <p className="font-black text-[18px]" style={{ color: BLUE_TX }}>
                 {Number(v.frais_visite) > 0 ? fmtPrix(v.frais_visite) : 'Gratuit'}
               </p>
             </div>
             <div className="rounded-xl p-4 border" style={{ background: 'rgb(255,255,255)', borderColor: 'var(--c-blue-wash)' }}>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">Paiement</p>
+              <p className="text-[10px] font-bold text-gray-500 mb-1.5">Paiement</p>
               <p className="font-black text-[18px]" style={{ color: v.paiement_effectue ? 'var(--c-success-bright)' : 'var(--c-slate)' }}>
                 {v.paiement_effectue ? '✓ Payé' : 'En attente'}
               </p>
@@ -183,7 +183,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
           {/* ── Contact (si numeros_partages) ── */}
           {!echouee && v.statut === 'confirmee' && v.numeros_partages && contactNumero && (
             <div className="flex items-center gap-3 p-4 rounded-xl border"
-              style={{ background: 'var(--c-page-green)', borderColor: '#BBF7D0' }}>
+              style={{ background: 'var(--c-page-green)', borderColor: 'rgba(34,197,94,0.35)' }}>
               <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                 style={{ background: 'rgba(37,211,102,0.125)' }}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="var(--c-whatsapp)" strokeWidth={2} className="w-5 h-5">
@@ -216,7 +216,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
 
           {/* ── Avis client (si effectuée) ── */}
           {v.statut === 'effectuee' && v.feedback_donne && v.note_client != null && (
-            <div className="rounded-xl p-4 border" style={{ background: '#FFFBEB', borderColor: 'var(--c-amber-soft)' }}>
+            <div className="rounded-xl p-4 border" style={{ background: 'rgba(245,158,11,0.10)', borderColor: 'rgba(245,158,11,0.35)' }}>
               <div className="flex items-center justify-between mb-2">
                 <p className="text-xs font-bold text-amber-600">Avis du client</p>
                 <div className="flex gap-0.5">
@@ -263,10 +263,10 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
               <div className="flex gap-2">
                 <button onClick={() => setCpId(null)}
                   className="flex-1 py-2.5 rounded-xl text-sm font-semibold border text-gray-600"
-                  style={{ borderColor: '#E2E8F0', background: 'var(--c-wash)' }}>Annuler</button>
+                  style={{ borderColor: 'var(--c-slate-light)', background: 'var(--c-wash)' }}>Annuler</button>
                 <button onClick={onContrePropose} disabled={!cpDate || !cpTime || submitting}
                   className="flex-1 py-2.5 rounded-xl text-white text-sm font-bold disabled:opacity-50"
-                  style={{ background: `linear-gradient(135deg, ${BLUE}, var(--c-primary))` }}>
+                  style={{ background: 'var(--h-active-bg)' }}>
                   {submitting ? 'Envoi…' : 'Envoyer'}
                 </button>
               </div>
@@ -311,7 +311,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
               ) : (
                 <button onClick={() => setConfirmEffectuee(true)}
                   className="flex-1 py-2.5 rounded-xl text-white text-sm font-bold"
-                  style={{ background: `linear-gradient(135deg, ${BLUE}, var(--c-primary))` }}>
+                  style={{ background: 'var(--h-active-bg)' }}>
                   Marquer effectuée
                 </button>
               )

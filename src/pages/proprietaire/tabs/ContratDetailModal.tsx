@@ -72,11 +72,11 @@ export function ContratDetailModal({ contrat, onClose }: { contrat: ContratResum
           {/* ── Loyer + progression ── */}
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl p-4 border" style={{ background: 'rgb(255,255,255)', borderColor: 'var(--c-blue-wash)' }}>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">Loyer mensuel</p>
+              <p className="text-[10px] font-bold text-gray-500 mb-1.5">Loyer mensuel</p>
               <p className="font-black text-[20px]" style={{ color: BLUE_TX }}>{fmtPrix(c.loyer_mensuel)}</p>
             </div>
             <div className="rounded-xl p-4 border" style={{ background: 'rgb(255,255,255)', borderColor: 'var(--c-blue-wash)' }}>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">Progression</p>
+              <p className="text-[10px] font-bold text-gray-500 mb-1.5">Progression</p>
               <p className="font-black text-[20px]" style={{ color: progressPct === 100 ? 'var(--c-success-bright)' : BLUE_TX }}>
                 {payesCount}<span className="text-sm font-medium text-gray-500">/{totalCount}</span>
               </p>
@@ -89,7 +89,7 @@ export function ContratDetailModal({ contrat, onClose }: { contrat: ContratResum
           {/* ── Infos contrat ── */}
           <div className="rounded-xl border overflow-hidden" style={{ background: 'rgb(255,255,255)', borderColor: 'var(--c-blue-wash)' }}>
             <div className="px-4 py-3 border-b" style={{ borderColor: 'var(--c-blue-wash)' }}>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Détails du contrat</p>
+              <p className="text-[10px] font-bold text-gray-500">Détails du contrat</p>
             </div>
             <div className="grid grid-cols-2 divide-x divide-y" style={{ borderColor: 'var(--c-blue-wash)' }}>
               {[
@@ -114,7 +114,7 @@ export function ContratDetailModal({ contrat, onClose }: { contrat: ContratResum
           {/* ── Historique des échéances ── */}
           <div className="rounded-xl border overflow-hidden" style={{ background: 'rgb(255,255,255)', borderColor: 'var(--c-blue-wash)' }}>
             <div className="px-4 py-3 border-b" style={{ borderColor: 'var(--c-blue-wash)' }}>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Historique des échéances</p>
+              <p className="text-[10px] font-bold text-gray-500">Historique des échéances</p>
             </div>
             {(!c.loyersTries || c.loyersTries.length === 0) ? (
               <p className="text-xs text-gray-500 py-8 text-center">Aucune échéance générée</p>
