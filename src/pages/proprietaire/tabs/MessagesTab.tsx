@@ -79,7 +79,7 @@ export function MessagesTab({ initialConvId, initialDraft }: { initialConvId?: n
         <div className="px-4 pt-4 pb-3 flex items-center justify-between flex-shrink-0"
           style={{ borderBottom: '1px solid var(--p-border)' }}>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] mb-0.5" style={{ color: 'var(--p-muted)' }}>CHAT</p>
+            <p className="text-[10px] font-bold mb-0.5" style={{ color: 'var(--p-muted)' }}>Chat</p>
             <h2 className="text-[20px] font-black tracking-tight" style={{ color: 'var(--p-text)' }}>
               Messages
               {!loading && <span className="ml-2 inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-bold text-white align-middle" style={{ background: BLUE }}>{convs.length}</span>}
@@ -107,7 +107,7 @@ export function MessagesTab({ initialConvId, initialDraft }: { initialConvId?: n
             </div>
           ) : <>
           {search.trim().length >= 2 && filtered.length > 0 && (
-            <p className="px-4 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-wide" style={{ color: 'var(--p-muted)' }}>Conversations</p>
+            <p className="px-4 pt-3 pb-1.5 text-[10px] font-bold" style={{ color: 'var(--p-muted)' }}>Conversations</p>
           )}
           {filtered.map(conv => {
             const other = getOther(conv)
@@ -153,7 +153,7 @@ export function MessagesTab({ initialConvId, initialDraft }: { initialConvId?: n
           )}
           {search.trim().length >= 2 && (searchingMsgs || messageHits.length > 0) && (
             <>
-              <p className="px-4 pt-3 pb-1.5 text-[10px] font-bold uppercase tracking-wide" style={{ color: 'var(--p-muted)' }}>Messages</p>
+              <p className="px-4 pt-3 pb-1.5 text-[10px] font-bold" style={{ color: 'var(--p-muted)' }}>Messages</p>
               {searchingMsgs ? (
                 <p className="px-4 py-2 text-xs" style={{ color: 'var(--p-muted)' }}>Recherche…</p>
               ) : messageHits.map(hit => {

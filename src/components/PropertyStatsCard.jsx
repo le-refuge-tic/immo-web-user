@@ -19,7 +19,7 @@ function Ring({ value, total, color, size = 76, stroke = 7, dark = false }) {
       <circle
         cx={size / 2} cy={size / 2} r={r}
         fill="none"
-        stroke={dark ? "#1A3355" : "#eef1f8"}
+        stroke={dark ? "#2A2F3E" : "#eef1f8"}
         strokeWidth={stroke}
       />
       {/* Arc — dessine dans le sens horaire depuis 12h */}
@@ -130,7 +130,7 @@ export default function PropertyStatsCard({
       className="relative"
       style={{
         borderRadius: corner,
-        backgroundColor: dark ? "#112440" : "#FAFBFF",
+        backgroundColor: "var(--h-surface)",
         backgroundImage: dark
           ? `radial-gradient(ellipse at 15% 85%, rgba(75,107,255,0.14) 0%, transparent 45%)`
           : `radial-gradient(ellipse at 10% 90%, rgba(75,107,255,0.12) 0%, transparent 40%)`,

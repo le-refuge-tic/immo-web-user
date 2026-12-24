@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { walletApi } from '../../../api/walletApi'
 import NumeroRetraitModal from '../../../components/wallet/NumeroRetraitModal'
 import { IcTrendUp, IcTrendDown } from './icons'
-import { BLUE, DARK_BLUE, BLUE_TX } from './outils'
+import { BLUE, BLUE_TX } from './outils'
 
 import { TransactionDetailModal } from './TransactionsTab'
 import { categorieTransaction } from './transactionsOutils'
@@ -109,7 +109,7 @@ function RetraitModal({ solde, onClose, onSuccess }: { solde: number; onClose: (
 
         <div className="p-5 space-y-5">
           <div>
-            <label htmlFor="portefeuille-tab-97" className="text-xs font-bold text-p-text uppercase tracking-wide mb-2 block">Montant à retirer</label>
+            <label htmlFor="portefeuille-tab-97" className="text-xs font-bold text-p-text mb-2 block">Montant à retirer</label>
             <div className="relative">
               <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-p-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><rect x="2" y="5" width="20" height="14" rx="2" /><path strokeLinecap="round" d="M2 10h20" /></svg>
               <NumberInput milliers id="portefeuille-tab-97" value={montant} onChange={e => setMontant(e.target.value)} placeholder="Ex: 50 000" min={min}
@@ -124,7 +124,7 @@ function RetraitModal({ solde, onClose, onSuccess }: { solde: number; onClose: (
 
           <div className="p-3.5 rounded-xl flex items-center justify-between gap-3" style={{ background: '#112440', border: '1px solid #1A3355' }}>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold text-p-muted uppercase tracking-wide mb-0.5">Envoyé sur</p>
+              <p className="text-[10px] font-bold text-p-muted mb-0.5">Envoyé sur</p>
               <p className="font-semibold text-sm text-p-text truncate">
                 {numeroInfo?.masque || '—'}
               </p>
@@ -142,7 +142,7 @@ function RetraitModal({ solde, onClose, onSuccess }: { solde: number; onClose: (
 
           {montantValide && (
             <div className="p-3.5 rounded-xl text-sm space-y-1" style={{ background: '#112440', border: '1px solid #1A3355' }} aria-label="Récapitulatif du retrait">
-              <p className="text-[10px] font-bold text-p-muted uppercase tracking-wide">Récapitulatif</p>
+              <p className="text-[10px] font-bold text-p-muted">Récapitulatif</p>
               <p className="text-p-text">Vous retirez <strong>{fcfa(montantNum)}</strong> vers <strong>{numeroInfo?.masque || 'votre numéro de retrait'}</strong>.</p>
               <p className="text-p-muted">Solde après la demande : {fcfa(solde - montantNum)}</p>
             </div>
@@ -228,7 +228,7 @@ export function PortefeuilleTab({ onOpenTransactions }: { onOpenTransactions: ()
       <div>
         {/* Carte solde — style carte bancaire, motif décoratif discret */}
         <div className="relative overflow-hidden rounded-2xl p-6 mb-5 text-white"
-          style={{ background: `linear-gradient(135deg, ${DARK_BLUE}, ${BLUE})`, boxShadow: `0 12px 30px ${withAlpha(BLUE, '40')}` }}>
+          style={{ background: 'var(--h-night)' }}>
           <div className="absolute rounded-full pointer-events-none" style={{ width: 220, height: 220, top: -110, right: -60, background: 'rgba(255,255,255,0.06)' }} />
           <div className="absolute rounded-full pointer-events-none" style={{ width: 140, height: 140, bottom: -70, right: 40, background: 'rgba(255,255,255,0.05)' }} />
           <div className="relative flex items-center justify-between mb-6">
@@ -258,15 +258,15 @@ export function PortefeuilleTab({ onOpenTransactions }: { onOpenTransactions: ()
         {/* Mini-stats */}
         <div className="grid grid-cols-3 gap-3 mb-6">
           <div className="card-soft rounded-2xl p-3.5 min-w-0">
-            <p className="text-[10px] font-semibold text-p-muted uppercase tracking-wide mb-1">Reçu ce mois</p>
+            <p className="text-[10px] font-semibold text-p-muted mb-1">Reçu ce mois</p>
             <p className="text-sm font-bold text-p-text truncate">{noData ? '—' : `${recuCeMois.toLocaleString('fr-FR')} F`}</p>
           </div>
           <div className="card-soft rounded-2xl p-3.5">
-            <p className="text-[10px] font-semibold text-p-muted uppercase tracking-wide mb-1">Transactions</p>
+            <p className="text-[10px] font-semibold text-p-muted mb-1">Transactions</p>
             <p className="text-sm font-bold text-p-text">{noData ? '—' : transactions.length}</p>
           </div>
           <div className="card-soft rounded-2xl p-3.5">
-            <p className="text-[10px] font-semibold text-p-muted uppercase tracking-wide mb-1">Dernière</p>
+            <p className="text-[10px] font-semibold text-p-muted mb-1">Dernière</p>
             <p className="text-sm font-bold text-p-text">{derniereLabel}</p>
           </div>
         </div>

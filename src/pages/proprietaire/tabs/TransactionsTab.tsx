@@ -130,7 +130,7 @@ export function TransactionsTab() {
     <div className="flex flex-col flex-1 overflow-hidden">
       {/* Topbar de section — titre + filtres (l'entête général de l'app reste au-dessus) */}
       <div className="bg-p-surface border-b border-p-border flex items-center gap-3 px-4 md:px-6 py-3 flex-shrink-0 flex-wrap">
-        <h1 className="text-[17px] font-bold uppercase tracking-wide" style={{ color: BLUE_TX }}>Historique des transactions</h1>
+        <h1 className="text-[17px] font-bold" style={{ color: BLUE_TX }}>Historique des transactions</h1>
         <div className="flex-1" />
         <select value={catFilter} onChange={e => setCatFilter(e.target.value)}
           aria-label="Filtrer par catégorie"
@@ -214,11 +214,11 @@ export function TransactionsTab() {
             <table className="w-full text-sm">
               <thead>
                 <tr style={{ background: 'var(--p-surface)', borderBottom: `1px solid var(--p-border)` }}>
-                  <th className="text-left font-semibold text-p-muted text-[11px] uppercase tracking-wide px-4 py-2.5">Transaction</th>
-                  <th className="text-left font-semibold text-p-muted text-[11px] uppercase tracking-wide px-4 py-2.5 hidden sm:table-cell">Référence</th>
-                  <th className="text-right font-semibold text-p-muted text-[11px] uppercase tracking-wide px-4 py-2.5">Montant</th>
-                  <th className="text-left font-semibold text-p-muted text-[11px] uppercase tracking-wide px-4 py-2.5 hidden md:table-cell">Date</th>
-                  <th className="text-left font-semibold text-p-muted text-[11px] uppercase tracking-wide px-4 py-2.5 hidden lg:table-cell">Statut</th>
+                  <th className="text-left font-semibold text-p-muted text-[11px] px-4 py-2.5">Transaction</th>
+                  <th className="text-left font-semibold text-p-muted text-[11px] px-4 py-2.5 hidden sm:table-cell">Référence</th>
+                  <th className="text-right font-semibold text-p-muted text-[11px] px-4 py-2.5">Montant</th>
+                  <th className="text-left font-semibold text-p-muted text-[11px] px-4 py-2.5 hidden md:table-cell">Date</th>
+                  <th className="text-left font-semibold text-p-muted text-[11px] px-4 py-2.5 hidden lg:table-cell">Statut</th>
                 </tr>
               </thead>
               <tbody>
