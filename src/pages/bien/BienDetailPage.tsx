@@ -281,7 +281,7 @@ export default function BienDetailPage({ showOwnBack = true }: { showOwnBack?: b
       </div>}
 
       {/* ── Barre CTA fixe (mobile/tablette) ── */}
-      {!isDesktop && <div className="fixed bottom-0 left-0 right-0 z-[60] border-t px-5 py-3 safe-bottom" style={{ background: 'var(--h-surface)', borderColor: 'var(--h-border)' }}>
+      {!isDesktop && <div className="fixed bottom-0 left-0 right-0 z-[60] border-t px-5 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)]" style={{ background: 'var(--h-surface)', borderColor: 'var(--h-border)' }}>
         <div className="flex items-stretch gap-2.5">
         {!isOwnBien && <BoutonFavori bien={bien} variante="barre" />}
         <div className="flex-1 min-w-0">
