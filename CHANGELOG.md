@@ -11,6 +11,11 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Modifié (refonte de l’espace propriétaire, 24/12)
+- Mêmes couleurs que le reste du site, en clair et en sombre (fin du bleu marine propre à cet espace).
+- Menu et petits titres en casse normale ; filtres et boutons alignés sur les autres pages, sans dégradés.
+- Tableau de bord : bandeau photo plus court, sous forme de carte.
+
 ### Modifié (refonte des messages, des paiements et de l’espace locataire, 24/12)
 - Mes paiements : en-tête et résumé sobres, mêmes cartes et pastilles que « Mes visites ».
 - Messages et espace locataire : même fond que le reste du site, dégradés supprimés.

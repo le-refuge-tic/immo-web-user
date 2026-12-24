@@ -124,7 +124,7 @@ export default function AjouterBienGestionModal({ onClose, onCreated }: Props) {
               className="w-full bg-white border border-divider rounded-xl px-4 py-2.5 text-sm outline-none focus:border-primary" />
           </div>
 
-          <p className="text-xs font-bold text-text-grey uppercase tracking-wide pt-1">Localisation</p>
+          <p className="text-xs font-bold text-text-grey pt-1">Localisation</p>
           <div>
             <label htmlFor="ajouter-bien-gestion-modal-151" className="text-xs font-semibold text-text-dark mb-1.5 block">Quartier</label>
             <QuartierPicker id="ajouter-bien-gestion-modal-151"

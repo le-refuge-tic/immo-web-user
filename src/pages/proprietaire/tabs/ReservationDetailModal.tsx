@@ -90,7 +90,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
           style={{ background: 'var(--c-wash)', borderColor: 'var(--c-blue-wash)' }}>
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl flex items-center justify-center font-black text-base text-white flex-shrink-0"
-              style={{ background: `linear-gradient(135deg, ${BLUE}, var(--c-primary))` }}>{initiale}</div>
+              style={{ background: 'var(--h-active-bg)' }}>{initiale}</div>
             <div>
               <p className="font-bold text-[14px] text-gray-900 leading-tight">{clientNom}</p>
               <p className="text-[11px] text-gray-500">{bType} · {bLoc}</p>
@@ -149,7 +149,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
 
           {/* ── Date ── */}
           <div className="rounded-xl p-4 border" style={{ background: 'rgb(255,255,255)', borderColor: 'var(--c-blue-wash)' }}>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">Créneau demandé</p>
+            <p className="text-[10px] font-bold text-gray-500 mb-2">Créneau demandé</p>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                 style={{ background: withAlpha(BLUE, '12') }}>
@@ -167,13 +167,13 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
           {/* ── Frais + paiement ── */}
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl p-4 border" style={{ background: 'rgb(255,255,255)', borderColor: 'var(--c-blue-wash)' }}>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">Frais de visite</p>
+              <p className="text-[10px] font-bold text-gray-500 mb-1.5">Frais de visite</p>
               <p className="font-black text-[18px]" style={{ color: BLUE_TX }}>
                 {Number(v.frais_visite) > 0 ? fmtPrix(v.frais_visite) : 'Gratuit'}
               </p>
             </div>
             <div className="rounded-xl p-4 border" style={{ background: 'rgb(255,255,255)', borderColor: 'var(--c-blue-wash)' }}>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">Paiement</p>
+              <p className="text-[10px] font-bold text-gray-500 mb-1.5">Paiement</p>
               <p className="font-black text-[18px]" style={{ color: v.paiement_effectue ? 'var(--c-success-bright)' : 'var(--c-slate)' }}>
                 {v.paiement_effectue ? '✓ Payé' : 'En attente'}
               </p>
@@ -266,7 +266,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
                   style={{ borderColor: 'var(--c-slate-light)', background: 'var(--c-wash)' }}>Annuler</button>
                 <button onClick={onContrePropose} disabled={!cpDate || !cpTime || submitting}
                   className="flex-1 py-2.5 rounded-xl text-white text-sm font-bold disabled:opacity-50"
-                  style={{ background: `linear-gradient(135deg, ${BLUE}, var(--c-primary))` }}>
+                  style={{ background: 'var(--h-active-bg)' }}>
                   {submitting ? 'Envoi…' : 'Envoyer'}
                 </button>
               </div>
@@ -311,7 +311,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
               ) : (
                 <button onClick={() => setConfirmEffectuee(true)}
                   className="flex-1 py-2.5 rounded-xl text-white text-sm font-bold"
-                  style={{ background: `linear-gradient(135deg, ${BLUE}, var(--c-primary))` }}>
+                  style={{ background: 'var(--h-active-bg)' }}>
                   Marquer effectuée
                 </button>
               )

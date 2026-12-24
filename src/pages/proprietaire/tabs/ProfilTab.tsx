@@ -62,24 +62,18 @@ export function ProfilTab({ user, biens, visites, onOpenTransactions, onOpenRole
         <div className="max-w-2xl mx-auto">
           {/* Header */}
           <div className="px-5 pt-4 pb-3">
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] mb-1" style={{ color: 'var(--p-muted)' }}>COMPTE</p>
+            <p className="text-[10px] font-bold mb-1" style={{ color: 'var(--p-muted)' }}>Compte</p>
             <h2 className="text-[24px] font-black tracking-tight" style={{ color: 'var(--p-text)' }}>Mon profil</h2>
           </div>
 
           <div className="px-4 space-y-3">
             {/* Carte hero — version claire du gradient mobile [#0D1117→#1A1F5E→#0F3460] */}
-            <div className="rounded-2xl overflow-hidden" style={{ boxShadow: '0 4px 20px rgba(99,102,241,0.14)' }}>
-              <div className="relative px-5 pt-5 pb-7"
-                style={{ background: 'linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 55%, #DBEAFE 100%)' }}>
-                {/* Cercles décoratifs */}
-                <div className="absolute top-0 right-0 w-52 h-52 rounded-full pointer-events-none"
-                  style={{ background: 'rgba(99,102,241,0.08)', transform: 'translate(35%, -35%)' }} />
-                <div className="absolute bottom-0 left-0 w-32 h-32 rounded-full pointer-events-none"
-                  style={{ background: 'rgba(59,130,246,0.07)', transform: 'translate(-35%, 35%)' }} />
+            <div className="rounded-2xl overflow-hidden border" style={{ borderColor: 'var(--p-border)' }}>
+              <div className="relative px-5 pt-5 pb-7" style={{ background: 'var(--p-card)' }}>
                 {/* Badge rôle */}
                 <div className="flex justify-end mb-5">
                   <span className="px-3 py-1.5 rounded-full text-[11px] font-bold"
-                    style={{ background: 'rgba(99,102,241,0.14)', color: '#3730A3' }}>Propriétaire</span>
+                    style={{ background: 'var(--p-deep)', color: 'var(--p-accent-text)' }}>Propriétaire</span>
                 </div>
                 {/* Avatar + infos */}
                 <div className="flex flex-col items-center text-center">
@@ -87,14 +81,14 @@ export function ProfilTab({ user, biens, visites, onOpenTransactions, onOpenRole
                     ? <img loading="lazy" src={user.photo_profil} alt="" className="w-20 h-20 rounded-2xl object-cover shadow-lg mb-3"
                         style={{ border: '3px solid rgba(255,255,255,0.9)' }} />
                     : <div className="w-20 h-20 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-3 shadow-lg"
-                        style={{ background: 'linear-gradient(135deg, var(--c-brand), var(--c-indigo))', border: '3px solid rgba(255,255,255,0.9)' }}>
+                        style={{ background: 'var(--h-night)', border: '3px solid rgba(255,255,255,0.9)' }}>
                         {initials}
                       </div>
                   }
-                  <p className="font-black text-[19px] leading-tight" style={{ color: '#1E1B4B' }}>{user?.prenom} {user?.nom}</p>
-                  <p className="text-[13px] mt-1" style={{ color: '#4338CA' }}>{user?.email || user?.telephone}</p>
+                  <p className="font-black text-[19px] leading-tight" style={{ color: 'var(--p-text)' }}>{user?.prenom} {user?.nom}</p>
+                  <p className="text-[13px] mt-1" style={{ color: 'var(--p-muted)' }}>{user?.email || user?.telephone}</p>
                   {memberSince && (
-                    <p className="text-[12px] mt-2" style={{ color: 'var(--c-indigo)' }}>Membre depuis {memberSince}</p>
+                    <p className="text-[12px] mt-2" style={{ color: 'var(--p-muted)' }}>Membre depuis {memberSince}</p>
                   )}
                 </div>
               </div>
@@ -107,7 +101,7 @@ export function ProfilTab({ user, biens, visites, onOpenTransactions, onOpenRole
               <div key={k.label} className="flex-1 flex flex-col items-center justify-center py-5 px-2 text-center"
                 style={{ borderLeft: i > 0 ? '1px solid var(--p-border)' : 'none' }}>
                 <p className="text-[26px] font-black leading-none" style={{ color: k.color }}>{k.value}</p>
-                <p className="text-[10px] font-bold uppercase tracking-widest mt-1.5" style={{ color: 'var(--p-muted)' }}>{k.label}</p>
+                <p className="text-[10px] font-bold mt-1.5" style={{ color: 'var(--p-muted)' }}>{k.label}</p>
               </div>
             ))}
           </div>
@@ -132,7 +126,7 @@ export function ProfilTab({ user, biens, visites, onOpenTransactions, onOpenRole
 
           {/* Visites */}
           <div className="rounded-2xl p-4" style={{ background: 'var(--p-card)', border: '1px solid var(--p-border)', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] mb-4" style={{ color: 'var(--p-muted)' }}>MES RÉSERVATIONS</p>
+            <p className="text-[11px] font-bold mb-4" style={{ color: 'var(--p-muted)' }}>Mes réservations</p>
             <div className="flex">
               {[
                 { label: 'Total', value: visites.length, color: BLUE_TX },
@@ -143,7 +137,7 @@ export function ProfilTab({ user, biens, visites, onOpenTransactions, onOpenRole
                 <div key={s.label} className="flex-1 min-w-0 flex flex-col items-center justify-center"
                   style={{ borderLeft: i > 0 ? '1px solid var(--p-border)' : 'none' }}>
                   <p className="text-[22px] font-black leading-none" style={{ color: s.color }}>{s.value}</p>
-                  <p className="text-[10px] font-bold uppercase tracking-wide mt-1.5 truncate px-1 text-center" style={{ color: 'var(--p-muted)' }}>{s.label}</p>
+                  <p className="text-[10px] font-bold mt-1.5 truncate px-1 text-center" style={{ color: 'var(--p-muted)' }}>{s.label}</p>
                 </div>
               ))}
             </div>
@@ -151,7 +145,7 @@ export function ProfilTab({ user, biens, visites, onOpenTransactions, onOpenRole
 
           {/* Biens */}
           <div className="rounded-2xl p-4" style={{ background: 'var(--p-card)', border: '1px solid var(--p-border)', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] mb-4" style={{ color: 'var(--p-muted)' }}>MES BIENS</p>
+            <p className="text-[11px] font-bold mb-4" style={{ color: 'var(--p-muted)' }}>Mes biens</p>
             <div className="grid grid-cols-3 gap-3">
               {[
                 { label: 'Total', value: biens.length, color: BLUE_TX },
@@ -161,7 +155,7 @@ export function ProfilTab({ user, biens, visites, onOpenTransactions, onOpenRole
                 <div key={s.label} className="flex flex-col items-center justify-center py-3 rounded-xl"
                   style={{ background: withAlpha(s.color, '0E') }}>
                   <p className="text-2xl font-black" style={{ color: s.color }}>{s.value}</p>
-                  <p className="text-[10px] font-bold uppercase tracking-wide mt-0.5" style={{ color: 'var(--p-muted)' }}>{s.label}</p>
+                  <p className="text-[10px] font-bold mt-0.5" style={{ color: 'var(--p-muted)' }}>{s.label}</p>
                 </div>
               ))}
             </div>

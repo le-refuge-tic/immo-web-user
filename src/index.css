@@ -355,24 +355,16 @@
   /* ── Proprio dashboard — CSS custom properties ──────────────────────────── */
   /* Default: dark navy theme */
   .proprio-root {
-    --p-deep:         #060D1A;
-    --p-surface:      #0B1C30;
-    --p-surface-glass: rgba(11, 28, 48, 0.85);
-    --p-card:         #112440;
-    --p-border:       #1A3355;
-    --p-text:         #F0EDE8;
-    --p-muted:        #8A9BB5;
-    --p-accent-text:  #9DB0FF; /* texte d'accent lisible (≥ 4,5:1) sur fond marine */
+    --p-deep:         var(--h-page);
+    --p-surface:      var(--h-surface);
+    --p-surface-glass: var(--h-surface);
+    --p-card:         var(--h-surface);
+    --p-border:       var(--h-border);
+    --p-text:         var(--h-text);
+    --p-muted:        var(--h-muted);
+    --p-accent-text:  #9DB0FF; /* texte d'accent lisible (≥ 4,5:1) sur fond sombre */
   }
-  /* Light mode — calqué sur AppColors mobile */
   .proprio-root.proprio-light {
-    --p-deep:         #F4F6FA;
-    --p-surface:      #FFFFFF;
-    --p-surface-glass: rgba(255, 255, 255, 0.92);
-    --p-card:         #FFFFFF;
-    --p-border:       #E8EAED;
-    --p-text:         #1A1A2E;
-    --p-muted:        #5F6672;
     --p-accent-text:  #3550D8;
   }
 

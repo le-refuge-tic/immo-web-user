@@ -113,7 +113,7 @@ export function LoyersTab({ onScrolled }: { onScrolled?: (v: boolean) => void })
       <div className="flex-shrink-0 px-5 md:px-8 xl:px-10 pt-4 pb-0">
         <div className="flex items-center justify-between mb-3">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] mb-1" style={{ color: 'var(--p-muted)' }}>Gestion</p>
+            <p className="text-[10px] font-bold mb-1" style={{ color: 'var(--p-muted)' }}>Gestion</p>
             <h2 className="text-[22px] font-black tracking-tight" style={{ color: 'var(--p-text)' }}>
               Loyers
               {filter === 'gestion'
@@ -145,7 +145,7 @@ export function LoyersTab({ onScrolled }: { onScrolled?: (v: boolean) => void })
                     <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
                       style={{ background: withAlpha(k.color, '14'), color: k.color }}>{k.icon}</div>
                     <div className="min-w-0">
-                      <p className="text-[9px] font-bold uppercase tracking-widest leading-none mb-1" style={{ color: 'var(--p-muted)' }}>{k.label}</p>
+                      <p className="text-[9px] font-bold leading-none mb-1" style={{ color: 'var(--p-muted)' }}>{k.label}</p>
                       <p className="text-[16px] font-black leading-none truncate" style={{ color: k.color }}>{k.value}</p>
                     </div>
                   </div>
@@ -159,7 +159,7 @@ export function LoyersTab({ onScrolled }: { onScrolled?: (v: boolean) => void })
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                       style={{ background: withAlpha(k.color, '14'), color: k.color }}>{k.icon}</div>
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-widest leading-none mb-1.5" style={{ color: 'var(--p-muted)' }}>{k.label}</p>
+                      <p className="text-[10px] font-bold leading-none mb-1.5" style={{ color: 'var(--p-muted)' }}>{k.label}</p>
                       <p className="text-[23px] font-black leading-none truncate" style={{ color: k.color }}>{k.value}</p>
                     </div>
                   </div>
@@ -173,7 +173,7 @@ export function LoyersTab({ onScrolled }: { onScrolled?: (v: boolean) => void })
         <div className="flex gap-2 overflow-x-auto pb-2" style={{ scrollbarWidth: 'none' }}>
           {FILTERS.map(f => (
             <button key={f.key} onClick={() => setFilter(f.key)}
-              className="flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all"
+              className="flex-shrink-0 px-4 py-2 rounded-xl text-xs font-semibold border transition-all"
               style={filter === f.key
                 ? { background: BLUE, color: 'rgb(255,255,255)', borderColor: BLUE, boxShadow: `0 4px 12px ${withAlpha(BLUE, '35')}` }
                 : { background: 'var(--p-card)', color: 'var(--p-muted)', borderColor: 'var(--p-border)' }}>
