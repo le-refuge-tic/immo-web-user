@@ -29,7 +29,7 @@ export function StepLocalisation({ form }: { form: NouveauBienForm }) {
         <div className="space-y-4">
           {/* Quartier — recherche inline dark-themed */}
           <div>
-            <label htmlFor="nouveau-bien-quartier" className="text-caption font-bold uppercase tracking-[0.14em] mb-2 block" style={{ color: 'var(--p-muted)' }}>
+            <label htmlFor="nouveau-bien-quartier" className="text-caption font-bold mb-2 block" style={{ color: 'var(--p-muted)' }}>
               Quartier
             </label>
             <p className="text-xs mb-2" style={{ color: 'var(--p-muted)' }}>
@@ -119,7 +119,7 @@ export function StepLocalisation({ form }: { form: NouveauBienForm }) {
           </div>
 
           <div>
-            <label htmlFor="nouveau-bien-page-907" className="text-caption font-bold uppercase tracking-[0.14em] mb-2 block" style={{ color: 'var(--p-muted)' }}>
+            <label htmlFor="nouveau-bien-page-907" className="text-caption font-bold mb-2 block" style={{ color: 'var(--p-muted)' }}>
               Indication précise <span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}>(optionnel)</span>
             </label>
             <input id="nouveau-bien-page-907" value={indicationAdresse} onChange={e => setIndicationAdresse(e.target.value)}

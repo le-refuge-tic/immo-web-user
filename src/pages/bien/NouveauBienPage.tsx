@@ -75,7 +75,7 @@ export default function NouveauBienPage() {
 
             <div className="flex-1 text-center min-w-0">
               <h1 className="text-[13px] font-bold truncate" style={{ color: 'var(--p-text)' }}>Publier un bien</h1>
-              <p className="text-micro uppercase tracking-[0.12em] truncate" style={{ color: 'var(--p-muted)' }}>
+              <p className="text-micro truncate" style={{ color: 'var(--p-muted)' }}>
                 {STEP_LABELS[step]}
               </p>
             </div>

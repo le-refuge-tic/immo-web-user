@@ -5,7 +5,7 @@ import { NumberInput } from '../../../shared/saisie/champs'
 /** Libellé de champ ; « (facultatif) » ajouté si demandé. */
 export function Libelle({ children, facultatif, htmlFor }: { children: ReactNode; facultatif?: boolean; htmlFor?: string }) {
   return (
-    <label htmlFor={htmlFor} className="mb-2 block text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--p-muted)]">
+    <label htmlFor={htmlFor} className="mb-2 block text-[11px] font-bold text-[var(--p-muted)]">
       {children}
       {facultatif && <span className="normal-case tracking-normal font-normal"> (facultatif)</span>}
     </label>
@@ -79,7 +79,7 @@ type Ligne = { libelle: string; valeur: string; fort?: boolean; aide?: string }
 function Lignes({ lignes }: { lignes: Ligne[] }) {
   return (
     <section aria-label="Totaux" className="rounded-2xl border border-primary/40 bg-primary/5 p-4">
-      <h3 className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[var(--p-accent-text)]">Totaux</h3>
+      <h3 className="mb-2 text-[11px] font-extrabold text-[var(--p-accent-text)]">Totaux</h3>
       <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 text-sm">
         {lignes.map(l => (
           <div key={l.libelle} className="contents">

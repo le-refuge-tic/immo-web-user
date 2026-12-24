@@ -481,7 +481,7 @@ export default function ReservationPage() {
       </div>
 
       {/* ── Bouton fixe — mobile/tablette uniquement ── */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[60] border-t px-5 py-3 safe-bottom" style={{ background: 'var(--h-surface)', borderColor: 'var(--h-border)' }}>
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[60] border-t px-5 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)]" style={{ background: 'var(--h-surface)', borderColor: 'var(--h-border)' }}>
         <SubmitBtn />
       </div>
 

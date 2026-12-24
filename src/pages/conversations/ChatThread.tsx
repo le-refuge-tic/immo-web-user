@@ -258,7 +258,7 @@ export default function ChatThread({ convId, onBack, initialDraft }: { convId: n
       <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
 
         {/* Header */}
-        <div className="flex-shrink-0 safe-top px-4 pt-3 pb-3"
+        <div className="flex-shrink-0 px-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] pb-3"
           style={{ background: hdrBg, borderBottom: `1px solid ${hdrBdr}` }}>
           <div className="flex items-center gap-3">
             <button onClick={onBack} className="md:hidden w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 cursor-pointer transition-colors hover:opacity-75"
@@ -408,7 +408,7 @@ export default function ChatThread({ convId, onBack, initialDraft }: { convId: n
               <button onClick={cancelCtx} className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 cursor-pointer transition-colors hover:opacity-75" style={{ color: tm, background: iconBtn }}><XIcon /></button>
             </div>
           )}
-          <div className="px-3 py-3 flex items-end gap-2 safe-bottom">
+          <div className="px-3 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] flex items-end gap-2">
             {/* Calendrier */}
             <button onClick={() => setShowSlot(true)} disabled={proposing}
               className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 disabled:opacity-50 cursor-pointer transition-opacity hover:opacity-80"

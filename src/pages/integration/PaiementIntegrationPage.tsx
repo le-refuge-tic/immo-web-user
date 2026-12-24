@@ -1,3 +1,4 @@
+import EnTetePage from '../../components/EnTetePage'
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { biensApi } from '../../api/biensApi'
@@ -136,41 +137,28 @@ export default function PaiementIntegrationPage() {
   )
 
   return (
-    <div className="min-h-dvh flex flex-col" style={{ background: 'var(--c-page-grey)' }}>
-      {/* Header */}
-      <div className="flex-shrink-0 px-5 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] md:pt-6 pb-5"
-        style={{ background: `linear-gradient(135deg, var(--c-navy-deep), ${TEAL})`, borderBottomLeftRadius: 24, borderBottomRightRadius: 24 }}>
-        <div className="max-w-2xl mx-auto flex items-center gap-4">
-          <button onClick={() => navigate(-1)} aria-label="Retour" className="w-10 h-10 flex items-center justify-center rounded-[11px]"
-            style={{ background: 'rgba(255,255,255,0.12)' }}>
-            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          </button>
-          <div>
-            <h1 className="text-white font-bold text-lg">Paiement d'intégration</h1>
-            <p className="text-white/60 text-xs mt-0.5">Payez pour finaliser votre intégration</p>
-          </div>
-        </div>
-      </div>
+    <div className="min-h-dvh flex flex-col" style={{ background: 'var(--h-page)' }}>
+      <EnTetePage titre="Paiement d'intégration" sousTitre="Payez pour finaliser votre intégration" onRetour={() => navigate(-1)} />
 
       <div className="flex-1 overflow-y-auto">
         <div className="max-w-2xl mx-auto px-5 py-6 pb-32 space-y-4">
 
           {/* Récap bien */}
           {bien && (
-            <div className="rounded-2xl p-4" style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(0,0,0,0.07)' }}>
+            <div className="rounded-2xl p-4" style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)' }}>
               <p className="font-bold text-text-dark text-sm mb-1">{bienTypeLabel(bien)}</p>
               <p className="text-xs text-text-grey">{bien.localisation?.quartier ? `${bien.localisation.quartier}, ` : ''}{bien.localisation?.ville}</p>
             </div>
           )}
 
           {loadError && (
-            <div className="rounded-2xl" style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(0,0,0,0.07)' }}>
+            <div className="rounded-2xl" style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)' }}>
               <ErrorState title="Impossible de charger le paiement" hint="Le montant à payer n'est pas disponible. Vérifiez votre connexion et réessayez." onRetry={charger} className="py-8" />
             </div>
           )}
 
           {!loadError && sansVisite && (
-            <div className="rounded-2xl p-6 text-center space-y-3" style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(0,0,0,0.07)' }}>
+            <div className="rounded-2xl p-6 text-center space-y-3" style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)' }}>
               <p className="font-bold text-text-dark">Aucun paiement d'intégration pour ce bien</p>
               <p className="text-sm text-text-grey">Le paiement s'ouvre après une visite effectuée, quand vous avez accepté d'intégrer le logement.</p>
               <button onClick={() => navigate('/mes-visites')} className="mt-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white" style={{ background: 'var(--c-brand)' }}>Voir mes visites</button>
@@ -178,7 +166,7 @@ export default function PaiementIntegrationPage() {
           )}
 
           {/* Détail paiement */}
-          {!loadError && !sansVisite && <div className="rounded-2xl p-5" style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(0,0,0,0.07)' }}>
+          {!loadError && !sansVisite && <div className="rounded-2xl p-5" style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)' }}>
             <p className="font-bold text-text-dark mb-4">Détail du paiement</p>
             <div className="space-y-3">
               {avanceTotal > 0 && (
@@ -226,7 +214,7 @@ export default function PaiementIntegrationPage() {
 
           {/* Paiement FedaPay */}
           {loadError || (sansVisite && state === 'idle') ? null : state === 'idle' || state === 'error' ? (
-            <div className="rounded-2xl p-5" style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(0,0,0,0.07)' }}>
+            <div className="rounded-2xl p-5" style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)' }}>
               <p className="font-bold text-text-dark mb-4">Paiement par FedaPay</p>
               {state === 'error' && (
                 <div className="mb-3 px-4 py-3 rounded-xl" style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)' }}>
@@ -239,7 +227,7 @@ export default function PaiementIntegrationPage() {
               </div>
               <button onClick={payer} disabled={!visiteId}
                 className="w-full py-4 rounded-xl font-bold text-white disabled:opacity-40"
-                style={{ background: `linear-gradient(135deg, var(--c-navy-deep), ${TEAL})`, boxShadow: '0 4px 14px rgba(14,165,233,0.35)' }}>
+                style={{ background: 'var(--h-night)' }}>
                 Payer {total.toLocaleString('fr-FR')} FCFA
               </button>
               {!visiteId && (
@@ -247,14 +235,14 @@ export default function PaiementIntegrationPage() {
               )}
             </div>
           ) : (
-            <div className="rounded-2xl p-8 flex flex-col items-center" style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(0,0,0,0.07)' }}>
+            <div className="rounded-2xl p-8 flex flex-col items-center" style={{ background: 'var(--h-surface)', border: '1px solid var(--h-border)' }}>
               <div className="w-12 h-12 border-3 border-t-transparent rounded-full animate-spin mb-4" style={{ borderColor: TEAL, borderTopColor: 'transparent', borderWidth: 3 }} />
               <p className="font-bold text-text-dark mb-1">Confirmation en cours…</p>
               {payUrl ? (
                 <>
                   <p className="text-sm text-text-grey text-center mb-4">Terminez le paiement dans l'onglet ouvert, puis revenez ici.</p>
                   <button onClick={() => openPaymentUrl(payUrl)}
-                    className="w-full py-3 rounded-xl font-bold text-white text-sm" style={{ background: `linear-gradient(135deg, var(--c-navy-deep), ${TEAL})` }}>
+                    className="w-full py-3 rounded-xl font-bold text-white text-sm" style={{ background: 'var(--h-night)' }}>
                     Rouvrir la page de paiement
                   </button>
                 </>

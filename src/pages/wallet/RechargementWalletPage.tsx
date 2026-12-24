@@ -1,3 +1,4 @@
+import EnTetePage from '../../components/EnTetePage'
 import { useState, useRef } from 'react'
 import { openPaymentUrl } from '../../utils/paymentUrl'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -90,14 +91,8 @@ export default function RechargementWalletPage() {
   }
 
   return (
-    <div className="min-h-full flex flex-col">
-      <div className="flex-shrink-0 px-5 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] md:pt-6 pb-5 flex items-center gap-4" style={{ background: accent }}>
-        <button aria-label="Retour" onClick={() => navigate(-1)} className="w-10 h-10 flex items-center justify-center rounded-xl flex-shrink-0"
-          style={{ background: 'rgba(255,255,255,0.15)' }}>
-          <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-        <h1 className="text-white font-bold text-lg">Recharger — {LABELS[type]}</h1>
-      </div>
+    <div className="min-h-full flex flex-col" style={{ background: 'var(--h-page)' }}>
+      <EnTetePage titre={`Recharger — ${LABELS[type]}`} onRetour={() => navigate(-1)} />
 
       <div className="flex-1 px-6 py-8 max-w-md mx-auto w-full">
         {state === 'waiting' ? (

@@ -16,6 +16,27 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 - CGU, article 9 : la liste des clauses du bail est remplacée par le renvoi à la loi n° 2018-12.
 - CGU, article 12 : les frais FedaPay sont appliqués au paiement, pas au retrait.
 
+### Modifié (refonte du portefeuille, du contrat de bail et de l’intégration, 24/12)
+- Portefeuille, recharge, contrat de bail, paiement d’intégration et gestion via l’application : en-têtes sobres à la place des bandeaux colorés.
+- Publication d’un bien : titres en casse normale.
+- Corrigé : bouton désactivé illisible sur le contrat de bail.
+
+### Modifié (refonte de l’espace propriétaire, 24/12)
+- Mêmes couleurs que le reste du site, en clair et en sombre (fin du bleu marine propre à cet espace).
+- Menu et petits titres en casse normale ; filtres et boutons alignés sur les autres pages, sans dégradés.
+- Tableau de bord : bandeau photo plus court, sous forme de carte.
+
+### Modifié (refonte des messages, des paiements et de l’espace locataire, 24/12)
+- Mes paiements : en-tête et résumé sobres, mêmes cartes et pastilles que « Mes visites ».
+- Messages et espace locataire : même fond que le reste du site, dégradés supprimés.
+- Corrigé : saisie d’une conversation collée au bord de l’écran, et bouton « Envoyer » recouvert par un bouton flottant.
+- Corrigé : même marge manquante sous les barres mobiles de la fiche d’un bien et de la réservation.
+
+### Modifié (refonte de « Mes visites », du profil et des alertes, 24/12)
+- Mêmes fond, panneaux et boutons que le reste du site ; onglets des visites en pastilles.
+- Mes visites : le bouton « Payer les frais de visite » occupe sa propre ligne, son libellé ne se coupe plus.
+- Profil : « Déconnexion » devient un bouton discret à texte rouge.
+
 ### Modifié (refonte des favoris, de la réservation et de la connexion, 23/12)
 - Même fond, mêmes panneaux et mêmes boutons bleu nuit que l’accueil.
 - Réservation : en-tête simple à la place du bandeau dégradé ; bouton d’envoi désactivé et jours passés du calendrier désormais lisibles.

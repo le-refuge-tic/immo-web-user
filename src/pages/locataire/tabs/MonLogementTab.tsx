@@ -203,8 +203,8 @@ export default function MonLogementTab() {
       <div className="md:max-w-6xl md:mx-auto md:w-full md:px-8 md:pt-8 md:flex md:gap-6 md:items-start">
         <div className="md:flex-1 md:min-w-0">
           {/* Hero card */}
-          <div className="mx-4 mt-5 md:mx-0 md:mt-0 rounded-3xl p-5 md:p-7 text-white" style={{ background: `linear-gradient(135deg, var(--c-emerald-dark), ${GREEN})`, boxShadow: `0 8px 24px ${withAlpha(GREEN, '50')}` }}>
-            <p className="text-white/70 text-xs uppercase tracking-wider mb-1">Mon logement</p>
+          <div className="mx-4 mt-5 md:mx-0 md:mt-0 rounded-3xl p-5 md:p-7 text-white" style={{ background: 'var(--c-emerald-dark)' }}>
+            <p className="text-white/85 text-xs uppercase tracking-wider mb-1">Mon logement</p>
             <p className="font-bold text-xl md:text-2xl mb-1">{bienTypeLabel(bien)}</p>
             <div className="flex items-center gap-1.5 mb-4 text-white/80 text-sm">
               <IcPin />
@@ -219,7 +219,7 @@ export default function MonLogementTab() {
               ].map(s => (
                 <div key={s.label} className="rounded-xl px-2 py-2 md:py-3 text-center" style={{ background: 'rgba(255,255,255,0.12)' }}>
                   <p className="font-bold text-sm md:text-base leading-tight" style={{ color: s.warn ? '#FCD34D' : 'white' }}>{s.value}</p>
-                  <p className="text-micro md:text-xs mt-0.5 text-white/60">{s.label}</p>
+                  <p className="text-micro md:text-xs mt-0.5 text-white/85">{s.label}</p>
                 </div>
               ))}
             </div>

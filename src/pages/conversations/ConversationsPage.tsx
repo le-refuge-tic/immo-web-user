@@ -71,9 +71,9 @@ export default function ConversationsPage() {
 
   /* ── Design tokens ── */
   // Backgrounds
-  const bgPage     = isDark ? '#0F1117' : 'var(--c-fog)'
+  const bgPage     = 'var(--h-page)'
   const bgSidebar  = isDark ? '#161820' : 'rgb(255,255,255)'
-  const bgChatArea = isDark ? '#0F1117' : '#EEF0F7'
+  const bgChatArea = 'var(--h-page)'
   // Text
   const textPrimary   = isDark ? 'var(--c-mist)' : 'var(--c-ink-900)'
   const textSecondary = isDark ? 'rgba(232,233,240,0.60)' : 'var(--tx-muted)'
@@ -110,7 +110,7 @@ export default function ConversationsPage() {
         <p className="text-sm font-semibold" style={{ color: textPrimary }}>{error}</p>
         <button onClick={() => setReloadKey(k => k + 1)}
           className="px-5 py-2.5 rounded-xl text-white text-sm font-semibold cursor-pointer transition-opacity hover:opacity-90"
-          style={{ background: 'linear-gradient(135deg,var(--c-brand),var(--c-violet))' }}>
+          style={{ background: 'var(--h-active-bg)', color: 'var(--h-active-fg)' }}>
           Réessayer
         </button>
       </div>
@@ -222,7 +222,7 @@ export default function ConversationsPage() {
           <h2 className="text-[18px] font-extrabold tracking-tight" style={{ color: textPrimary }}>Messages</h2>
           {!loading && convs.length > 0 && (
             <span className="px-2.5 py-0.5 rounded-full text-caption font-bold text-white"
-              style={{ background: 'linear-gradient(135deg,var(--c-brand),var(--c-violet))' }}>
+              style={{ background: 'var(--h-active-bg)', color: 'var(--h-active-fg)' }}>
               {convs.length}
             </span>
           )}
@@ -263,7 +263,7 @@ export default function ConversationsPage() {
               <h1 className="text-[20px] font-extrabold tracking-tight" style={{ color: textPrimary }}>Messages</h1>
               {!loading && convs.length > 0 && (
                 <span className="px-2.5 py-0.5 rounded-full text-caption font-bold text-white"
-                  style={{ background: 'linear-gradient(135deg,var(--c-brand),var(--c-violet))' }}>
+                  style={{ background: 'var(--h-active-bg)', color: 'var(--h-active-fg)' }}>
                   {convs.length}
                 </span>
               )}

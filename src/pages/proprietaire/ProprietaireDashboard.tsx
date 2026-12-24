@@ -237,7 +237,7 @@ export default function ProprietaireDashboard() {
                 return (
                   <button key={item.key}
                     onClick={() => { setTab(item.key); setIsScrolled(false); if (item.key === 'messages') refreshNotifications() }}
-                    className="relative whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.1em] px-3 py-2 rounded-lg"
+                    className="relative whitespace-nowrap text-[11px] font-semibold px-3 py-2 rounded-lg"
                     style={{
                       ...(active ? { color: BLUE_TX, background: withAlpha(BLUE, '14') } : { color: 'var(--p-muted)' }),
                       minHeight: '36px',
@@ -275,7 +275,7 @@ export default function ProprietaireDashboard() {
                   <div className="absolute right-0 top-full mt-2 w-52 rounded-xl border py-1.5 z-30"
                     style={{ background: 'var(--p-card)', borderColor: 'var(--p-border)', boxShadow: '0 8px 32px rgba(0,0,0,0.2)' }}
                     onMouseEnter={() => openRolesMenu('topbar')} onMouseLeave={scheduleCloseRolesMenu}>
-                    <p className="px-3.5 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-wide" style={{ color: 'var(--p-muted)' }}>Mes espaces</p>
+                    <p className="px-3.5 pb-1.5 pt-1 text-[10px] font-bold" style={{ color: 'var(--p-muted)' }}>Mes espaces</p>
                     {rolesActifs.map(r => (
                       <button key={r} onClick={() => goToRoleSpace(r)}
                         className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-sm text-left transition-colors"
@@ -351,18 +351,15 @@ export default function ProprietaireDashboard() {
         {tab === 'tableau' && (
           <div className="flex-1 overflow-y-auto overflow-x-hidden" onScroll={(e) => setIsScrolled(e.currentTarget.scrollTop > 50)}>
             {/* ── Hero photo ── */}
-            <div className="relative overflow-hidden" style={{ minHeight: '380px' }}>
+            <div className="relative overflow-hidden mx-5 md:mx-8 xl:mx-10 mt-5 rounded-2xl">
               <img loading="lazy" src={villaImg} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: 'center 30%' }} />
-              {/* Dégradé sombre — lisibilité texte + fondu vers le fond */}
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, rgba(6,13,26,0.45) 0%, rgba(6,13,26,0.72) 50%, #060D1A 100%)' }} />
-              {/* Accent gold ambiant en haut-gauche */}
-              <div className="absolute -top-10 -left-10 w-72 h-72 rounded-full opacity-20 blur-3xl pointer-events-none" style={{ background: BLUE }} />
+              <div className="absolute inset-0" style={{ background: 'var(--h-night)', opacity: 0.82 }} />
 
-              <div className="relative px-5 md:px-8 xl:px-10 pt-10 pb-12">
+              <div className="relative px-5 md:px-8 py-7">
                 {/* Eyebrow */}
                 <div className="flex items-center gap-2 mb-4">
                   <div className="h-px w-6" style={{ background: 'rgb(255,255,255)' }} />
-                  <p className="text-[10px] font-bold uppercase tracking-[0.32em]" style={{ color: 'rgb(255,255,255)' }}>Espace propriétaire</p>
+                  <p className="text-[10px] font-bold" style={{ color: 'rgb(255,255,255)' }}>Espace propriétaire</p>
                 </div>
 
                 <h1 className="text-[32px] md:text-[40px] font-black tracking-tight leading-[1.1] text-white">
@@ -370,23 +367,23 @@ export default function ProprietaireDashboard() {
                   {me?.prenom && <span style={{ color: 'rgb(255,255,255)' }}>{me.prenom}</span>}
                   {!me?.prenom && <span style={{ color: 'rgb(255,255,255)' }}>Propriétaire</span>}
                 </h1>
-                <p className="text-[12px] mt-2.5 text-white/50 font-medium">
+                <p className="text-[12px] mt-2.5 text-white/80 font-medium">
                   {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
                 </p>
 
                 {/* Mini stats pills glassmorphic */}
                 <div className="flex gap-3 mt-7 overflow-x-auto scrollbar-hide pb-0.5">
                   {[
-                    { icon: <IcHome />, value: `${biens.length}`, label: 'Biens', color: BLUE_TX },
-                    { icon: <IcStar />, value: `${me?.nb_etoiles ?? 0}`, label: 'Étoiles', color: 'var(--tx-amber)' },
-                    { icon: <IcShield />, value: `${score}`, label: 'Score', color: 'var(--tx-green)' },
-                    { icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><circle cx="12" cy="12" r="3"/></svg>, value: `${totalVues}`, label: 'Vues', color: '#A78BFA' },
+                    { icon: <IcHome />, value: `${biens.length}`, label: 'Biens' },
+                    { icon: <IcStar />, value: `${me?.nb_etoiles ?? 0}`, label: 'Étoiles' },
+                    { icon: <IcShield />, value: `${score}`, label: 'Score' },
+                    { icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><circle cx="12" cy="12" r="3"/></svg>, value: `${totalVues}`, label: 'Vues' },
                   ].map(s => (
                     <div key={s.label} className="flex-shrink-0 flex flex-col items-center gap-1.5 rounded-2xl px-4 py-3"
-                      style={{ background: 'rgba(6,13,26,0.55)', border: `1px solid ${withAlpha(BLUE, '28')}`, backdropFilter: 'blur(16px)', minWidth: '68px', minHeight: '44px' }}>
-                      <span style={{ color: s.color }}>{s.icon}</span>
+                      style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.14)', minWidth: '68px', minHeight: '44px' }}>
+                      <span style={{ color: 'var(--h-on-night-accent)' }}>{s.icon}</span>
                       <p className="font-black text-[18px] leading-none text-white">{s.value}</p>
-                      <p className="text-[9px] font-bold uppercase tracking-widest" style={{ color: 'rgba(255,255,255,0.4)' }}>{s.label}</p>
+                      <p className="text-[9px] font-bold" style={{ color: 'rgba(255,255,255,0.8)' }}>{s.label}</p>
                     </div>
                   ))}
                 </div>
@@ -431,7 +428,7 @@ export default function ProprietaireDashboard() {
 
               {/* ── Actions rapides — chips scrollables ── */}
               <div className="flex items-center justify-between mb-3">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--p-muted)' }}>Actions rapides</p>
+                <p className="text-[11px] font-bold" style={{ color: 'var(--p-muted)' }}>Actions rapides</p>
                 <LiveIndicator label={lastUpdatedLabel} refreshing={refreshing} />
               </div>
               <div className="flex gap-2.5 mb-7 overflow-x-auto scrollbar-hide pb-1">
@@ -460,7 +457,7 @@ export default function ProprietaireDashboard() {
 
               {/* ── Carte portefeuille biens — PropertyStatsCard ── */}
               <div className="sticky top-0 z-10 flex items-center justify-between py-2 mb-2 -mx-1 px-1" style={{ background: 'var(--p-deep)' }}>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--p-muted)' }}>Mes biens</p>
+                <p className="text-[11px] font-bold" style={{ color: 'var(--p-muted)' }}>Mes biens</p>
                 <span className="text-[13px] font-black" style={{ color: BLUE_TX }}>{biens.length}</span>
               </div>
               <div className="mb-5 mx-auto w-full px-2" style={{ maxWidth: '72rem' }}>
@@ -535,7 +532,7 @@ export default function ProprietaireDashboard() {
                 return (
                   <div className="mb-2">
                     <div className="flex items-center justify-between mb-3">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--p-muted)' }}>Mes biens récents</p>
+                      <p className="text-[11px] font-bold" style={{ color: 'var(--p-muted)' }}>Mes biens récents</p>
                       <button onClick={() => setTab('biens')} className="inline-flex min-h-[44px] items-center px-2 -mr-2 text-xs font-bold" style={{ color: BLUE_TX }}>Voir tout →</button>
                     </div>
                     <div
@@ -638,7 +635,7 @@ export default function ProprietaireDashboard() {
         <div className="xl:hidden fixed right-4 md:right-8 z-20" style={{ bottom: 'calc(var(--bottom-nav-h, 0px) + 16px)' }}>
           <button onClick={() => navigate('/nouveau-bien')}
             className="flex items-center gap-2 px-5 py-3.5 rounded-full font-bold shadow-lg active:scale-95 md:hover:-translate-y-0.5 transition-transform"
-            style={{ background: 'linear-gradient(135deg, var(--c-brand), var(--c-primary))', color: 'rgb(255,255,255)', boxShadow: '0 4px 15px rgba(75,107,255,0.45)' }}>
+            style={{ background: 'var(--h-active-bg)', color: 'rgb(255,255,255)' }}>
             <IcPlus /> Publier un bien
           </button>
         </div>
