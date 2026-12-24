@@ -125,24 +125,19 @@ export default function HistoriquePaiementsPage() {
   }
 
   return (
-    <div className="min-h-full flex flex-col">
-      <div className="flex-shrink-0 px-5 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] md:pt-6 pb-6"
-        style={{ background: 'linear-gradient(135deg,#1A1A2E,var(--c-navy-deep))', borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}>
-        <div className="max-w-2xl mx-auto">
-          <div className="flex items-center gap-4 mb-6">
-            <button onClick={() => navigate(-1)} aria-label="Retour" className="w-10 h-10 flex items-center justify-center rounded-xl flex-shrink-0"
-              style={{ background: 'rgba(255,255,255,0.12)' }}>
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <div className="flex-1">
-              <h1 className="text-white font-bold text-lg">Mes paiements</h1>
-              <p className="text-white/60 text-xs">Historique complet de vos transactions</p>
-            </div>
-            <button onClick={load} aria-label="Actualiser" className="w-10 h-10 flex items-center justify-center rounded-xl flex-shrink-0"
-              style={{ background: 'rgba(255,255,255,0.12)' }}>
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            </button>
+    <div className="min-h-full flex flex-col" style={{ background: 'var(--h-page)' }}>
+      <div className="flex-shrink-0 px-5 pt-[calc(env(safe-area-inset-top,0px)+1.25rem)] md:pt-6">
+        <div className="max-w-2xl mx-auto flex items-center gap-4">
+          <button onClick={() => navigate(-1)} aria-label="Retour" className="surface-panel w-10 h-10 flex items-center justify-center flex-shrink-0 text-text-dark">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div className="flex-1 min-w-0">
+            <h1 className="text-text-dark font-bold text-xl">Mes paiements</h1>
+            <p className="text-text-grey text-xs">Historique complet de vos transactions</p>
           </div>
+          <button onClick={load} aria-label="Actualiser" className="surface-panel w-10 h-10 flex items-center justify-center flex-shrink-0 text-text-dark">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
         </div>
       </div>
 
@@ -159,18 +154,17 @@ export default function HistoriquePaiementsPage() {
           ) : (
             <>
               {/* Résumé */}
-              <div className="rounded-2xl p-5 mt-4 mb-4 text-white flex items-center justify-between"
-                style={{ background: 'linear-gradient(135deg,var(--c-brand),var(--c-violet))', boxShadow: '0 8px 24px rgba(75,107,255,0.25)' }}>
+              <div className="surface-panel p-5 mt-4 mb-4 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-white/70 text-xs">Total payé (confirmé)</p>
-                  <p className="text-xl font-bold mt-0.5">{fmt(totalPaye)}</p>
-                  {totalRecu > 0 && <p className="text-white/70 text-caption mt-1">Reçu : {fmt(totalRecu)}</p>}
-                  <p className="text-white/55 text-caption mt-0.5">{transactions.length} transaction{transactions.length !== 1 ? 's' : ''}</p>
+                  <p className="text-text-grey text-xs">Total payé (confirmé)</p>
+                  <p className="text-2xl font-bold text-text-dark mt-0.5">{fmt(totalPaye)}</p>
+                  {totalRecu > 0 && <p className="text-text-grey text-caption mt-1">Reçu : {fmt(totalRecu)}</p>}
+                  <p className="text-text-grey text-caption mt-0.5">{transactions.length} transaction{transactions.length !== 1 ? 's' : ''}</p>
                 </div>
-                <div className="flex flex-col gap-1.5 items-end flex-shrink-0">
-                  {visiteCount > 0 && <span className="px-2.5 py-1 rounded-lg text-caption font-bold whitespace-nowrap" style={{ background: 'rgba(255,255,255,0.15)' }}>{visiteCount} Visites</span>}
-                  {loyerCount > 0 && <span className="px-2.5 py-1 rounded-lg text-caption font-bold whitespace-nowrap" style={{ background: 'rgba(255,255,255,0.15)' }}>{loyerCount} Loyers</span>}
-                  {integCount > 0 && <span className="px-2.5 py-1 rounded-lg text-caption font-bold whitespace-nowrap" style={{ background: 'rgba(255,255,255,0.15)' }}>{integCount} Intégration</span>}
+                <div className="flex flex-col gap-1.5 items-end flex-shrink-0 text-text-grey text-caption font-bold">
+                  {visiteCount > 0 && <span className="whitespace-nowrap">{visiteCount} visite{visiteCount > 1 ? 's' : ''}</span>}
+                  {loyerCount > 0 && <span className="whitespace-nowrap">{loyerCount} loyer{loyerCount > 1 ? 's' : ''}</span>}
+                  {integCount > 0 && <span className="whitespace-nowrap">{integCount} intégration{integCount > 1 ? 's' : ''}</span>}
                 </div>
               </div>
 
@@ -178,10 +172,10 @@ export default function HistoriquePaiementsPage() {
               <div className="flex gap-2 mb-4 overflow-x-auto">
                 {(['Tous', 'Visites', 'Loyers', 'Intégration'] as Filter[]).map(f => (
                   <button key={f} onClick={() => setFilter(f)}
-                    className="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors"
+                    className="px-4 py-2.5 rounded-xl border text-xs font-bold whitespace-nowrap transition-colors cursor-pointer"
                     style={filter === f
-                      ? { background: 'var(--c-brand)', color: 'rgb(255,255,255)', boxShadow: '0 4px 12px rgba(75,107,255,0.3)' }
-                      : { background: 'rgb(255,255,255)', color: 'var(--c-grey-warm)', border: '1px solid rgba(0,0,0,0.08)' }}>
+                      ? { background: 'var(--h-active-bg)', color: 'var(--h-active-fg)', borderColor: 'var(--h-active-bg)' }
+                      : { background: 'var(--h-surface)', color: 'var(--h-muted)', borderColor: 'var(--h-border)' }}>
                     {f}
                   </button>
                 ))}
@@ -205,7 +199,7 @@ export default function HistoriquePaiementsPage() {
                     onClick={() => setDetail(t)}
                     onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDetail(t) } }}
                     aria-label={`${typeLabel(t)} — ${bien || ''} — ${t.montant ?? 0} FCFA`}
-                    className="p-4 rounded-2xl mb-2.5 cursor-pointer bg-white focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2" style={{ boxShadow: '0 3px 10px rgba(0,0,0,0.05)' }}>
+                    className="surface-card rounded-2xl p-4 mb-2.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2">
                     <div className="flex items-center gap-3">
                       <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `${withAlpha(color, '1A')}`, color }}>
                         {iconFor(t)}

@@ -11,6 +11,12 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Modifié (refonte des messages, des paiements et de l’espace locataire, 24/12)
+- Mes paiements : en-tête et résumé sobres, mêmes cartes et pastilles que « Mes visites ».
+- Messages et espace locataire : même fond que le reste du site, dégradés supprimés.
+- Corrigé : saisie d’une conversation collée au bord de l’écran, et bouton « Envoyer » recouvert par un bouton flottant.
+- Corrigé : même marge manquante sous les barres mobiles de la fiche d’un bien et de la réservation.
+
 ### Modifié (refonte de « Mes visites », du profil et des alertes, 24/12)
 - Mêmes fond, panneaux et boutons que le reste du site ; onglets des visites en pastilles.
 - Mes visites : le bouton « Payer les frais de visite » occupe sa propre ligne, son libellé ne se coupe plus.

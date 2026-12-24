@@ -24,7 +24,8 @@ export default function ScrollFloatButtons({ scrollRef }: { scrollRef: React.Ref
   const { theme } = useTheme()
   const isDark = theme === 'dark'
 
-  if (HIDE_CHROME_PATHS.includes(location.pathname)) return null
+  // Messagerie : ces boutons recouvraient « Envoyer ».
+  if (HIDE_CHROME_PATHS.includes(location.pathname) || location.pathname.startsWith('/conversations')) return null
 
   const scrollTop = () => scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
   const scrollBot = () => scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' })
