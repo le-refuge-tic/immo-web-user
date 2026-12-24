@@ -11,6 +11,11 @@ Les versions 0.1.0 à 0.5.0 ont été reconstituées le 27/10/2026 à partir de 
 
 ## [Non publié]
 
+### Modifié (refonte de « Mes visites », du profil et des alertes, 24/12)
+- Mêmes fond, panneaux et boutons que le reste du site ; onglets des visites en pastilles.
+- Mes visites : le bouton « Payer les frais de visite » occupe sa propre ligne, son libellé ne se coupe plus.
+- Profil : « Déconnexion » devient un bouton discret à texte rouge.
+
 ### Modifié (refonte des favoris, de la réservation et de la connexion, 23/12)
 - Même fond, mêmes panneaux et mêmes boutons bleu nuit que l’accueil.
 - Réservation : en-tête simple à la place du bandeau dégradé ; bouton d’envoi désactivé et jours passés du calendrier désormais lisibles.

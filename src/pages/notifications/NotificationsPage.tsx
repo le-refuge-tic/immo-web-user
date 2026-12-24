@@ -290,7 +290,7 @@ export default function NotificationsPage() {
           onClick={() => openNotif(n)}
           onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNotif(n) } }}
           aria-label={`${n.lu ? '' : 'Non lue : '}${title}`}
-          className={`glass-card rounded-2xl p-3.5 md:p-4 flex items-start gap-3 md:gap-4 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 ${n.lu ? '' : 'ring-1 ring-primary/30'}`}
+          className={`surface-card rounded-2xl p-3.5 md:p-4 flex items-start gap-3 md:gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 ${n.lu ? '' : 'ring-1 ring-primary/30'}`}
         >
           <div className="w-10 h-10 md:w-11 md:h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: cfg.bg, color: cfg.color }}>
             {cfg.icon}
@@ -314,20 +314,20 @@ export default function NotificationsPage() {
   }
 
   const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-    <h2 className="text-micro font-bold uppercase tracking-wider text-text-grey px-1 pt-2 pb-1">{children}</h2>
+    <h2 className="text-sm font-bold text-text-dark px-1 pt-2 pb-1">{children}</h2>
   )
 
   if (!isLoggedIn) return (
-    <div className="min-h-full flex flex-col items-center justify-center py-20 text-center px-6">
+    <div className="min-h-full flex flex-col items-center justify-center py-20 text-center px-6" style={{ background: 'var(--h-page)' }}>
       <div className="w-24 h-24 rounded-full flex items-center justify-center mb-6" style={{ background: 'rgba(75,107,255,0.10)' }}>
-        <svg className="w-12 h-12 text-white/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
+        <svg className="w-12 h-12 text-text-grey" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
         </svg>
       </div>
       <h2 className="text-xl font-bold text-text-dark mb-2">Restez informé</h2>
       <p className="text-text-grey text-sm mb-8 max-w-xs">Suivez vos visites, leurs confirmations et vos messages en temps réel.</p>
 <div className="flex flex-col items-center gap-3">
-        <button onClick={() => navigate(PROPRIO_SEUL ? '/login' : '/register')} className="px-8 py-3.5 rounded-xl font-bold text-white shadow-btn hover:opacity-90 transition-opacity" style={{ background: 'linear-gradient(135deg,var(--c-primary),#6D3FE0)' }}>
+        <button onClick={() => navigate(PROPRIO_SEUL ? '/login' : '/register')} className="px-8 py-3.5 rounded-xl font-bold text-white hover:opacity-90 transition-opacity" style={{ background: 'var(--h-active-bg)' }}>
           {PROPRIO_SEUL ? 'Se connecter' : 'Créer mon compte en 1 minute'}
         </button>
         {!PROPRIO_SEUL && <button onClick={() => navigate('/login')} className="text-sm font-semibold text-primary dark:text-brand-soft">J’ai déjà un compte</button>}
@@ -336,7 +336,7 @@ export default function NotificationsPage() {
   )
 
   return (
-    <div className="min-h-full">
+    <div className="min-h-full" style={{ background: 'var(--h-page)' }}>
       <div className="w-full max-w-3xl mx-auto px-4 md:px-8">
 
         {/* Header */}
@@ -366,7 +366,7 @@ export default function NotificationsPage() {
         ) : loadError && notifs.length === 0 ? (
           <ErrorState title="Impossible de charger vos alertes" onRetry={refetch} />
         ) : notifs.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
+          <div className="surface-panel flex flex-col items-center justify-center py-16 px-6 text-center">
             <div className="w-20 h-20 rounded-full flex items-center justify-center mb-4" style={{ background: 'rgba(75,107,255,0.10)' }}>
               <svg className="w-10 h-10 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
