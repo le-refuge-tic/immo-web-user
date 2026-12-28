@@ -1,4 +1,5 @@
 import { useAuth } from '../../context/useAuth'
+import { unFiltreEstActif } from './home/filtresActifs'
 import { useTheme } from '../../context/useTheme'
 import { usePageTitle } from '../../utils/usePageTitle'
 import { matchLoc } from './home/constants'
@@ -76,7 +77,10 @@ export default function HomePage() {
         s={s} isDark={isDark} tk={tk} displayedBiens={displayedBiens}
         loading={loading} loadError={loadError} loadBiens={loadBiens}
         favIds={favIds} onFavoriteToggle={handleFavToggle}
-        avantGrille={<RecentMobile biens={recentTous} favIds={favIds} onFavoriteToggle={handleFavToggle} tk={tk} />}
+        // Filtre actif : le carrousel repousserait les résultats sous le pli (recette 3.3).
+        avantGrille={unFiltreEstActif({ transaction, type, search, minVal, maxVal })
+          ? null
+          : <RecentMobile biens={recentTous} favIds={favIds} onFavoriteToggle={handleFavToggle} tk={tk} />}
       />
 
       {/* ══════════════ SERVICES ══════════════ */}

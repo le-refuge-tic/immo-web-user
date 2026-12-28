@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/useAuth'
 import { usePageTitle } from '../../utils/usePageTitle'
@@ -16,9 +16,14 @@ import { withAlpha } from '../../utils/color'
 // ─── MAIN ─────────────────────────────────────────────────────────────────────
 export default function LocataireDashboard() {
   usePageTitle('Mon espace')
-  const { user, logout } = useAuth()
+  const { user, logout, activeRole, hasRole, setActiveRole } = useAuth()
   const navigate = useNavigate()
   const [tab, setTab] = useState<Tab>('logement')
+  // La messagerie s'appuie sur l'espace actif pour proposer le retour ici (recette 3.17),
+  // y compris quand on est arrivé sur /locataire par son adresse.
+  useEffect(() => {
+    if (activeRole !== 'locataire' && hasRole('locataire')) setActiveRole('locataire')
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps -- à l'arrivée seulement : changer d'espace depuis ici doit rester possible
   const initials = `${user?.prenom?.[0] || ''}${user?.nom?.[0] || ''}`.toUpperCase()
 
   const title = tab === 'logement' ? 'Mon Logement'

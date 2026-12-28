@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import Visionneuse from '../../../components/Visionneuse'
 
 interface GalleryProps {
   /** Lot 12 : bouton favori posé sur la photo (absent pour le propriétaire du bien). */
@@ -13,10 +14,13 @@ interface GalleryProps {
 export function GalleryMobile({ allUrls, photoIdx, setPhotoIdx, altText, showOwnBack, onBack, actionFavori }: GalleryProps & {
   showOwnBack: boolean; onBack: () => void
 }) {
+  const [pleinEcran, setPleinEcran] = useState(false)
   return (
     <div className="lg:hidden relative h-72 md:h-[420px]" style={{ background: 'rgba(0,0,0,0.04)' }}>
       {allUrls.length > 0 ? (
-        <img loading="lazy" src={allUrls[photoIdx]} alt={altText || 'Photo du bien'} className="w-full h-full object-cover" />
+        <button type="button" onClick={() => setPleinEcran(true)} aria-label="Agrandir la photo" className="block w-full h-full cursor-zoom-in">
+          <img loading="lazy" src={allUrls[photoIdx]} alt={altText || 'Photo du bien'} className="w-full h-full object-cover" />
+        </button>
       ) : (
         <div className="w-full h-full flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.04)' }}>
           <svg className="w-20 h-20 text-text-grey/30" fill="none" stroke="currentColor" strokeWidth={1} viewBox="0 0 24 24">
@@ -50,17 +54,21 @@ export function GalleryMobile({ allUrls, photoIdx, setPhotoIdx, altText, showOwn
           </div>
         </>
       )}
+      <Visionneuse ouverte={pleinEcran} onFermer={() => setPleinEcran(false)} urls={allUrls} index={photoIdx} setIndex={setPhotoIdx} alt={altText || 'Photo du bien'} />
     </div>
   )
 }
 
 // ─── Galerie desktop (image principale + vignettes) ────────────────────────
 export function GalleryDesktop({ allUrls, photoIdx, setPhotoIdx, altText, actionFavori }: GalleryProps) {
+  const [pleinEcran, setPleinEcran] = useState(false)
   return (
     <>
     <div className="relative rounded-2xl overflow-hidden" style={{ height: 480, background: 'rgba(0,0,0,0.04)' }}>
       {allUrls.length > 0 ? (
-        <img loading="lazy" src={allUrls[photoIdx]} alt={altText || 'Photo du bien'} className="w-full h-full object-cover" />
+        <button type="button" onClick={() => setPleinEcran(true)} aria-label="Agrandir la photo" className="block w-full h-full cursor-zoom-in">
+          <img loading="lazy" src={allUrls[photoIdx]} alt={altText || 'Photo du bien'} className="w-full h-full object-cover" />
+        </button>
       ) : (
         <div className="w-full h-full flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.04)' }}>
           <svg className="w-24 h-24 text-text-grey/30" fill="none" stroke="currentColor" strokeWidth={1} viewBox="0 0 24 24">
@@ -93,6 +101,7 @@ export function GalleryDesktop({ allUrls, photoIdx, setPhotoIdx, altText, action
         ))}
       </div>
     )}
+    <Visionneuse ouverte={pleinEcran} onFermer={() => setPleinEcran(false)} urls={allUrls} index={photoIdx} setIndex={setPhotoIdx} alt={altText || 'Photo du bien'} />
     </>
   )
 }
