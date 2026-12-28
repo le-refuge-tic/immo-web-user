@@ -28,7 +28,7 @@ export default function SearchPage() {
     <div className="min-h-full" style={{ background: tk.pageBg }}>
 
       {/* ══════════════ MOBILE ══════════════ */}
-      {!isDesktop && <div className="overflow-x-hidden">
+      {!isDesktop && <div className="overflow-x-clip">
 
         {/* Header sticky : top-0 sur téléphone (pas de barre en haut), top-[72px] dès que la TopNav fixe est visible */}
         <div className="sticky top-0 md:top-0 z-30 px-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] md:pt-3 pb-3"
@@ -108,13 +108,18 @@ export default function SearchPage() {
         {mobileOpen && (
           // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Échap ferme le dialogue des filtres
           <div role="dialog" aria-modal="true" aria-label="Filtres de recherche" onKeyDown={e => { if (e.key === 'Escape') setMobileOpen(false) }}
-            className="px-4 pb-4 pt-4 border-b anim-fade-down overflow-hidden"
+            className="px-4 pb-4 pt-4 border-b anim-fade-down overflow-x-clip"
             style={{
               background: tk.sidebarBg,
               borderColor: tk.sidebarBdr,
             }}
           >
             <FilterPanel {...fp} />
+            {/* Sans lui, les résultats restent sous le panneau (recette 3.3). */}
+            <button type="button" onClick={() => { setMobileOpen(false); document.getElementById('main-content')?.scrollTo({ top: 0 }) }}
+              className="sticky bottom-2 mt-4 w-full min-h-[44px] rounded-xl text-sm font-bold text-white" style={{ background: 'var(--c-brand)' }}>
+              {loading ? 'Voir les résultats' : `Voir les résultats (${results.length})`}
+            </button>
           </div>
         )}
 

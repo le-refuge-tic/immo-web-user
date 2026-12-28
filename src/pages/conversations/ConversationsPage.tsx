@@ -3,6 +3,7 @@ import { avatarGradient } from '../../theme/illustrations'
 import { Outlet, useNavigate, useMatch } from 'react-router-dom'
 import { Home } from 'lucide-react'
 import { useAuth } from '../../context/useAuth'
+import RetourEspaceLocataire from '../../components/RetourEspaceLocataire'
 import { useTheme } from '../../context/useTheme'
 import { chatApi } from '../../api/chatApi'
 import { usePageTitle } from '../../utils/usePageTitle'
@@ -219,7 +220,10 @@ export default function ConversationsPage() {
       {/* Header */}
       <div className="px-5 pt-5 pb-4 flex-shrink-0" style={{ borderBottom: `1px solid ${divider}` }}>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-[18px] font-extrabold tracking-tight" style={{ color: textPrimary }}>Messages</h2>
+          <div>
+            <RetourEspaceLocataire />
+            <h2 className="text-[18px] font-extrabold tracking-tight" style={{ color: textPrimary }}>Messages</h2>
+          </div>
           {!loading && convs.length > 0 && (
             <span className="px-2.5 py-0.5 rounded-full text-caption font-bold text-white"
               style={{ background: 'var(--h-active-bg)', color: 'var(--h-active-fg)' }}>
@@ -260,7 +264,10 @@ export default function ConversationsPage() {
             {/* Header mobile */}
             <div className="px-5 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] pb-3 flex items-center justify-between sticky top-0 z-10"
               style={{ background: bgSidebar, borderBottom: `1px solid ${divider}` }}>
-              <h1 className="text-[20px] font-extrabold tracking-tight" style={{ color: textPrimary }}>Messages</h1>
+              <div>
+                <RetourEspaceLocataire />
+                <h1 className="text-[20px] font-extrabold tracking-tight" style={{ color: textPrimary }}>Messages</h1>
+              </div>
               {!loading && convs.length > 0 && (
                 <span className="px-2.5 py-0.5 rounded-full text-caption font-bold text-white"
                   style={{ background: 'var(--h-active-bg)', color: 'var(--h-active-fg)' }}>
