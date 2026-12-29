@@ -11,7 +11,7 @@ export default function MentionsLegalesPage() {
       <LegalSection title="1. Éditeur de la plateforme">
         <p>La plateforme REFUGE est éditée par :</p>
         <LegalTable lignes={[
-          ['Éditeur', `${editeur.nom} (${editeur.formeJuridique})`],
+          ['Éditeur', editeur.nom],
           ['RCCM', editeur.rccm],
           ['IFU', editeur.ifu],
           ['Adresse', editeur.adresse],

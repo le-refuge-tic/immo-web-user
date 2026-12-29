@@ -52,7 +52,7 @@ export default function CguPage() {
 
       <LegalSection title="2. Éditeur">
         <LegalTable lignes={[
-          ['Éditeur', `${editeur.nom} (${editeur.formeJuridique})`],
+          ['Éditeur', editeur.nom],
           ['RCCM', editeur.rccm],
           ['IFU', editeur.ifu],
           ['Adresse', editeur.adresse],
