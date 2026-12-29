@@ -5,7 +5,7 @@ import { DELAI_DEFAUT, delaiRequete } from './delaiRequete'
 import type { RefreshResponse } from '../types/auth'
 import { revokeSession } from './authApi'
 import { notifyStoredUserChanged, readStoredUser, writeStoredUser } from '../utils/storedUser'
-import { isCompteInactif, markCompteInactif, markSessionExpired } from '../utils/sessionExpiry'
+import { estDeconnexionVolontaire, isCompteInactif, markCompteInactif, markSessionExpired } from '../utils/sessionExpiry'
 import { estCompteInactif } from '../utils/suppressionCompte'
 
 // Délais : voir delaiRequete.ts (30 s en lecture, 90 s en écriture, plus pour une vidéo).
@@ -55,6 +55,8 @@ export async function refreshAccessToken(): Promise<string | null> {
 }
 
 function forceLogout(motif: 'session_expiree' | 'compte_inactif' = 'session_expiree') {
+  // Requête partie avant une déconnexion volontaire et refusée ensuite : la session n'a pas « expiré ».
+  if (estDeconnexionVolontaire() && !tokenStore.getToken() && !tokenStore.getRefresh()) return
   revokeSession()
   localStorage.removeItem('rg_user')
   localStorage.removeItem('rg_active_role')

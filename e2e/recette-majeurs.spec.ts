@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { BIEN, mockApp } from './support/mockApi'
 
 // Recette navigateur des 8-10/12 : points majeurs 3.1 (galerie), 3.3 (filtres) et 3.17 (locataire).
@@ -99,4 +99,49 @@ test('tableau de bord propriétaire : pas de zéros pendant le chargement, singu
   await expect(silhouette).toBeHidden()
   await expect(page.getByText('Bien', { exact: true })).toBeVisible()
   await expect(page.getByText(/\/ 1 bien$/)).toBeVisible()
+})
+
+// Mineurs 3.12, 3.13 et 3.14.
+
+/** Parcours d'accueil d'un visiteur jamais passé par là (mockApp le marque comme déjà vu). */
+const ouvrirAccueilInitial = async (page: Page) => {
+  await mockApp(page, { loggedIn: false })
+  await page.goto('/onboarding')
+  await page.getByRole('button', { name: 'Commencer' }).click()
+  await page.getByRole('button', { name: 'Continuer' }).click()
+  await page.getByRole('button', { name: "C'est parti" }).click()
+  await expect(page).toHaveURL(/\/onboarding\/projet/)
+}
+
+test('onboarding : « Retour » et le Précédent du navigateur reviennent d’une étape', async ({ page }) => {
+  await ouvrirAccueilInitial(page)
+  await page.getByRole('button', { name: 'Retour' }).click()
+  await expect(page.getByText('3 / 3')).toBeVisible()
+  await page.getByRole('button', { name: "C'est parti" }).click()
+  await page.getByRole('button', { name: 'Suivant' }).click()
+  await expect(page).toHaveURL(/\/onboarding\/destination/)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/onboarding\/projet/)
+  await page.goBack()
+  await expect(page.getByText('3 / 3')).toBeVisible()
+})
+
+test('onboarding : « Passer » à l’étape 1, et pas de retour dans le parcours une fois fini', async ({ page }) => {
+  await ouvrirAccueilInitial(page)
+  await page.getByRole('button', { name: 'Passer' }).click()
+  await expect(page).toHaveURL(/localhost:\d+\/$/)
+  await page.goBack()
+  await expect(page).not.toHaveURL(/\/onboarding\/projet/)
+})
+
+test('déconnexion volontaire : pas de « Session expirée » quand une requête en cours échoue ensuite', async ({ page }) => {
+  await mockApp(page, { mocks: { visites: { status: 401, body: { message: 'Unauthorized' }, delayMs: 5000 } } })
+  await page.goto('/profil')
+  const reponse = page.waitForResponse(r => r.url().includes('/visites') && r.status() === 401)
+  await page.getByRole('button', { name: 'Déconnexion' }).click()
+  await page.getByRole('dialog').or(page.getByRole('alertdialog')).getByRole('button', { name: 'Se déconnecter' }).click()
+  await reponse
+  await page.waitForTimeout(1500)
+  await expect(page).not.toHaveURL(/\/login/)
+  await expect(page.getByRole('heading', { name: 'Session expirée' })).toHaveCount(0)
 })

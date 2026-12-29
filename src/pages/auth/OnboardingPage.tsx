@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react'
-import { useNavigate, Navigate } from 'react-router-dom'
+import { useNavigate, useLocation, Navigate } from 'react-router-dom'
 import { usePageTitle } from '../../utils/usePageTitle'
 import img1 from '../../assets/onboarding-1.webp'
 import img2 from '../../assets/onboarding-2.webp'
@@ -7,6 +7,7 @@ import img3 from '../../assets/onboarding-3.webp'
 import logoUrl from '../../assets/REFUGE-ICON.webp'
 import { withAlpha } from '../../utils/color'
 import { INSCRIPTION_PROPRIETAIRES_UNIQUEMENT as PROPRIO_SEUL } from '../../config/inscription'
+import { PARCOURS_TERMINE } from './parcoursAccueil'
 
 const SLIDES = [
   {
@@ -59,7 +60,9 @@ export default function OnboardingPage() {
 function Diaporama() {
   usePageTitle('Bienvenue sur REFUGE')
   const navigate = useNavigate()
-  const [current, setCurrent] = useState(0)
+  // Retour depuis l'étape suivante : on revient à l'écran qu'on avait quitté.
+  const location = useLocation()
+  const [current, setCurrent] = useState(() => (location.state as { ecran?: number } | null)?.ecran ?? 0)
   const touchStartX = useRef(0)
   const touchEndX = useRef(0)
 
@@ -69,7 +72,11 @@ function Diaporama() {
 
   const next = () => {
     if (current < SLIDES.length - 1) setCurrent(current + 1)
-    else navigate('/onboarding/projet', { replace: true })
+    else {
+      sessionStorage.removeItem(PARCOURS_TERMINE)
+      navigate('.', { replace: true, state: { ecran: current } })
+      navigate('/onboarding/projet')
+    }
   }
 
   const skip = () => {

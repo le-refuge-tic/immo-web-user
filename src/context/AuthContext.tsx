@@ -13,7 +13,7 @@ import { CompteStaffRefuse, estCompteStaff } from '../utils/compteStaff'
 import { viderLots } from '../shared/uploads/stockageEnvoi'
 import { AuthContext, type AuthUser } from './useAuth'
 import { roleDeRepli, rolesUtilisables } from '../utils/roles'
-import { clearCompteInactif } from '../utils/sessionExpiry'
+import { clearCompteInactif, noterDeconnexionVolontaire } from '../utils/sessionExpiry'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => {
@@ -57,6 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     // Révocation serveur d'abord (lit les jetons avant leur effacement), puis nettoyage local.
     revokeSession()
+    noterDeconnexionVolontaire()
     // Nettoyage à la déconnexion : un échec de désabonnement push ne doit pas bloquer la sortie
     void unsubscribeFromPush().catch(() => {})
     setActiveRoleState('')

@@ -63,3 +63,14 @@ export function isCompteInactif(storage: StorageLike = sessionStorage): boolean 
 export function clearCompteInactif(storage: StorageLike = sessionStorage): void {
   storage.removeItem(COMPTE_INACTIF_KEY)
 }
+
+// Déconnexion demandée depuis cet onglet (en mémoire : un rechargement de page l'oublie).
+let deconnexionVolontaire = false
+
+export function noterDeconnexionVolontaire(): void {
+  deconnexionVolontaire = true
+}
+
+export function estDeconnexionVolontaire(): boolean {
+  return deconnexionVolontaire
+}

@@ -1,23 +1,35 @@
 import { useState } from 'react'
-import { useNavigate, Navigate } from 'react-router-dom'
+import { useNavigate, useLocation, Navigate } from 'react-router-dom'
 import sideImg from '../../assets/onboarding-side.webp'
 import logoUrl from '../../assets/REFUGE-ICON.webp'
 import { usePageTitle } from '../../utils/usePageTitle'
 import { INSCRIPTION_PROPRIETAIRES_UNIQUEMENT as PROPRIO_SEUL } from '../../config/inscription'
+import { PARCOURS_TERMINE } from './parcoursAccueil'
 
 /** Inscription propriétaire uniquement : plus de choix, on passe directement à l'étape propriétaire. */
 export default function OnboardingProjetPage() {
   if (PROPRIO_SEUL) return <Navigate to="/onboarding/destination" state={{ objectif: 'proprietaire' }} replace />
+  if (sessionStorage.getItem(PARCOURS_TERMINE)) return <Navigate to="/" replace />
   return <ChoixProjet />
 }
 
 function ChoixProjet() {
   usePageTitle('Mon projet – Inscription')
   const navigate = useNavigate()
+  const location = useLocation()
   const [selected, setSelected] = useState<'proprietaire' | 'louer'>('louer')
 
   const handleNext = () => {
-    navigate('/onboarding/destination', { state: { objectif: selected }, replace: true })
+    navigate('/onboarding/destination', { state: { objectif: selected } })
+  }
+
+  // Ouverte directement (sans historique dans l'application), l'étape renvoie aux écrans d'accueil.
+  const retour = () => (location.key === 'default' ? navigate('/onboarding', { replace: true }) : navigate(-1))
+
+  const passer = () => {
+    localStorage.setItem('rg_onboarded', 'true')
+    sessionStorage.setItem(PARCOURS_TERMINE, '1')
+    navigate('/', { replace: true })
   }
 
   return (
@@ -31,7 +43,14 @@ function ChoixProjet() {
 
         {/* Top bar */}
         <div className="flex items-center justify-between px-6 md:px-16 pt-14 pb-4">
-          <div className="flex items-center gap-2.5">
+          <button type="button" aria-label="Retour" onClick={retour}
+            className="w-11 h-11 flex items-center justify-center rounded-[12px]"
+            style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.2)' }}>
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <div className="hidden sm:flex items-center gap-2.5">
             <div className="logo-tile w-[52px] h-[52px] flex items-center justify-center rounded-[15px] flex-shrink-0">
               <img loading="lazy" src={logoUrl} alt="REFUGE" style={{ width: 36, height: 36, objectFit: 'contain' }} />
             </div>
@@ -42,6 +61,9 @@ function ChoixProjet() {
             <div className="w-8 h-1 rounded-full" style={{ background: 'var(--c-brand)' }} />
             <div className="w-8 h-1 rounded-full" style={{ background: 'rgba(255,255,255,0.25)' }} />
           </div>
+          <button type="button" onClick={passer} className="min-h-[44px] px-3.5 rounded-full text-white text-[13px] font-medium" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.2)' }}>
+            Passer
+          </button>
         </div>
 
         <div className="flex-1" />
@@ -50,7 +72,7 @@ function ChoixProjet() {
         <div className="px-6 md:px-16 pb-12 md:pb-16">
           <p className="text-white/45 text-xs uppercase tracking-[2px] mb-3">Étape 1 sur 2</p>
           <h2 className="text-white font-bold leading-[1.1] tracking-tight mb-2" style={{ fontSize: 'clamp(1.8rem, 3.5vw, 3.2rem)' }}>
-            Quel est votre objectif ?
+            Quel est votre objectif&nbsp;?
           </h2>
           <p className="text-white/55 text-sm md:text-base mb-8">Choisissez ce que vous souhaitez faire.</p>
 
