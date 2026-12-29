@@ -54,7 +54,7 @@ export default function ConfidentialitePage() {
 
       <LegalSection title="1. Responsable du traitement">
         <LegalTable lignes={[
-          ['Responsable du traitement', `${editeur.nom} (${editeur.formeJuridique}), éditrice de la plateforme REFUGE`],
+          ['Responsable du traitement', `${editeur.nom}, éditrice de la plateforme REFUGE`],
           ['Représentant légal', `${responsableTraitement.nom}, responsable du traitement`],
           ['RCCM', editeur.rccm],
           ['Adresse', editeur.adresse],
