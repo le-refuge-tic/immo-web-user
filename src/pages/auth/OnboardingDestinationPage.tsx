@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate, useLocation, Navigate } from 'react-router-dom'
 import { usePageTitle } from '../../utils/usePageTitle'
 import sideImg from '../../assets/onboarding-side.webp'
 import logoUrl from '../../assets/REFUGE-ICON.webp'
 import { INSCRIPTION_PROPRIETAIRES_UNIQUEMENT as PROPRIO_SEUL } from '../../config/inscription'
+import { PARCOURS_TERMINE } from './parcoursAccueil'
 import { QUARTIERS as QUARTIERS_DB, VILLES_AVEC_QUARTIERS } from '../../data/quartiers'
 
 // Mêmes villes/quartiers que le reste de l'app (data/quartiers.ts, utilisé
@@ -37,6 +38,12 @@ export default function OnboardingDestinationPage() {
   // Le parcours propriétaire se termine sur l'inscription.
   const apresOnboarding = PROPRIO_SEUL ? '/register' : '/'
 
+  const terminer = () => {
+    localStorage.setItem('rg_onboarded', 'true')
+    if (apresOnboarding === '/') sessionStorage.setItem(PARCOURS_TERMINE, '1')
+    navigate(apresOnboarding, { replace: true })
+  }
+
   const handleVilleChange = (v: string) => { setVille(v); setQuartier('') }
 
   // La réponse de l'étape 1 présélectionne directement le profil proposé à
@@ -48,16 +55,17 @@ export default function OnboardingDestinationPage() {
     if (quartier) localStorage.setItem('rg_quartier', quartier)
     localStorage.setItem('rg_objectif', objectif)
     localStorage.setItem('rg_role_suggere', roleSuggere)
-    localStorage.setItem('rg_onboarded', 'true')
-    navigate(apresOnboarding, { replace: true })
+    terminer()
   }
 
   const handleSkip = () => {
     localStorage.setItem('rg_objectif', objectif)
     localStorage.setItem('rg_role_suggere', roleSuggere)
-    localStorage.setItem('rg_onboarded', 'true')
-    navigate(apresOnboarding, { replace: true })
+    terminer()
   }
+
+  // Après tous les hooks : « Précédent » une fois le parcours fini.
+  if (sessionStorage.getItem(PARCOURS_TERMINE)) return <Navigate to="/" replace />
 
   const isProprietaire = objectif === 'proprietaire'
 
