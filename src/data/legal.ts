@@ -7,19 +7,18 @@
 
 /** Dates de dernière mise à jour, telles qu'elles figurent sur chaque document officiel. */
 export const MAJ = {
-  mentions: '4 novembre 2026',
-  cgu: '23 décembre 2026',
-  confidentialite: '23 décembre 2026',
+  mentions: '29 décembre 2026',
+  cgu: '29 décembre 2026',
+  confidentialite: '29 décembre 2026',
   cookies: '13 octobre 2026',
 } as const
 
 export const editeur = {
   nom: 'LE REFUGE TIC',
-  formeJuridique: 'entreprise individuelle',
   rccm: 'RB/ABC/22 A 48057',
   ifu: '0202271165781',
   adresse:
-    "Abomey-Calavi, Calavi Kpota, en face de l'église des Témoins de Jéhovah (côté opposé) ; locaux de ADL ÉNERGIE ET SERVICES (deuxième bureau à droite)",
+    "Abomey-Calavi, Calavi Kpota, dans la von en face du Complexe Scolaire Le Faucon, locaux de CIMA",
   directeurPublication: 'POSSY BERRY QUENUM Sedjro Confort Bernard',
   email: 'contact@lerefugetic.com',
   telephones: ['+229 01 97 31 39 91', '+229 01 93 46 37 16'],
