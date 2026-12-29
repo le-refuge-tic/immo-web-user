@@ -12,6 +12,7 @@ import { AnimatedGroup } from '../../../components/ui/animated-group'
 import { IcRefresh } from './icons'
 import { IcPlus, IcPin, IcTrash, IcEdit } from './shared'
 import { BLUE, bienLabel, bienComposition, fmtPrix, statutBien, BLUE_TX } from './outils'
+import { BadgeModification } from '../../../components/BadgeModification'
 
 import type { Bien } from '../../../types/api'
 import CarouselPauseToggle from '../../../components/CarouselPauseToggle'
@@ -151,6 +152,7 @@ export function MesBiensTab({ onScrolled }: { onScrolled?: (v: boolean) => void 
                       </div>
                       <div className="p-3">
                         <p className="font-bold text-[14px] leading-tight mb-1.5 truncate" style={{ color: 'var(--p-text)' }}>{bienLabel(b)}</p>
+                        <BadgeModification bien={b} />
                         <div className="flex items-center gap-1 mb-2">
                           <span style={{ color: 'var(--p-muted)' }}><IcPin /></span>
                           <span className="text-xs truncate" style={{ color: 'var(--p-muted)' }}>{adresse}</span>
@@ -346,6 +348,8 @@ export function MesBiensTab({ onScrolled }: { onScrolled?: (v: boolean) => void 
                             <span className="flex-shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ background: 'rgba(34,197,94,0.082)', color: 'var(--tx-green)' }}>● Occupé</span>
                           )}
                         </div>
+
+                        <BadgeModification bien={b} />
 
                         <div className="flex items-center gap-1 mb-3">
                           <span style={{ color: 'var(--p-muted)' }}><IcPin /></span>

@@ -245,7 +245,8 @@ export default function NouveauBienDediePage({ famille }: { famille: FamilleDedi
 
       <div className="sticky bottom-0 z-20 mt-4 border-t border-[var(--p-border)] bg-[var(--p-surface)] px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-3xl">
-          {manques.length > 0 && <p aria-live="polite" className="mb-2 text-xs text-[var(--tx-red)]">Il manque : {manques.join(' · ')}</p>}
+          {/* Toujours présente : les boutons ne bougent pas quand le message disparaît. */}
+          <p aria-live="polite" className="mb-2 min-h-[2rem] text-xs text-[var(--tx-red)]">{manques.length > 0 && `Il manque : ${manques.join(' · ')}`}</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" disabled={enCours} onClick={() => void annuler()} className="rounded-xl border border-[var(--p-border)] px-4 py-2.5 text-sm font-semibold text-[var(--p-muted)]">Annuler</button>
             <button type="button" disabled={enCours} onClick={() => (etape > 0 ? allerA(etape - 1) : void changerDeType())}

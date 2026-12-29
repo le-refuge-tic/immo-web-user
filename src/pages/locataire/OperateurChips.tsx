@@ -11,7 +11,7 @@ export default function OperateurChips({ value, onChange, cotisationSolde }: { v
           style={value === 'cotisation'
             ? { borderColor: GREEN, background: `${withAlpha(GREEN, '20')}`, color: 'var(--c-ink-navy)' }
             : { borderColor: 'var(--c-line)', color: 'var(--c-grey)', background: 'rgb(255,255,255)' }}>
-          Cotisation ({cotisationSolde.toLocaleString('fr-FR')} F)
+          Cotisation ({cotisationSolde.toLocaleString('fr-FR')} FCFA)
         </button>
       )}
       <button onClick={() => onChange(MODE_FEDAPAY.id)}

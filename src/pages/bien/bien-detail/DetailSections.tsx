@@ -63,6 +63,13 @@ export function DetailContent({ bien, isOwnBien, isLocation, composition, logeme
         )
       })()}
 
+      {bien.modification_en_attente && (
+        <div className="!p-3.5 my-4 rounded-xl border" style={{ background: 'rgba(255,152,0,0.07)', borderColor: 'rgba(255,152,0,0.25)' }}>
+          <p className="text-sm font-bold" style={{ color: 'var(--c-amber-dark)' }}>Modification en attente</p>
+          <p className="text-xs mt-1.5 text-text-grey">L'annonce actuelle reste en ligne jusqu'à la décision d'un administrateur.</p>
+        </div>
+      )}
+
       {/* Date de disponibilité — seulement si le propriétaire en a indiqué une */}
       {disponibleLe && (
         <div className="flex items-center gap-2 !p-3.5 my-4 rounded-xl border" style={{ background: 'rgba(255,152,0,0.07)', borderColor: 'rgba(255,152,0,0.25)' }}>

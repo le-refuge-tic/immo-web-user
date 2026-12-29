@@ -126,9 +126,9 @@ export function LoyersTab({ onScrolled }: { onScrolled?: (v: boolean) => void })
         {/* ── KPI cards ── */}
         {!loading && data && (() => {
           const kpis = [
-            { label: 'TOTAL PERÇU', value: `${Number(stats.revenus_total ?? 0).toLocaleString('fr-FR')} F`, color: BLUE_TX,      icon: <IcWallet /> },
-            { label: 'CE MOIS',     value: `${Number(stats.revenus_mois ?? 0).toLocaleString('fr-FR')} F`,  color: 'var(--tx-green)', icon: <IcPayments /> },
-            { label: 'EN ATTENTE',  value: `${Number(enAttenteMontant).toLocaleString('fr-FR')} F`,          color: 'var(--tx-amber)', icon: <IcClock /> },
+            { label: 'TOTAL PERÇU', value: `${Number(stats.revenus_total ?? 0).toLocaleString('fr-FR')} FCFA`, color: BLUE_TX,      icon: <IcWallet /> },
+            { label: 'CE MOIS',     value: `${Number(stats.revenus_mois ?? 0).toLocaleString('fr-FR')} FCFA`,  color: 'var(--tx-green)', icon: <IcPayments /> },
+            { label: 'EN ATTENTE',  value: `${Number(enAttenteMontant).toLocaleString('fr-FR')} FCFA`,          color: 'var(--tx-amber)', icon: <IcClock /> },
             { label: 'EN RETARD',   value: `${enRetardCount + impayesCount}`,                                color: enRetardCount + impayesCount > 0 ? 'var(--c-danger)' : 'var(--c-success-bright)', icon: <IcShield /> },
           ] as { label: string; value: string; color: string; icon: React.ReactNode }[]
           return (

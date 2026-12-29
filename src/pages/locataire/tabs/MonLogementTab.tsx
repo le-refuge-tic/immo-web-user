@@ -264,7 +264,7 @@ export default function MonLogementTab() {
                       </div>
                       <p className="text-xs text-text-grey">Échéance : {new Date(l.date_echeance).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</p>
                     </div>
-                    <p className="font-bold text-text-dark text-sm flex-shrink-0">{Number(l.montant).toLocaleString('fr-FR')} F</p>
+                    <p className="font-bold text-text-dark text-sm flex-shrink-0">{Number(l.montant).toLocaleString('fr-FR')} FCFA</p>
                   </button>
                 ))}
               </div>
@@ -313,7 +313,7 @@ export default function MonLogementTab() {
                       {operateur === 'cotisation' ? (
                         !cotisationSuffisante && (
                           <p className="text-xs font-semibold mb-3" style={{ color: 'var(--tx-red)' }}>
-                            Solde cotisation insuffisant ({cotisationSolde.toLocaleString('fr-FR')} F disponibles).
+                            Solde cotisation insuffisant ({cotisationSolde.toLocaleString('fr-FR')} FCFA disponibles).
                           </p>
                         )
                       ) : null}
@@ -344,7 +344,7 @@ export default function MonLogementTab() {
                       <p className="font-semibold text-text-dark text-sm">{formatMois(h.mois || h.created_at)}</p>
                       <p className="text-xs text-text-grey">{new Date(h.created_at || h.date_paiement).toLocaleDateString('fr-FR')}</p>
                     </div>
-                    <p className="font-bold text-sm flex-shrink-0" style={{ color: GREEN_TX }}>{Number(h.montant).toLocaleString('fr-FR')} F</p>
+                    <p className="font-bold text-sm flex-shrink-0" style={{ color: GREEN_TX }}>{Number(h.montant).toLocaleString('fr-FR')} FCFA</p>
                     {h.transaction_id && (
                       <button onClick={() => navigate(`/recu/loyer/${h.transaction_id}`)} className="text-xs font-bold flex-shrink-0" style={{ color: TEAL_TX }}>Reçu</button>
                     )}
@@ -372,7 +372,7 @@ export default function MonLogementTab() {
             <div className="rounded-2xl p-5" style={{ background: 'rgba(255,255,255,0.8)', backdropFilter: 'blur(20px)', border: '1px solid rgba(0,0,0,0.06)' }}>
               <p className="text-xs font-bold text-text-grey uppercase tracking-wider mb-3">Résumé</p>
               <div className="space-y-2.5 text-sm">
-                <div className="flex justify-between"><span className="text-text-grey">Loyer mensuel</span><span className="font-bold text-text-dark">{Number(contrat.loyer_mensuel || 0).toLocaleString('fr-FR')} F</span></div>
+                <div className="flex justify-between"><span className="text-text-grey">Loyer mensuel</span><span className="font-bold text-text-dark">{Number(contrat.loyer_mensuel || 0).toLocaleString('fr-FR')} FCFA</span></div>
                 <div className="flex justify-between"><span className="text-text-grey">Loyers payés</span><span className="font-bold text-text-dark">{data.mois_payes ?? 0}</span></div>
                 <div className="flex justify-between"><span className="text-text-grey">Loyers dûs</span><span className="font-bold" style={{ color: (data.mois_dus ?? 0) > 0 ? 'var(--c-danger)' : GREEN_TX }}>{data.mois_dus ?? 0}</span></div>
               </div>

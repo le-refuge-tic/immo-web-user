@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page, type Route } from '@playwright/test'
 import { BIEN, mockApp } from './support/mockApi'
 
 // Recette navigateur des 8-10/12 : points majeurs 3.1 (galerie), 3.3 (filtres) et 3.17 (locataire).
@@ -135,13 +135,56 @@ test('onboarding : « Passer » à l’étape 1, et pas de retour dans le parcou
 })
 
 test('déconnexion volontaire : pas de « Session expirée » quand une requête en cours échoue ensuite', async ({ page }) => {
-  await mockApp(page, { mocks: { visites: { status: 401, body: { message: 'Unauthorized' }, delayMs: 5000 } } })
+  await mockApp(page)
+  // La requête reste en suspens et n'est refusée qu'une fois la déconnexion faite.
+  const enAttente: Route[] = []
+  await page.route('**/api/v1/visites', async route => {
+    if (route.request().method() === 'GET') enAttente.push(route)
+    else await route.fallback()
+  })
   await page.goto('/profil')
-  const reponse = page.waitForResponse(r => r.url().includes('/visites') && r.status() === 401)
+  await expect.poll(() => enAttente.length).toBeGreaterThan(0)
   await page.getByRole('button', { name: 'Déconnexion' }).click()
   await page.getByRole('dialog').or(page.getByRole('alertdialog')).getByRole('button', { name: 'Se déconnecter' }).click()
-  await reponse
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('rg_token'))).toBeNull()
+  for (const route of enAttente) {
+    await route.fulfill({ status: 401, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"message":"Unauthorized"}' })
+  }
   await page.waitForTimeout(1500)
   await expect(page).not.toHaveURL(/\/login/)
   await expect(page.getByRole('heading', { name: 'Session expirée' })).toHaveCount(0)
+})
+
+// Mineurs 3.21, 3.23, 3.24 et 3.25.
+
+const GUESTHOUSE = {
+  ...BIEN, type: 'guesthouse', description: 'Villa Awa\n\nCalme, près de la plage.', statut_moderation: 'approuve',
+  modification_en_attente: { source: 'proprietaire', soumise_le: '2026-12-20T10:00:00Z' },
+}
+
+test('propriétaire : chaque onglet a son adresse, gardée au rechargement et au Précédent', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await mockApp(page, { role: 'proprietaire' })
+  await page.goto('/proprietaire')
+  await page.getByRole('button', { name: 'Loyers', exact: true }).first().click()
+  await expect(page).toHaveURL(/\/proprietaire\?onglet=loyers$/)
+  await page.reload()
+  await expect(page).toHaveURL(/onglet=loyers/)
+  await expect(page.getByText('TOTAL PERÇU').filter({ visible: true }).first()).toBeVisible()
+  await page.goBack()
+  await expect(page).toHaveURL(/\/proprietaire$/)
+  await expect(page.getByText('Actions rapides')).toBeVisible()
+})
+
+test('propriétaire : montants en FCFA dans Loyers', async ({ page }) => {
+  await mockApp(page, { role: 'proprietaire', mocks: { routes: { 'GET /loyers/dashboard': { status: 200, body: { stats: { revenus_total: 45000, revenus_mois: 0 }, contrats: [] } } } } })
+  await page.goto('/proprietaire?onglet=loyers')
+  await expect(page.getByText(/45\s000\sFCFA/).filter({ visible: true }).first()).toBeVisible()
+})
+
+test('propriétaire : nom de la guesthouse et « Modification en attente » sur les cartes', async ({ page }) => {
+  await mockApp(page, { role: 'proprietaire', mocks: { routes: { 'GET /biens/mes-biens': { status: 200, body: { data: [GUESTHOUSE] } } } } })
+  await page.goto('/proprietaire?onglet=biens')
+  await expect(page.getByText('Villa Awa').filter({ visible: true }).first()).toBeVisible()
+  await expect(page.getByText('Modification en attente').filter({ visible: true }).first()).toBeVisible()
 })

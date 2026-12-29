@@ -259,7 +259,7 @@ export function PortefeuilleTab({ onOpenTransactions }: { onOpenTransactions: ()
         <div className="grid grid-cols-3 gap-3 mb-6">
           <div className="card-soft rounded-2xl p-3.5 min-w-0">
             <p className="text-[10px] font-semibold text-p-muted mb-1">Reçu ce mois</p>
-            <p className="text-sm font-bold text-p-text truncate">{noData ? '—' : `${recuCeMois.toLocaleString('fr-FR')} F`}</p>
+            <p className="text-sm font-bold text-p-text truncate">{noData ? '—' : `${recuCeMois.toLocaleString('fr-FR')} FCFA`}</p>
           </div>
           <div className="card-soft rounded-2xl p-3.5">
             <p className="text-[10px] font-semibold text-p-muted mb-1">Transactions</p>
@@ -305,7 +305,7 @@ export function PortefeuilleTab({ onOpenTransactions }: { onOpenTransactions: ()
                 </div>
               </div>
               <p className="font-bold text-sm flex-shrink-0" style={{ color: isCredit ? 'var(--c-success)' : 'var(--c-danger)' }}>
-                {isCredit ? '+' : '-'}{Math.abs(montant).toLocaleString('fr-FR')} F
+                {isCredit ? '+' : '-'}{Math.abs(montant).toLocaleString('fr-FR')} FCFA
               </p>
             </button>
           )

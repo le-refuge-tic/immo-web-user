@@ -211,7 +211,7 @@ export default function ActiviteTab() {
               <OperateurChips value={operateur} onChange={setOperateur} cotisationSolde={cotisationSolde} />
               {operateur === 'cotisation' ? (
                 !cotisationSuffisante && (
-                  <p className="text-xs text-red-500 mb-3">Solde cotisation insuffisant ({cotisationSolde.toLocaleString('fr-FR')} F disponible).</p>
+                  <p className="text-xs text-red-500 mb-3">Solde cotisation insuffisant ({cotisationSolde.toLocaleString('fr-FR')} FCFA disponible).</p>
                 )
               ) : null}
               <div className="flex gap-2">
@@ -243,7 +243,7 @@ export default function ActiviteTab() {
               <p className="text-xs text-text-grey">{new Date(h.created_at || h.date_paiement).toLocaleDateString('fr-FR')}</p>
             </div>
             <div className="text-right">
-              <p className="font-bold text-sm" style={{ color: GREEN_TX }}>+{Number(h.montant).toLocaleString('fr-FR')} F</p>
+              <p className="font-bold text-sm" style={{ color: GREEN_TX }}>+{Number(h.montant).toLocaleString('fr-FR')} FCFA</p>
               <span className="text-micro font-semibold" style={{ color: GREEN_TX }}>Payé</span>
               {h.transaction_id && (
                 <button onClick={() => navigate(`/recu/loyer/${h.transaction_id}`)}

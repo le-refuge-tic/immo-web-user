@@ -66,12 +66,12 @@ test.describe("Brouillon d'annonce : photos et vidéo", () => {
     await allerAuxPhotos(page)
     await champPhotos(page).setInputFiles([photo('salon.png'), photo('chambre.png')])
     await page.getByRole('button', { name: 'Retirer la photo' }).first().click()
-    await expect(page.getByText('1/8 photo')).toBeVisible()
+    await expect(page.getByText('1/8 photos')).toBeVisible()
     await page.waitForTimeout(ATTENTE_ECRITURE_MS)
 
     await page.reload()
     await expect(page.getByText('Récapitulatif de votre annonce')).toBeVisible()
-    await expect(page.getByText('1/8 photo —')).toBeVisible()
+    await expect(page.getByText('1/8 photos —')).toBeVisible()
   })
 
   test('la déconnexion supprime les photos du brouillon (appareil partagé)', async ({ page }) => {
