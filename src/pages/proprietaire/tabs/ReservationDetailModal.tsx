@@ -7,6 +7,7 @@ import type { Visite } from '../../../types/api'
 import { fraisVisiteAPayer } from '../../../utils/fraisVisite'
 import { withAlpha } from '../../../utils/color'
 import { MOT_CRENEAU_EXPIRE, phraseCreneauExpire } from '../../../utils/creneauExpire'
+import { avecPremier } from '../../../utils/dateFormat'
 
 
 /** Modal de détail — thème clair, sections bien délimitées. */
@@ -45,7 +46,7 @@ export function ReservationDetailModal({ v, onClose, chatLoadingId, onChat, onCo
   const bLoc = loc ? `${loc.quartier ? loc.quartier + ', ' : ''}${loc.ville || ''}` : '—'
   const dateRef = v.date_contre_proposee || v.date_souhaitee
   const dateStr = dateRef
-    ? new Date(dateRef).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+    ? avecPremier(new Date(dateRef).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))
     : '—'
   const heureStr = dateRef
     ? new Date(dateRef).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })

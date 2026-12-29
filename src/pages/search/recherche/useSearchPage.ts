@@ -275,7 +275,7 @@ export function useSearchPage() {
   const parHeure = type === 'salle_fete' ? ' / h' : '' // pour une salle, le budget est un prix à l'heure
   if (prixMin)       chips.push({ label: `≥ ${fmtFcfa(prixMin)} FCFA${parHeure}`,                    onRemove: () => setPrixMin('') })
   if (prixMax)       chips.push({ label: `≤ ${fmtFcfa(prixMax)} FCFA${parHeure}`,                    onRemove: () => setPrixMax('') })
-  if (sousType)      chips.push({ label: SOUS_TYPES.find(t => t.key === sousType)?.label ?? sousType, onRemove: () => setSousType('') })
+  if (sousType)      chips.push({ label: [...SOUS_TYPES, ...TYPES].find(t => t.key === sousType)?.label ?? sousType, onRemove: () => setSousType('') })
   if (pieces)        chips.push({ label: piecesLabel(pieces), onRemove: () => setPieces('') })
   if (superficieMin) chips.push({ label: `≥ ${superficieMin} m²`, onRemove: () => setSuperficieMin('') })
   if (superficieMax) chips.push({ label: `≤ ${superficieMax} m²`, onRemove: () => setSuperficieMax('') })

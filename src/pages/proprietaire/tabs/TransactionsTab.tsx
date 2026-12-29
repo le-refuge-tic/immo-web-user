@@ -9,6 +9,7 @@ import { onActivateKey } from '../../../utils/keyboard'
 import type { MouvementWallet } from '../../../types/proprietaire'
 import { withAlpha } from '../../../utils/color'
 import ErrorState from '../../../components/ErrorState'
+import { avecPremier } from '../../../utils/dateFormat'
 
 // Statut réel du paiement à l'origine du mouvement (enrichi côté backend via
 // wallets.service.ts::getMyTransactions, jointure par référence sur la table
@@ -56,7 +57,7 @@ export function TransactionDetailModal({ t, onClose }: { t: MouvementWallet; onC
             </div>
             <div className="flex items-center justify-between">
               <span className="text-p-muted">Date</span>
-              <span className="font-semibold text-p-text">{new Date(t.created_at).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+              <span className="font-semibold text-p-text">{avecPremier(new Date(t.created_at).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }))}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-p-muted">Référence</span>

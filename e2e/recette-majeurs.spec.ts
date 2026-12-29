@@ -68,3 +68,35 @@ test('messagerie : le locataire revient à son espace', async ({ page }) => {
   await page.getByRole('link', { name: 'Mon espace locataire' }).click()
   await expect(page).toHaveURL(/\/locataire/)
 })
+
+// Mineurs 3.6, 3.8, 3.10 et 3.22.
+
+test('filtres : « Appart. meublé » et « Terrain » ne sont proposés qu’une fois', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await mockApp(page)
+  await page.goto('/search')
+  await expect(page.getByRole('button', { name: 'Appart. meublé', exact: true })).toHaveCount(1)
+  await expect(page.getByRole('button', { name: 'Terrain', exact: true })).toHaveCount(1)
+})
+
+test('fiche : une silhouette s’affiche pendant le chargement, puis « 1er » dans la date', async ({ page }) => {
+  const bien = { ...BIEN, created_at: '2026-12-01T12:00:00Z' }
+  await mockApp(page, { mocks: { biens: { status: 200, body: { data: [bien] } }, bienDetail: { status: 200, body: bien, delayMs: 1500 } } })
+  await page.goto('/biens/1')
+  const silhouette = page.getByRole('status', { name: 'Chargement du bien' })
+  await expect(silhouette).toBeVisible()
+  await expect(silhouette).toBeHidden()
+  await page.goto('/')
+  await expect(page.getByText('Ajouté le 1er décembre 2026').filter({ visible: true }).first()).toBeVisible()
+})
+
+test('tableau de bord propriétaire : pas de zéros pendant le chargement, singulier pour un bien', async ({ page }) => {
+  await mockApp(page, { role: 'proprietaire', mocks: { routes: { 'GET /biens/mes-biens': { status: 200, body: { data: [BIEN] } , delayMs: 1500 } } } })
+  await page.goto('/proprietaire')
+  const silhouette = page.getByRole('status', { name: 'Chargement du tableau de bord' })
+  await expect(silhouette).toBeVisible()
+  await expect(page.getByText(/À jour/)).toHaveCount(0)
+  await expect(silhouette).toBeHidden()
+  await expect(page.getByText('Bien', { exact: true })).toBeVisible()
+  await expect(page.getByText(/\/ 1 bien$/)).toBeVisible()
+})

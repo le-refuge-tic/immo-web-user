@@ -22,16 +22,15 @@ export const TYPES = [
   { key: 'salle_fete',    label: 'Salle de fêtes' },
 ]
 
+// Sans « Appart. meublé » ni « Terrain » : ce sont déjà des choix de « Type de bien ».
 export const SOUS_TYPES = [
   { key: 'chambre_salon',       label: 'Chambre-Salon' },
   { key: 'entree_coucher',      label: 'Entrée-Coucher' },
   { key: 'appartement',         label: 'Appartement' },
-  { key: 'appart_meuble',       label: 'Appart. meublé' },
   { key: 'villa',               label: 'Villa' },
   { key: 'maison_individuelle', label: 'Maison individuelle' },
   { key: 'boutique',            label: 'Boutique' },
   { key: 'bureau',              label: 'Bureau' },
-  { key: 'terrain',             label: 'Terrain' },
 ]
 
 export const SORTS: { key: SortKey; label: string }[] = [

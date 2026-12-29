@@ -17,6 +17,7 @@ import type { ModePaiementLoyer, MonLogement } from '../../../types/locataire'
 import { withAlpha } from '../../../utils/color'
 import ErrorState from '../../../components/ErrorState'
 import RefreshFailedNotice from '../../../components/RefreshFailedNotice'
+import { avecPremier } from '../../../utils/dateFormat'
 
 export default function ActiviteTab() {
   const navigate = useNavigate()
@@ -167,7 +168,7 @@ export default function ActiviteTab() {
           <p className="text-2xl font-bold text-text-dark mb-1">{Number(prochainLoyer.montant).toLocaleString('fr-FR')} FCFA</p>
           <div className="flex items-center gap-1.5 text-text-grey text-sm">
             <IcCal />
-            <span>{new Date(prochainLoyer.date_echeance).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+            <span>{avecPremier(new Date(prochainLoyer.date_echeance).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))}</span>
           </div>
           <button onClick={() => { if (payState !== 'waiting') setPayState('idle'); setShowPay(!showPay) }} className="mt-4 w-full py-3 rounded-xl font-bold text-white text-sm"
             style={{ background: `linear-gradient(135deg, var(--c-emerald-dark), ${GREEN})` }}>

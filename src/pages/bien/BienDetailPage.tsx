@@ -16,6 +16,7 @@ import { SimilairesDesktop, SimilairesMobile } from './bien-detail/Similaires'
 import ErrorState from '../../components/ErrorState'
 import { suffixeUnite } from '../../utils/prix'
 import { prixCashDuBien } from '../../utils/prixCash'
+import { FicheSquelette } from './bien-detail/FicheSquelette'
 import { PrixCash } from './bien-detail/PrixCash'
 import { nomEtDescription } from '../../utils/guesthouse'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
@@ -34,11 +35,7 @@ export default function BienDetailPage({ showOwnBack = true }: { showOwnBack?: b
     similaires, partager, toggleDisponibilite, annulerVisite,
   } = useBienDetail()
 
-  if (loading) return (
-    <div className="min-h-full flex items-center justify-center">
-      <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-    </div>
-  )
+  if (loading) return <FicheSquelette />
   if (loadError && !bien) return (
     <div className="min-h-full flex flex-col items-center justify-center">
       <ErrorState title="Impossible de charger ce bien" onRetry={recharger} />

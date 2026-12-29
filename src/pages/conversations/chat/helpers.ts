@@ -1,6 +1,7 @@
 /* Constantes et fonctions pures de la messagerie (formatage, libellés, couleurs du thème). */
 import { avatarGradient } from '../../../theme/illustrations'
 import type { ChatUser, CreneauMetadata } from '../../../types/chat-ui'
+import { avecPremier } from '../../../utils/dateFormat'
 
 type Interlocuteur = Pick<ChatUser, 'prenom' | 'pseudonyme' | 'nom' | 'role'> | null | undefined
 
@@ -24,7 +25,7 @@ export function dateSep(s: string) {
   const d = new Date(s), now = new Date(), yest = new Date(now); yest.setDate(now.getDate() - 1)
   if (sameDay(s, now.toISOString())) return "Aujourd'hui"
   if (sameDay(s, yest.toISOString())) return 'Hier'
-  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })
+  return avecPremier(d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }))
 }
 export function fmtSlot(dt: Date) {
   const J = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.']

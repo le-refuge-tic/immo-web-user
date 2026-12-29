@@ -39,6 +39,9 @@ import { withAlpha } from '../../utils/color'
 import ErrorState from '../../components/ErrorState'
 import { imageDeCouverture } from '../../utils/imageCouverture'
 import { suffixeUnite } from '../../utils/prix'
+import { avecPremier } from '../../utils/dateFormat'
+import { accorder } from '../../utils/pluriel'
+import { TableauSquelette } from './tabs/TableauSquelette'
 
 // ─── MAIN ─────────────────────────────────────────────────────────────────────
 
@@ -265,10 +268,10 @@ export default function ProprietaireDashboard() {
                   className="flex items-center gap-2 rounded-lg px-2 py-1.5 border transition-colors"
                   style={{ borderColor: 'var(--p-border)', background: 'var(--p-card)' }}>
                   <div className="w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0" style={{ background: BLUE }}>
-                    {loading ? '…' : initials}
+                    {loading ? '' : initials}
                   </div>
                   <span className="hidden lg:block text-[13px] font-semibold truncate max-w-[96px]" style={{ color: 'var(--p-text)' }}>
-                    {loading ? '…' : me?.prenom || ''}
+                    {loading ? '' : me?.prenom || ''}
                   </span>
                 </button>
                 {rolesMenuOpen === 'topbar' && rolesActifs.length > 1 && (
@@ -368,21 +371,21 @@ export default function ProprietaireDashboard() {
                   {!me?.prenom && <span style={{ color: 'rgb(255,255,255)' }}>Propriétaire</span>}
                 </h1>
                 <p className="text-[12px] mt-2.5 text-white/80 font-medium">
-                  {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                  {avecPremier(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}
                 </p>
 
                 {/* Mini stats pills glassmorphic */}
                 <div className="flex gap-3 mt-7 overflow-x-auto scrollbar-hide pb-0.5">
                   {[
-                    { icon: <IcHome />, value: `${biens.length}`, label: 'Biens' },
-                    { icon: <IcStar />, value: `${me?.nb_etoiles ?? 0}`, label: 'Étoiles' },
+                    { icon: <IcHome />, value: `${biens.length}`, label: accorder(biens.length, 'Bien') },
+                    { icon: <IcStar />, value: `${me?.nb_etoiles ?? 0}`, label: accorder(me?.nb_etoiles ?? 0, 'Étoile') },
                     { icon: <IcShield />, value: `${score}`, label: 'Score' },
-                    { icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><circle cx="12" cy="12" r="3"/></svg>, value: `${totalVues}`, label: 'Vues' },
+                    { icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><circle cx="12" cy="12" r="3"/></svg>, value: `${totalVues}`, label: accorder(totalVues, 'Vue') },
                   ].map(s => (
                     <div key={s.label} className="flex-shrink-0 flex flex-col items-center gap-1.5 rounded-2xl px-4 py-3"
                       style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.14)', minWidth: '68px', minHeight: '44px' }}>
                       <span style={{ color: 'var(--h-on-night-accent)' }}>{s.icon}</span>
-                      <p className="font-black text-[18px] leading-none text-white">{s.value}</p>
+                      <p className="font-black text-[18px] leading-none text-white">{loading ? '–' : s.value}</p>
                       <p className="text-[9px] font-bold" style={{ color: 'rgba(255,255,255,0.8)' }}>{s.label}</p>
                     </div>
                   ))}
@@ -392,6 +395,7 @@ export default function ProprietaireDashboard() {
 
             {/* ── Contenu sous le hero ── */}
             <div className="px-5 md:px-8 xl:px-10 py-6">
+              {loading ? <TableauSquelette /> : (
               <AnimatedGroup
                 preset="blur-slide"
                 stagger={0.08}
@@ -492,7 +496,7 @@ export default function ProprietaireDashboard() {
                   {
                     label: "Taux d'occupation",
                     value: `${tauxOccupation}%`,
-                    sub: `${biensOccupes} / ${biens.length} biens`,
+                    sub: `${biensOccupes} / ${biens.length} ${accorder(biens.length, 'bien')}`,
                     color: 'var(--tx-green)',
                     icon: <IcHome />,
                   },
@@ -613,6 +617,7 @@ export default function ProprietaireDashboard() {
               })()}
 
               </AnimatedGroup>
+              )}
               <div className="h-24 xl:h-8" />
             </div>
           </div>
