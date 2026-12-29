@@ -37,7 +37,7 @@ export function reductionCash(prixNormal: number | null | undefined, prixCash: n
 export function libelleReductionCash(prixNormal: number | null | undefined, prixCash: number | null | undefined): string {
   const r = reductionCash(prixNormal, prixCash)
   if (!r) return ''
-  return `soit −${r.pourcentage} % / −${r.montant.toLocaleString('fr-FR')} F`
+  return `soit −${r.pourcentage} % / −${r.montant.toLocaleString('fr-FR')} FCFA`
 }
 
 /** Prix cash d'un bien renvoyé par l'API (colonne numérique parfois en chaîne), ou null s'il n'y en a pas. */

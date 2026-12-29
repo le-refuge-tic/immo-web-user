@@ -47,7 +47,7 @@ export function TransactionDetailModal({ t, onClose }: { t: MouvementWallet; onC
               <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold" style={{ background: withAlpha(cat.color, '15'), color: cat.color }}>{cat.label}</span>
             </div>
             <p className="font-extrabold text-lg flex-shrink-0" style={{ color: isCredit ? 'var(--c-success)' : 'var(--c-danger)' }}>
-              {isCredit ? '+' : '-'}{Math.abs(montant).toLocaleString('fr-FR')} F
+              {isCredit ? '+' : '-'}{Math.abs(montant).toLocaleString('fr-FR')} FCFA
             </p>
           </div>
           <div className="space-y-3 text-sm">
@@ -247,7 +247,7 @@ export function TransactionsTab() {
                       </td>
                       <td className="px-4 py-3 text-right">
                         <span className="font-bold text-sm" style={{ color: isCredit ? 'var(--c-success)' : 'var(--c-danger)' }}>
-                          {isCredit ? '+' : '-'}{Math.abs(montantOf(t)).toLocaleString('fr-FR')} F
+                          {isCredit ? '+' : '-'}{Math.abs(montantOf(t)).toLocaleString('fr-FR')} FCFA
                         </span>
                       </td>
                       <td className="px-4 py-3 hidden md:table-cell">

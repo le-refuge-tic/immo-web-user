@@ -130,7 +130,7 @@ export function EtapeMedias({ photos, setPhotos, video, setVideo, min, max, cons
           )}
         </div>
         <p className={`mt-2 text-xs ${photos.length < min ? 'font-semibold text-[var(--tx-red)]' : 'text-[var(--p-muted)]'}`}>
-          {photos.length}/{max} photo{photos.length > 1 ? 's' : ''}{photos.length < min ? ` — il en faut au moins ${min}` : ''}
+          {photos.length}/{max} photo{max > 1 ? 's' : ''}{photos.length < min ? ` — il en faut au moins ${min}` : ''}
         </p>
       </Card>
       <Card>

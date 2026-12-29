@@ -1,6 +1,7 @@
 import type { Bien, Piece } from '../../../types/api'
 import type { Contrat } from '../../../types/proprietaire'
 import { ESPACE_PAR_ROLE } from '../../../utils/roles'
+import { nomEtDescription } from '../../../utils/guesthouse'
 
 const SOUS_TYPE_LABELS: Record<string, string> = {
   entree_coucher: 'Entrée-Coucher', chambre_salon: 'Chambre-Salon',
@@ -21,11 +22,21 @@ export const ROLE_ROUTES: Record<string, string> = ESPACE_PAR_ROLE
 
 export type Tab = 'tableau' | 'biens' | 'reservations' | 'messages' | 'notifications' | 'loyers' | 'portefeuille' | 'transactions' | 'roles' | 'profil'
 
+const ONGLETS: readonly Tab[] = ['tableau', 'biens', 'reservations', 'messages', 'notifications', 'loyers', 'portefeuille', 'transactions', 'roles', 'profil']
+
+/** Onglet lu dans l'adresse (`?onglet=`) ; null s'il est absent ou inconnu. */
+export function lireOnglet(valeur: string | null): Tab | null {
+  return ONGLETS.find(o => o === valeur) ?? null
+}
+
 export function typeLabel(t: string) {
   const m: Record<string, string> = { maison: 'Maison', appart_vide: 'Appartement vide', appart_meuble: 'Appartement meublé', terrain: 'Terrain', guesthouse: 'Guesthouse', salle_fete: 'Salle de fêtes' }
   return m[t] || t
 }
-export function bienLabel(b: Partial<Pick<Bien, 'type' | 'amenites'>> | null | undefined): string {
+export function bienLabel(b: Partial<Pick<Bien, 'type' | 'amenites' | 'description'>> | null | undefined): string {
+  // Guesthouse et salle : le nom saisi, quand il existe, prime sur le type.
+  const nom = b ? nomEtDescription(b).nom : null
+  if (nom) return nom
   const sous = b?.amenites?.sous_type
   if (typeof sous === 'string' && SOUS_TYPE_LABELS[sous]) {
     if (sous === 'appartement' && b?.type === 'appart_meuble') return 'Appartement meublé'

@@ -210,7 +210,7 @@ export function StepPhotos({ form }: { form: NouveauBienForm }) {
                 ))}
               </div>
               <p className="text-caption mt-2" style={{ color: 'var(--p-muted)' }}>
-                {photos.length}/{PHOTOS_MAX} photo{photos.length > 1 ? 's' : ''} — encore {PHOTOS_MAX - photos.length} possible{PHOTOS_MAX - photos.length > 1 ? 's' : ''}
+                {photos.length}/{PHOTOS_MAX} photo{PHOTOS_MAX > 1 ? 's' : ''} — encore {PHOTOS_MAX - photos.length} possible{PHOTOS_MAX - photos.length > 1 ? 's' : ''}
               </p>
             </>
           )}

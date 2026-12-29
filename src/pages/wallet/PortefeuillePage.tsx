@@ -292,10 +292,10 @@ function ClientWalletView() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-text-dark text-sm truncate">{t.description || typeLabel(t)}</p>
-                <p className="text-caption text-text-grey mt-0.5">Solde après : {Number(t.balance_after ?? 0).toLocaleString('fr-FR')} F · {formatDate(t.created_at)}</p>
+                <p className="text-caption text-text-grey mt-0.5">Solde après : {Number(t.balance_after ?? 0).toLocaleString('fr-FR')} FCFA · {formatDate(t.created_at)}</p>
               </div>
               <p className="font-bold text-sm flex-shrink-0" style={{ color: isDebit(t) ? 'var(--c-danger)' : 'var(--c-success)' }}>
-                {isDebit(t) ? '-' : '+'}{Number(t.amount ?? 0).toLocaleString('fr-FR')} F
+                {isDebit(t) ? '-' : '+'}{Number(t.amount ?? 0).toLocaleString('fr-FR')} FCFA
               </p>
             </div>
           ))}

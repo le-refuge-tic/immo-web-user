@@ -171,7 +171,7 @@ export default function PaiementIntegrationPage() {
             <div className="space-y-3">
               {avanceTotal > 0 && (
                 <div className="flex justify-between text-sm">
-                  <span className="text-text-grey">Avance ({avanceMois} mois × {prix.toLocaleString('fr-FR')} F)</span>
+                  <span className="text-text-grey">Avance ({avanceMois} mois × {prix.toLocaleString('fr-FR')} FCFA)</span>
                   <span className="font-semibold text-text-dark">{avanceTotal.toLocaleString('fr-FR')} FCFA</span>
                 </div>
               )}

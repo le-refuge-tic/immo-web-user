@@ -32,7 +32,7 @@ describe('prix cash (lot 11)', () => {
   })
 
   it('formate la remise avec le signe moins typographique', () => {
-    expect(libelleReductionCash(2_500_000, 2_200_000)).toBe(`soit −12 % / −${(300_000).toLocaleString('fr-FR')} F`)
+    expect(libelleReductionCash(2_500_000, 2_200_000)).toBe(`soit −12 % / −${(300_000).toLocaleString('fr-FR')} FCFA`)
     expect(libelleReductionCash(2_500_000, 2_600_000)).toBe('')
   })
 

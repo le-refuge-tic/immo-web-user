@@ -1,7 +1,7 @@
 import { useConfirmerDeconnexion } from '../../hooks/useConfirmerDeconnexion'
 import { usePublierHauteurBarre } from '../../hooks/usePublierHauteurBarre'
 import { useState, useEffect, useRef } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate, useLocation, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../context/useAuth'
 import { useNotifications } from '../../context/useNotifications'
 import { ModalSheet } from '../../components/ui/ModalSheet'
@@ -19,7 +19,7 @@ import { usePageTitle } from '../../utils/usePageTitle'
 import { IcPayments, IcChevron, IcMessagesNav } from './tabs/icons'
 import { IcHome, IcCal, IcClock, IcWallet, IcPlus, IcStar, IcShield, IcPin, IcLogout, LiveIndicator } from './tabs/shared'
 import { TABS, NAV_ITEMS } from './tabs/navigation'
-import { BLUE, ROLE_LABELS, ROLE_ROUTES, bienLabel, bienComposition, fmtPrix, statutBien, buildCountSeries, BLUE_TX } from './tabs/outils'
+import { BLUE, ROLE_LABELS, ROLE_ROUTES, bienLabel, bienComposition, fmtPrix, statutBien, buildCountSeries, BLUE_TX, lireOnglet } from './tabs/outils'
 import type { Tab } from './tabs/outils'
 import { MesBiensTab } from './tabs/MesBiensTab'
 import { NotificationsTab } from './tabs/NotificationsTab'
@@ -41,6 +41,7 @@ import { imageDeCouverture } from '../../utils/imageCouverture'
 import { suffixeUnite } from '../../utils/prix'
 import { avecPremier } from '../../utils/dateFormat'
 import { accorder } from '../../utils/pluriel'
+import { BadgeModification } from '../../components/BadgeModification'
 import { TableauSquelette } from './tabs/TableauSquelette'
 
 // ─── MAIN ─────────────────────────────────────────────────────────────────────
@@ -90,7 +91,19 @@ export default function ProprietaireDashboard() {
     setActiveRole(role)
     navigate(ROLE_ROUTES[role] || '/')
   }
-  const [tab, setTab] = useState<Tab>(navState?.tab ?? 'tableau')
+  // Un onglet = une adresse (`?onglet=`) : le rechargement et le « Précédent » le retrouvent.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const ongletUrl = lireOnglet(searchParams.get('onglet'))
+  const tab: Tab = ongletUrl ?? navState?.tab ?? 'tableau'
+  const setTab = (t: Tab) => {
+    if (t !== tab) setSearchParams(t === 'tableau' ? {} : { onglet: t })
+  }
+  // Arrivée avec l'onglet dans l'état de navigation (fiche d'un bien, alerte) : on l'inscrit dans l'adresse.
+  useEffect(() => {
+    if (!ongletUrl && navState?.tab && navState.tab !== 'tableau') {
+      setSearchParams({ onglet: navState.tab }, { replace: true, state: navState })
+    }
+  }, [ongletUrl, navState, setSearchParams])
   const [moreOpen, setMoreOpen] = useState(false)
   const [messagesInitConvId, setMessagesInitConvId] = useState<number | null>(navState?.convId ?? null)
   const [messagesInitDraft, setMessagesInitDraft] = useState<string | null>(null)
@@ -580,6 +593,7 @@ export default function ProprietaireDashboard() {
                             </div>
                             <div className="p-3">
                               <p className="font-bold text-[14px] leading-tight mb-1.5 truncate" style={{ color: 'var(--p-text)' }}>{bienLabel(b)}</p>
+                              <BadgeModification bien={b} />
                               <div className="flex items-center gap-1 mb-2">
                                 <span style={{ color: 'var(--p-muted)' }}><IcPin /></span>
                                 <span className="text-xs truncate" style={{ color: 'var(--p-muted)' }}>{adresse}</span>
