@@ -33,7 +33,7 @@ export function LiveIndicator({ label, refreshing }: { label: string; refreshing
         {!refreshing && <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60" style={{ background: 'var(--c-success)' }} />}
         <span className="relative inline-flex rounded-full w-2 h-2" style={{ background: refreshing ? 'var(--c-amber-dark)' : 'var(--c-success)' }} />
       </span>
-      <span className="text-[11px] text-p-muted">{refreshing ? 'Synchronisation…' : `À jour · ${label}`}</span>
+      <span className="text-[11px] text-p-muted">{refreshing ? 'Synchronisation…' : label === '—' ? 'Non synchronisé' : `À jour · ${label}`}</span>
     </div>
   )
 }

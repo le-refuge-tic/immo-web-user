@@ -1,9 +1,10 @@
 import type { Visite } from '../../../types/api'
+import { avecPremier } from '../../../utils/dateFormat'
 
 type Info = { texte: string; couleur: string; fond: string }
 
 const fmtJour = (iso: string) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
+  avecPremier(new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }))
 
 /** Ce que la politique des frais de visite dit de cette visite, s'il y a quelque chose à dire. */
 export function infoCouverture(v: Visite, maintenant = Date.now()): Info | null {

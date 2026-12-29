@@ -16,6 +16,7 @@ import { apiMessage } from '../../../utils/apiMessage'
 import ErrorState from '../../../components/ErrorState'
 import RefreshFailedNotice from '../../../components/RefreshFailedNotice'
 import { MOT_CRENEAU_EXPIRE } from '../../../utils/creneauExpire'
+import { avecPremier } from '../../../utils/dateFormat'
 
 export function ReservationsTab({ biens, onScrolled, onOpenMessages }: { biens: Bien[]; onScrolled?: (v: boolean) => void; onOpenMessages?: (convId: number, draftMessage?: string) => void }) {
   const navigate = useNavigate()
@@ -90,7 +91,7 @@ export function ReservationsTab({ biens, onScrolled, onOpenMessages }: { biens: 
       const match = list.find(c => c.bien?.id === bienId && c.participants?.some(p => p.id === clientId))
       if (match) {
         const draftMessage = isEchouee(v)
-          ? `Bonjour, concernant votre visite du ${new Date(v.date_souhaitee ?? '').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} qui ne s'est pas tenue, peut-on reprogrammer ?`
+          ? `Bonjour, concernant votre visite du ${avecPremier(new Date(v.date_souhaitee ?? '').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }))} qui ne s'est pas tenue, peut-on reprogrammer ?`
           : undefined
         if (onOpenMessages) onOpenMessages(match.id, draftMessage)
         else navigate(`/conversations/${match.id}`, draftMessage ? { state: { draftMessage } } : undefined)

@@ -12,6 +12,7 @@ import { imageDeCouverture } from '../utils/imageCouverture'
 import { suffixeUnite } from '../utils/prix'
 import { nomEtDescription, resumeCapacite } from '../utils/guesthouse'
 import { resumeSalle } from '../utils/salleFete'
+import { avecPremier } from '../utils/dateFormat'
 
 const BACKEND = API_ORIGIN + '/'
 
@@ -23,7 +24,7 @@ function resolveUrl(url: string) {
 
 function fmtAddedDate(iso: string) {
   try {
-    return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+    return avecPremier(new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }))
   } catch { return '' }
 }
 

@@ -18,6 +18,7 @@ import { dateEffectiveVisite } from '../../utils/dateVisite'
 import { estVisiteEnCours } from '../visites/visites/helpers'
 import { AnnulationVisiteDialog } from '../../components/AnnulationVisiteDialog'
 import type { ChoixAnnulation } from '../../utils/annulationVisite'
+import { avecPremier } from '../../utils/dateFormat'
 
 const ROLE_LABELS: Record<string, string> = {
   prospect:   'Prospect',
@@ -352,7 +353,7 @@ export default function ProfilePage() {
     // Date retenue : contre-proposition, sinon date souhaitée, sinon début du créneau (ancien flux).
     const dateRetenue = dateEffectiveVisite(visiteActive)
     const dateStr = dateRetenue
-      ? new Date(dateRetenue).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
+      ? avecPremier(new Date(dateRetenue).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }))
       : visiteActive.dateVisite || null
     const goToBien = () => { if (bienId) navigate(`/biens/${bienId}`) }
 
